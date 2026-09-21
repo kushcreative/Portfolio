@@ -287,6 +287,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 }
 .featured-thumb:hover{box-shadow:0 32px 80px rgba(26,35,24,.28);}
 .featured-canvas{width:100%;height:100%;display:block;transition:transform .75s cubic-bezier(.23,1,.32,1);}
+.featured-canvas{object-fit:cover;object-position:center;}
 .featured-thumb:hover .featured-canvas{transform:scale(1.05);}
 .featured-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,35,24,.7) 0%,transparent 55%);transition:opacity .3s;}
 .featured-badge{
@@ -357,7 +358,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
   cursor:pointer;aspect-ratio:4/5;text-decoration:none;display:block;
 }
 .work-canvas{width:100%;height:100%;display:block;transition:transform .65s cubic-bezier(.23,1,.32,1);}
-.work-card:hover .work-canvas{transform:scale(1.07);}
+.work-image{width:100%;height:100%;display:block;object-fit:cover;object-position:center;transition:transform .65s cubic-bezier(.23,1,.32,1);}
+.work-card:hover .work-canvas,.work-card:hover .work-image{transform:scale(1.07);}
 .work-hover-overlay{
   position:absolute;inset:0;
   background:rgba(26,35,24,.4);opacity:0;
@@ -1007,39 +1009,39 @@ footer{
   <p class="sec-label reveal">Featured Project</p>
   <div class="featured-inner">
     <div class="featured-thumb reveal">
-      <canvas class="featured-canvas" id="featCanvas" aria-label="NEXORA brand identity preview — decorative"></canvas>
+      <img class="featured-canvas" src="/dreamcore/assets/environments/hero-sunrise.webp" alt="Dreamcore sunrise overlooking a misty city" width="1536" height="1024">
       <div class="featured-overlay" aria-hidden="true"></div>
-      <span class="featured-badge">Branding · 3D Art</span>
+      <span class="featured-badge">Art Direction · Web Experience</span>
       <span class="featured-year-tag">Selected Work</span>
     </div>
     <div class="featured-info">
       <p class="feat-label reveal">Case Study</p>
       <div class="feat-number reveal" aria-hidden="true">01</div>
-      <h2 class="feat-title reveal">NEXORA</h2>
-      <p class="feat-tagline reveal">Brand identity that communicates precision and ambition simultaneously.</p>
-      <p class="feat-desc reveal">A complete identity system combining bold 3D typography with a futuristic visual language — built for a tech startup that needed to stand out in a crowded market without sacrificing credibility.</p>
+      <h2 class="feat-title reveal">DREAMCORE</h2>
+      <p class="feat-tagline reveal">One world. One day. Five memories.</p>
+      <p class="feat-desc reveal">An interactive digital dream archive shaped by nostalgia, surrealism and quiet loneliness — moving from sunrise to night through five cinematic poster memories.</p>
       <div class="feat-scope-tags reveal">
-        <span class="feat-scope-tag">Brand Identity</span>
-        <span class="feat-scope-tag">3D Render</span>
-        <span class="feat-scope-tag">Motion</span>
+        <span class="feat-scope-tag">Art Direction</span>
+        <span class="feat-scope-tag">Poster Series</span>
+        <span class="feat-scope-tag">Interaction</span>
       </div>
       <div class="feat-meta reveal">
         <div class="feat-meta-item">
           <div class="fmi-label">Category</div>
-          <div class="fmi-val">Brand Identity</div>
+          <div class="fmi-val">Digital Experience</div>
         </div>
         <div class="feat-meta-item">
           <div class="fmi-label">Medium</div>
-          <div class="fmi-val">3D</div>
+          <div class="fmi-val">Web · Image</div>
         </div>
         <div class="feat-meta-item">
           <div class="fmi-label">Deliverable</div>
-          <div class="fmi-val">Full System</div>
+          <div class="fmi-val">Interactive Archive</div>
         </div>
       </div>
       <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
-        <a href="/studio/project-nexora" class="feat-cta reveal">View Case Study →</a>
-        <button type="button" class="btn-process reveal" data-case="nexora" style="font-size:.72rem;">Behind the Scenes ↗</button>
+        <a href="/dreamcore" class="feat-cta reveal">Enter Dreamcore →</a>
+        <button type="button" class="btn-process reveal" data-case="dreamcore" style="font-size:.72rem;">Behind the Atmosphere ↗</button>
       </div>
     </div>
   </div>
@@ -1076,15 +1078,15 @@ footer{
         <p class="work-cta-line">View Case Study →</p>
       </div>
     </a>
-    <a href="/studio/project-nexora" class="work-card">
-      <canvas class="work-canvas" data-idx="0" aria-label="NEXORA brand identity preview"></canvas>
+    <a href="/dreamcore" class="work-card">
+      <img class="work-image" src="/dreamcore/assets/posters/04-sunset.webp" alt="Dreamcore sunset poster" width="1024" height="1536" loading="lazy" decoding="async">
       <div class="work-hover-overlay" aria-hidden="true"></div>
-      <span class="work-badge">Branding</span>
+      <span class="work-badge">Dream Archive</span>
       <div class="work-arrow" aria-hidden="true">↗</div>
       <div class="work-info">
-        <div class="work-tags"><span class="work-tag">Branding</span><span class="work-tag-sep">•</span><span class="work-tag">3D Art</span></div>
-        <p class="work-title">NEXORA</p>
-        <p class="work-cta-line"><button type="button" class="btn-process btn-process--inline" data-case="nexora" onclick="event.preventDefault();event.stopPropagation();">Behind the Scenes ↗</button></p>
+        <div class="work-tags"><span class="work-tag">Art Direction</span><span class="work-tag-sep">•</span><span class="work-tag">Interactive</span></div>
+        <p class="work-title">DREAMCORE</p>
+        <p class="work-cta-line"><button type="button" class="btn-process btn-process--inline" data-case="dreamcore" onclick="event.preventDefault();event.stopPropagation();">Behind the Atmosphere ↗</button></p>
       </div>
     </a>
   </div>
@@ -1132,11 +1134,11 @@ footer{
       <div class="video-wrap video-wrap--169">
         <span class="video-badge">4K · 16:9</span>
         <video class="lazy lazy-shimmer" muted loop playsinline preload="none" data-media-missing="true"
-          aria-label="NEXORA brand film — 4K"></video>
+          aria-label="Dreamcore atmosphere study — 4K"></video>
         <div class="video-poster"><div class="video-play">Media pending</div></div>
         <div class="video-meta">
-          <div class="video-title">NEXORA Brand Film</div>
-          <div class="video-tag">Branding · Animation</div>
+          <div class="video-title">Dreamcore Atmosphere Study</div>
+          <div class="video-tag">Art Direction · Motion</div>
         </div>
       </div>
     </div>
@@ -1172,8 +1174,8 @@ footer{
   <p class="reveal" style="font-size:.92rem;line-height:1.8;color:var(--muted);max-width:520px;font-weight:300;margin-top:-1.5rem;margin-bottom:.5rem;">High-fidelity mockups across physical touchpoints — business cards, letterheads, standees and more.</p>
   <div class="branding-grid reveal">
     <div class="branding-item branding-item--wide">
-      <div class="mockup-placeholder lazy-shimmer" style="min-height:180px;">Business Card — 4K Mockup</div>
-      <div class="branding-caption"><div class="bc-label">Stationery</div><div class="bc-title">NEXORA Business Cards</div></div>
+      <div class="mockup-placeholder lazy-shimmer" style="min-height:180px;">Dreamcore Poster Series</div>
+      <div class="branding-caption"><div class="bc-label">Editorial</div><div class="bc-title">Dreamcore — Five Memories</div></div>
     </div>
     <div class="branding-item branding-item--tall">
       <div class="mockup-placeholder lazy-shimmer" style="min-height:300px;">Standee — 4K Mockup</div>
@@ -1426,7 +1428,7 @@ mq.innerHTML = mHtml + mHtml;
     ctx.strokeStyle='rgba(245,240,232,.1)'; ctx.lineWidth=1; ctx.stroke();
     ctx.restore();
     ctx.font=`700 ${w*.15}px "Bebas Neue",sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.fillStyle='rgba(245,240,232,.12)'; ctx.fillText('NEXORA',cx,cy+h*.35);
+    ctx.fillStyle='rgba(245,240,232,.12)'; ctx.fillText('DREAMCORE',cx,cy+h*.35);
     const cg=ctx.createRadialGradient(cx,cy,0,cx,cy,h*.08);
     cg.addColorStop(0,'rgba(78,158,73,.5)'); cg.addColorStop(1,'transparent');
     ctx.fillStyle=cg; ctx.beginPath(); ctx.arc(cx,cy,h*.08,0,Math.PI*2); ctx.fill();
@@ -1461,7 +1463,7 @@ document.querySelectorAll('.work-canvas').forEach((c) => {
     ];
     shapes[i%shapes.length]();
     ctx.restore();
-    const labels = ['NEXORA','','CHRONEX','ECHOES'];
+    const labels = ['DREAMCORE','','CHRONEX','ECHOES'];
     ctx.font=`700 ${w*.09}px "Bebas Neue",sans-serif`; ctx.textAlign='center'; ctx.textBaseline='bottom';
     ctx.fillStyle='rgba(245,240,232,.15)'; ctx.fillText(labels[i]||'PROJECT',w*.5,h*.88);
   };

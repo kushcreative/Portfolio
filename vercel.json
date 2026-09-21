@@ -3,9 +3,12 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/studio/index.html", "destination": "/studio", "permanent": true },
-    { "source": "/tva/index.html", "destination": "/tva", "permanent": true }
+    { "source": "/tva/index.html", "destination": "/tva", "permanent": true },
+    { "source": "/studio/project-nexora", "destination": "/dreamcore", "permanent": true },
+    { "source": "/tva/project-nexora", "destination": "/dreamcore", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/dreamcore", "destination": "/dreamcore/index.html" },
     { "source": "/tva", "destination": "/tva/index.html" },
     { "source": "/tva/work", "destination": "/tva/work.html" },
     { "source": "/tva/creative-os", "destination": "/tva/creative-os.html" },

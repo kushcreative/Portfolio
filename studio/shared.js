@@ -76,33 +76,33 @@ const motionReady = import('/motion.js');
 
   /* ── CASE STUDY MODALS ── */
   const caseStudies = {
-    nexora: {
-      title: 'NEXORA',
-      subtitle: 'Brand identity — from wireframe to final 3D render.',
+    dreamcore: {
+      title: 'DREAMCORE',
+      subtitle: 'A digital dream archive — from first light to midnight.',
       steps: [
         {
           num: '01',
-          title: 'Wireframe & Concept',
-          desc: 'Initial layout exploration, grid systems and typographic hierarchy mapped in low-fidelity wireframes.',
-          label: 'Wireframe',
-          color: '#1a3318',
+          title: 'World & Atmosphere',
+          desc: 'Built a visual language around nostalgia, surrealism and quiet loneliness, led by a cinematic sunrise environment.',
+          label: 'Atmosphere',
+          color: '#6b6573',
         },
         {
           num: '02',
-          title: '3D Model & Blocking',
-          desc: 'Crystalline geometry built in Blender — material tests, lighting rigs and camera blocking for hero assets.',
-          label: '3D Model',
-          color: '#2a5628',
+          title: 'Five Memories',
+          desc: 'Sequenced five posters as one continuous day: morning, two afternoons, sunset and night.',
+          label: 'Poster Series',
+          color: '#b56856',
         },
         {
           num: '03',
-          title: 'Final Render',
-          desc: 'Polished renders with gradient lighting, colour grading and export for digital deliverables.',
-          label: 'Final Render',
-          color: '#3a7336',
+          title: 'Living Archive',
+          desc: 'Layered parallax, fog, light shifts and restrained transitions make the finished website feel like it is breathing.',
+          label: 'Interactive Experience',
+          color: '#e8b070',
         },
       ],
-      projectUrl: '/studio/project-nexora',
+      projectUrl: '/dreamcore',
     },
     chronex: {
       title: 'CHRONEX',

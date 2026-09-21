@@ -93,6 +93,19 @@ body:has(#heroTime)>footer{width:calc(100% - var(--rail));margin-left:var(--rail
   background-repeat:no-repeat;
   background-size:113% auto;
 }
+
+.record .record-image{
+  width:100%;
+  height:150px;
+  margin-bottom:22px;
+  display:block;
+  object-fit:cover;
+  object-position:center;
+  background:#0d0c0a;
+  border:1px solid var(--line);
+  transition:transform .55s cubic-bezier(.23,1,.32,1);
+}
+.record:hover .record-image{transform:scale(1.02)}
 .id-card-front>*:not(.id-card-profile){display:none}
 .id-card-front .id-card-profile{
   position:absolute;

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1118" />
+    <base href="/dreamcore/" />
+    <meta name="description" content="Dreamcore — one world, one day, five memories." />
+    <title>Dreamcore — Kush Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preload" as="image" href="assets/environments/hero-sunrise.webp" type="image/webp" fetchpriority="high" />
+    <link rel="stylesheet" href="styles.css?v=dream-motion-1" />
+    <script src="app.js?v=dream-motion-1" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#posters">Skip into the archive</a>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor cursor-dot" aria-hidden="true"></div>
+    <div class="cursor cursor-ring" aria-hidden="true"></div>
+
+    <main>
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero-scene" aria-hidden="true">
+          <div class="hero-layer hero-sky" data-depth="0.35"></div>
+          <div class="hero-layer hero-clouds" data-depth="0.7"></div>
+          <div class="hero-layer hero-city" data-depth="1.1"></div>
+          <div class="hero-layer hero-foreground" data-depth="1.7"></div>
+          <div class="hero-layer hero-water" data-depth="1.9"></div>
+          <div class="hero-light"></div>
+          <div class="hero-fog fog-one"></div>
+          <div class="hero-fog fog-two"></div>
+          <div class="particles"></div>
+        </div>
+
+        <div class="hero-vignette" aria-hidden="true"></div>
+        <div class="meta meta-top-left"><span>KUSH PORTFOLIO</span><span>DREAM / 001</span></div>
+        <button class="sound-toggle meta meta-top-right interactive" type="button" aria-pressed="false" aria-label="Ambient sound is off">SOUND: <span>OFF</span></button>
+        <span class="sound-status" role="status" aria-live="polite"></span>
+        <div class="meta meta-bottom-left"><span>05:42 AM</span><span>UNKNOWN LOCATION</span></div>
+        <div class="meta meta-bottom-right"><span>REALITY STATUS</span><span>UNCERTAIN</span></div>
+
+        <div class="hero-copy" data-reveal>
+          <p class="eyebrow">A DREAM ARCHIVE</p>
+          <h1 id="hero-title">Somewhere between<br />sleeping and remembering.</h1>
+          <a class="scroll-cue interactive" href="#posters"><span>SCROLL TO ENTER</span><i aria-hidden="true"></i></a>
+        </div>
+      </section>
+
+      <section class="archive" id="posters" aria-labelledby="posters-title">
+        <div class="archive-glow" aria-hidden="true"></div>
+        <header class="section-heading" data-reveal>
+          <p class="eyebrow">FEATURED WORK</p>
+          <h2 id="posters-title">Dreamcore Posters</h2>
+          <p class="section-note">ONE WORLD <span>·</span> ONE DAY <span>·</span> FIVE MEMORIES</p>
+        </header>
+
+        <div class="poster-rail" aria-label="Dreamcore poster collection">
+          <article class="poster-entry tone-morning" data-reveal>
+            <div class="poster-index"><span>01</span><span>05:42</span></div>
+            <button class="poster-card interactive" type="button" data-poster="01" data-title="MORNING" data-description="A new day. Same thoughts." aria-label="Open Morning poster">
+              <span class="poster-image-wrap"><img src="assets/posters/01-morning.webp" alt="Morning dreamscape poster with a blue sky, open arch and reflective water" width="1024" height="1536" loading="lazy" decoding="async" /></span>
+              <span class="poster-sheen" aria-hidden="true"></span>
+              <span class="poster-open">VIEW MEMORY <i>↗</i></span>
+            </button>
+            <div class="poster-caption"><h3>MORNING</h3><p>The world wakes before we do.</p></div>
+          </article>
+
+          <article class="poster-entry tone-afternoon-one" data-reveal>
+            <div class="poster-index"><span>02</span><span>12:16</span></div>
+            <button class="poster-card interactive" type="button" data-poster="02" data-title="AFTERNOON I" data-description="Familiar skies. Stranger thoughts." aria-label="Open Afternoon I poster">
+              <span class="poster-image-wrap"><img src="assets/posters/02-afternoon-i.webp" alt="Afternoon dreamscape poster with clouds, a doorway and a chair on grass" width="1024" height="1536" loading="lazy" decoding="async" /></span>
+              <span class="poster-sheen" aria-hidden="true"></span>
+              <span class="poster-open">VIEW MEMORY <i>↗</i></span>
+            </button>
+            <div class="poster-caption"><h3>AFTERNOON I</h3><p>Somewhere the same sky continues.</p></div>
+          </article>
+
+          <article class="poster-entry tone-afternoon-two" data-reveal>
+            <div class="poster-index"><span>03</span><span>16:38</span></div>
+            <button class="poster-card interactive" type="button" data-poster="03" data-title="AFTERNOON II" data-description="The light stayed. Everything else moved." aria-label="Open Afternoon II poster">
+              <span class="poster-image-wrap"><img src="assets/posters/03-afternoon-ii.webp" alt="Warm surreal interior poster framing an orange horizon above reflective water" width="1024" height="1536" loading="lazy" decoding="async" /></span>
+              <span class="poster-sheen" aria-hidden="true"></span>
+              <span class="poster-open">VIEW MEMORY <i>↗</i></span>
+            </button>
+            <div class="poster-caption"><h3>AFTERNOON II</h3><p>Light gathers in an empty room.</p></div>
+          </article>
+
+          <article class="poster-entry tone-sunset" data-reveal>
+            <div class="poster-index"><span>04</span><span>18:57</span></div>
+            <button class="poster-card interactive" type="button" data-poster="04" data-title="SUNSET" data-description="A quieter kind of far." aria-label="Open Sunset poster">
+              <span class="poster-image-wrap"><img src="assets/posters/04-sunset.webp" alt="Deep orange sunset poster with a solitary house reflected in water" width="1024" height="1536" loading="lazy" decoding="async" /></span>
+              <span class="poster-sheen" aria-hidden="true"></span>
+              <span class="poster-open">VIEW MEMORY <i>↗</i></span>
+            </button>
+            <div class="poster-caption"><h3>SUNSET</h3><p>The horizon remembers everything.</p></div>
+          </article>
+
+          <article class="poster-entry tone-night" data-reveal>
+            <div class="poster-index"><span>05</span><span>00:03</span></div>
+            <button class="poster-card interactive" type="button" data-poster="05" data-title="NIGHT" data-description="Still somewhere here." aria-label="Open Night poster">
+              <span class="poster-image-wrap"><img src="assets/posters/05-night.webp" alt="Moonlit night poster with a surreal open room and reflective pool" width="1024" height="1536" loading="lazy" decoding="async" /></span>
+              <span class="poster-sheen" aria-hidden="true"></span>
+              <span class="poster-open">VIEW MEMORY <i>↗</i></span>
+            </button>
+            <div class="poster-caption"><h3>NIGHT</h3><p>The dream keeps the lights on.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="about-copy" data-reveal>
+          <p class="eyebrow">FIELD NOTE / 006</p>
+          <h2 id="about-title">What is<br /><em>Dreamcore?</em></h2>
+          <div class="about-text">
+            <p>Dreamcore is a visual and emotional space inspired by dreams, memories and places that feel familiar, but never existed.</p>
+            <p>It’s a mixture of nostalgia, surrealism and quiet loneliness.</p>
+            <p>It’s the feeling of standing in a place you’ve never been, yet knowing it somehow.</p>
+            <p class="closing-line">A different world.<br />Same mind.</p>
+          </div>
+        </div>
+        <figure class="about-visual" data-reveal>
+          <div class="about-image"><img src="assets/environments/bedroom-morning.webp" alt="Quiet sunlit bedroom overlooking a distant dreamlike city" width="1448" height="1086" loading="lazy" decoding="async" /></div>
+          <figcaption><span>IMAGE / 006</span><span>SOMEONE WAS HERE</span></figcaption>
+        </figure>
+      </section>
+
+      <footer class="ending" aria-labelledby="ending-title">
+        <div class="ending-scene" aria-hidden="true"><div class="ending-image"></div><div class="ending-haze"></div></div>
+        <div class="ending-copy" data-reveal>
+          <p class="eyebrow">END OF RECORDING</p>
+          <h2 id="ending-title">Thank you for being here.</h2>
+          <p>MAYBE WE’VE BEEN HERE BEFORE.</p>
+        </div>
+        <div class="meta ending-left"><span>KUSH PORTFOLIO</span><span>DREAMS / 2026</span></div>
+        <div class="meta ending-right"><span>SOMEWHERE</span><span>BETWEEN</span><span>HERE AND THERE</span></div>
+      </footer>
+    </main>
+
+    <div class="memory-view" role="dialog" aria-modal="true" aria-labelledby="memory-title" aria-hidden="true">
+      <div class="memory-backdrop"></div>
+      <button class="memory-close interactive" type="button" aria-label="Close poster view"><span>RETURN</span><i aria-hidden="true">×</i></button>
+      <div class="memory-stage">
+        <div class="memory-art"><img src="" alt="" /></div>
+        <div class="memory-info"><span class="memory-number">01</span><h2 id="memory-title">MORNING</h2><p></p></div>
+      </div>
+    </div>
+  </body>
+</html>
