@@ -131,12 +131,19 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 }
 #heroCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;}
 #heroCanvas.dragging{cursor:grabbing;}
-.crt-screen::after{
-  content:'';position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(122deg,rgba(212,246,202,.10),transparent 33%),
-    radial-gradient(ellipse at center,transparent 45%,rgba(0,9,3,.62)),
-    repeating-linear-gradient(0deg,transparent 0 2px,rgba(1,12,4,.14) 2px 3px);
+.crt-screen::before{
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(1,12,4,.11) 2px 3px);
 }
+.crt-screen::after{
+  content:'';position:absolute;inset:0;z-index:2;pointer-events:none;
+  border-radius:7%;
+  background:radial-gradient(ellipse at 24% -32%,rgba(218,245,210,.075),transparent 66%),
+    radial-gradient(ellipse at 100% 70%,rgba(173,218,160,.025),transparent 55%),
+    radial-gradient(ellipse at center,transparent 48%,rgba(0,9,3,.65));
+  box-shadow:inset 0 0 13px 4px rgba(0,7,2,.65),inset 2px 3px 5px rgba(0,0,0,.45);
+}
+#heroCanvas{filter:drop-shadow(0 0 1px rgba(116,190,100,.12));}
 .hero-badge{
   position:absolute;bottom:2.5rem;right:2rem;
   background:var(--bg);color:var(--green);
@@ -1341,16 +1348,36 @@ mq.innerHTML = mHtml + mHtml;
 
   // Center the complete object while retaining the original mesh offsets.
   const bounds = new THREE.Box3().setFromObject(sculptureSpin);
+  // Flatten the embedded bottom of the knot onto the closed pedestal top.
+  // Bake its existing tilt first so the cut remains in the object's upright plane.
+  sculptureGeo.rotateX(sculpture.rotation.x);
+  sculpture.rotation.x = 0;
+  const contactY = plinth.position.y + 0.055;
+  const positions = sculptureGeo.attributes.position;
+  for (let i = 0; i < positions.count; i++)
+    positions.setY(i, Math.max(positions.getY(i), contactY));
+  positions.needsUpdate = true;
+  sculptureGeo.computeVertexNormals();
+  sculptureGeo.computeBoundingSphere();
   const center = bounds.getCenter(new THREE.Vector3());
   for (const mesh of sculptureSpin.children) mesh.position.sub(center);
   const radius = bounds.getSize(new THREE.Vector3()).length() / 2;
   const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
   const limitingAngle = Math.min(halfFov, Math.atan(Math.tan(halfFov) * camera.aspect));
   camera.position.set(0, 0, radius / Math.sin(limitingAngle) * 1.12);
-  camera.near = camera.position.z - radius - 0.2;
-  camera.far = camera.position.z + radius + 0.2;
+  sculptureSpin.scale.setScalar(1.35);
+  camera.near = camera.position.z - radius * 1.35 - 0.2;
+  camera.far = camera.position.z + radius * 1.35 + 0.2;
   camera.updateProjectionMatrix();
   sculptureSpin.rotation.y = -0.45;
+
+  // Gentle barrel distortion in display space, shared by both object materials.
+  for (const material of [sculptureMat, plinth.material]) {
+    material.onBeforeCompile = shader => {
+      shader.vertexShader = shader.vertexShader.replace('#include <project_vertex>',
+        '#include <project_vertex>\nvec2 glassUV = gl_Position.xy / gl_Position.w;\ngl_Position.xy *= 0.997 + 0.003 * dot(glassUV, glassUV);');
+    };
+  }
 
   const art = canvas.closest('svg');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -1373,6 +1400,10 @@ mq.innerHTML = mHtml + mHtml;
     const z = distance <= 0.5 ? Math.sqrt(1 - distance) : 0.5 / Math.sqrt(distance);
     return result.set(x, y, z).normalize();
   }
+  const recoveryFrom = new THREE.Quaternion();
+  const recoveryTo = new THREE.Quaternion();
+  let recoveryPending = false, recovering = false, recoveryStart = 0;
+  let uprightYaw = -0.45;
   let pointer = null, lastMove = 0;
   let resumeAt = 0, visible = false, frame = 0, last = 0;
 
@@ -1396,9 +1427,27 @@ mq.innerHTML = mHtml + mHtml;
       if (speed > 0.00001)
         sculptureSpin.quaternion.premultiply(turn.setFromAxisAngle(axis.copy(velocity).divideScalar(speed), speed * travel)).normalize();
       velocity.multiplyScalar(decay);
-      const autoSeconds = Math.min(seconds, Math.max(0, now - resumeAt) / 1000);
-      const ramp = Math.min(1, Math.max(0, now - resumeAt) / 700);
-      rotate(0, autoSpeed * autoSeconds * ramp * ramp * (3 - 2 * ramp));
+      if (recoveryPending && now >= resumeAt) {
+        recoveryPending = false;
+        recovering = true;
+        recoveryStart = now;
+        recoveryFrom.copy(sculptureSpin.quaternion);
+        // The Y twist is the closest upright quaternion. At the upside-down
+        // singularity retain the last reliable horizontal heading.
+        const q = recoveryFrom;
+        if (Math.hypot(q.y, q.w) > 0.0001) uprightYaw = 2 * Math.atan2(q.y, q.w);
+        recoveryTo.setFromAxisAngle(axis.set(0, 1, 0), uprightYaw);
+        velocity.set(0, 0, 0);
+      }
+      if (recovering) {
+        const t = Math.min(1, (now - recoveryStart) / 1500);
+        sculptureSpin.quaternion.slerpQuaternions(recoveryFrom, recoveryTo, t * t * (3 - 2 * t));
+        if (t === 1) { recovering = false; resumeAt = now; }
+      } else if (!recoveryPending) {
+        const autoSeconds = Math.min(seconds, Math.max(0, now - resumeAt) / 1000);
+        const ramp = Math.min(1, Math.max(0, now - resumeAt) / 700);
+        rotate(0, autoSpeed * autoSeconds * ramp * ramp * (3 - 2 * ramp));
+      }
     }
     last = now;
     renderer.render(scene, camera);
@@ -1411,6 +1460,7 @@ mq.innerHTML = mHtml + mHtml;
   }
   canvas.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0 || pointer !== null) return;
+    recoveryPending = recovering = false;
     pointer = event.pointerId;
     canvas.setPointerCapture(pointer);
     canvas.classList.add('dragging');
@@ -1446,6 +1496,7 @@ mq.innerHTML = mHtml + mHtml;
     canvas.classList.remove('dragging');
     last = performance.now();
     resumeAt = last + 2000;
+    recoveryPending = true;
     schedule();
   }
   canvas.addEventListener('pointermove', drag);
