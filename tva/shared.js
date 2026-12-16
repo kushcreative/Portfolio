@@ -1,5 +1,5 @@
 void import('/router.js');
-const motionReady=import('/motion.js?v=mobile-tap-flip');
+const motionReady=import('/motion.js?v=tva-recovery-20261216');
 
 (()=>{'use strict';
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
