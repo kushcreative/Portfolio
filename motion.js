@@ -365,209 +365,116 @@ function initTVACard() {
   const card = scene?.querySelector('.tva-id-card');
   if (!scene || !card) return;
 
-  scene.style.animation = 'none';
-  const state = { rx: 0, ry: 0, rz: 0 };
-  let animation;
-  let autoTimer;
-  let autoDirection = 1;
-  let dragSafetyTimer;
-  let activePointerId;
-  let dragging = false;
-  let suppressClick = false;
-  let dragDistance = 0;
-  let startX = 0;
-  let startY = 0;
-  let startRX = 0;
-  let startRY = 0;
+  scene.addEventListener('dragstart', event => event.preventDefault());
+  scene.addEventListener('selectstart', event => event.preventDefault());
 
-  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-  const render = () => {
-    if (![state.rx, state.ry, state.rz].every(Number.isFinite)) {
-      state.rx = 0;
-      state.ry = 0;
-      state.rz = 0;
-    }
-    card.style.transform = `rotateX(${state.rx}deg) rotateY(${state.ry}deg) rotateZ(${state.rz}deg)`;
-    const back = Math.abs(Math.round(state.ry / 180)) % 2 === 1;
+  const rotation = { x: 0, y: 0 };
+  let pointer = null, startX = 0, startY = 0, startRotationX = 0, startRotationY = 0;
+  let moved = false, suppressClick = false, resumeAt = 0, lastTime = 0, frame = 0;
+  let flip = null, recovery = null, hoverX = 0, hoverTarget = 0;
+  const paint = () => {
+    card.style.transform = `rotateX(${rotation.x + hoverX}deg) rotateY(${rotation.y}deg)`;
+    const back = Math.abs(Math.round(rotation.y / 180)) % 2 === 1;
     scene.setAttribute('aria-pressed', String(back));
-    scene.setAttribute(
-      'aria-label',
-      `Interactive TVA identification card showing the ${back ? 'back' : 'front'}. Drag to rotate or press Enter to flip.`
-    );
+    scene.setAttribute('aria-label', `Interactive TVA identification card showing the ${back ? 'back' : 'front'}. Drag to rotate or press Enter to flip.`);
   };
-
-  const stop = () => {
-    clearTimeout(autoTimer);
-    animation?.stop();
-    animation = undefined;
-  };
-
-  const scheduleAuto = (delay = 2200) => {
-    clearTimeout(autoTimer);
-    if (reducedMotion || dragging || document.hidden) return;
-    autoTimer = setTimeout(() => {
-      const readableFace = Math.round(state.ry / 180) * 180;
-      animation = animate(state, {
-        rx: autoDirection * 1.5,
-        ry: readableFace + autoDirection * 8,
-        rz: 0,
-      }, {
-        duration: 4.8,
-        ease: 'easeInOut',
-        onUpdate: render,
-        onComplete: () => {
-          autoDirection *= -1;
-          scheduleAuto(0);
-        },
-      });
-    }, delay);
-  };
-
-  const springTo = (target, resumeAuto = false) => {
-    stop();
-    if (reducedMotion) {
-      Object.assign(state, target);
-      render();
-      return;
-    }
-    animation = animate(state, target, {
-      type: 'spring',
-      stiffness: 210,
-      damping: 27,
-      mass: 0.78,
-      onUpdate: render,
-      onComplete: resumeAuto ? () => scheduleAuto() : undefined,
-    });
-  };
-
-  const settle = (flip = false) => {
-    const targetY = flip
-      ? Math.round(state.ry / 180) * 180 + 180
-      : Math.round(state.ry / 180) * 180;
-    springTo({ rx: 0, ry: targetY, rz: 0 }, true);
-  };
-
-  const armDragSafety = () => {
-    clearTimeout(dragSafetyTimer);
-    dragSafetyTimer = setTimeout(() => {
-      if (!dragging) return;
-      dragging = false;
-      dragDistance = Math.max(dragDistance, 7);
-      suppressClick = true;
-      scene.classList.remove('is-dragging');
-      if (activePointerId !== undefined && scene.hasPointerCapture(activePointerId)) {
-        scene.releasePointerCapture(activePointerId);
+  const draw = now => {
+    frame = 0;
+    if (document.hidden) return;
+    const elapsed = lastTime ? Math.min(now - lastTime, 100) : 0;
+    lastTime = now;
+    if (recovery && pointer === null && now >= recovery.start) {
+      if (!recovery.from) {
+        recovery.from = { x: rotation.x, y: rotation.y };
+        recovery.targetY = Math.round(rotation.y / 360) * 360;
       }
-      activePointerId = undefined;
-      settle(false);
-    }, 1600);
+      const t = reducedMotion ? 1 : Math.min(1, (now - recovery.start) / 1500);
+      const progress = t * t * (3 - 2 * t);
+      rotation.x = recovery.from.x * (1 - progress);
+      rotation.y = recovery.from.y + (recovery.targetY - recovery.from.y) * progress;
+      if (t === 1) {
+        recovery = null;
+        resumeAt = now;
+      }
+    } else if (flip) {
+      const t = Math.min(1, (now - flip.start) / 500);
+      rotation.y = flip.from + 180 * (t * t * (3 - 2 * t));
+      if (t === 1) { flip = null; resumeAt = now + 2000; }
+    } else if (!recovery && pointer === null && !reducedMotion && now > resumeAt) {
+      const ramp = Math.min(1, (now - resumeAt) / 500);
+      rotation.y += elapsed * 360 / 25000 * ramp;
+    }
+    hoverX += (hoverTarget - hoverX) * (1 - Math.exp(-elapsed / 160));
+    paint();
+    if (!reducedMotion || flip || recovery) frame = requestAnimationFrame(draw);
   };
-
-  scene.addEventListener('pointerdown', (event) => {
-    if (event.button !== 0) return;
-    stop();
-    dragging = true;
-    suppressClick = false;
-    dragDistance = 0;
-    startX = event.clientX;
-    startY = event.clientY;
-    startRX = state.rx;
-    startRY = state.ry;
-    activePointerId = event.pointerId;
+  function wake() {
+    if (!frame && !document.hidden) { lastTime = 0; frame = requestAnimationFrame(draw); }
+  }
+  function toggleFace() {
+    recovery = null;
+    flip = { from: rotation.y, start: performance.now() };
+    wake();
+  }
+  scene.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || pointer !== null) return;
+    pointer = event.pointerId;
+    flip = null;
+    recovery = null;
+    moved = false;
+    startX = event.clientX; startY = event.clientY;
+    startRotationX = rotation.x; startRotationY = rotation.y;
     scene.classList.add('is-dragging');
-    scene.setPointerCapture(event.pointerId);
-    armDragSafety();
+    scene.setPointerCapture(pointer);
   });
-
-  scene.addEventListener('pointermove', (event) => {
-    if (dragging) {
-      const dx = event.clientX - startX;
-      const dy = event.clientY - startY;
-      dragDistance = Math.max(dragDistance, Math.hypot(dx, dy));
-      if (dragDistance >= 7) suppressClick = true;
-      springTo({
-        rx: clamp(startRX - dy * 0.2, -18, 18),
-        ry: startRY + dx * 0.72,
-      });
-      armDragSafety();
-      if (Math.abs(dx) > Math.abs(dy)) event.preventDefault();
-      return;
-    }
-
-    if (event.pointerType === 'mouse') {
+  scene.addEventListener('pointermove', event => {
+    if (pointer === null && event.pointerType === 'mouse') {
       const bounds = scene.getBoundingClientRect();
-      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-      const baseY = Math.round(state.ry / 180) * 180;
-      springTo({ rx: -y * 7, ry: baseY + x * 10 });
-    }
-  });
-
-  const release = (event) => {
-    if (!dragging) return;
-    dragging = false;
-    if (event?.type !== 'pointerup' || dragDistance >= 7) suppressClick = true;
-    clearTimeout(dragSafetyTimer);
-    scene.classList.remove('is-dragging');
-    const pointerId = event?.pointerId ?? activePointerId;
-    if (pointerId !== undefined && scene.hasPointerCapture(pointerId)) {
-      scene.releasePointerCapture(pointerId);
-    }
-    activePointerId = undefined;
-    settle(false);
-  };
-
-  scene.addEventListener('pointerup', release);
-  scene.addEventListener('pointercancel', release);
-  scene.addEventListener('lostpointercapture', release);
-  scene.addEventListener('click', (event) => {
-    if (suppressClick) {
-      suppressClick = false;
-      event.preventDefault();
+      hoverTarget = -((event.clientY - bounds.top) / bounds.height - .5) * 7;
+      wake();
       return;
     }
-    settle(true);
+    if (event.pointerId !== pointer) return;
+    const dx = event.clientX - startX, dy = event.clientY - startY;
+    if (Math.hypot(dx, dy) > 7) moved = true;
+    rotation.x = Math.max(-18, Math.min(18, startRotationX - dy * .2));
+    rotation.y = startRotationY + dx * .72;
+    paint();
+    if (Math.abs(dx) > Math.abs(dy)) event.preventDefault();
   });
-  window.addEventListener('pointerup', release, true);
-  window.addEventListener('pointercancel', release, true);
-  window.addEventListener('blur', () => {
-    if (!dragging) return;
-    dragDistance = Math.max(dragDistance, 7);
-    release();
+  function release(event) {
+    if (event.pointerId !== pointer) return;
+    pointer = null;
+    scene.classList.remove('is-dragging');
+    suppressClick = moved || event.type !== 'pointerup';
+    if (scene.hasPointerCapture(event.pointerId)) scene.releasePointerCapture(event.pointerId);
+    resumeAt = performance.now() + 2000;
+    if (moved) {
+      recovery = { start: resumeAt, from: null };
+    }
+    wake();
+  }
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
+    scene.addEventListener(type, release);
+  scene.addEventListener('pointerleave', () => { hoverTarget = 0; wake(); });
+  scene.addEventListener('click', event => {
+    if (suppressClick) { suppressClick = false; event.preventDefault(); return; }
+    toggleFace();
   });
-  scene.addEventListener('pointerleave', () => {
-    if (!dragging) settle(false);
-  });
-  scene.addEventListener('keydown', (event) => {
+  scene.addEventListener('keydown', event => {
     if ((event.key === 'Enter' || event.key === ' ') && !event.repeat) {
-      event.preventDefault();
-      settle(true);
+      event.preventDefault(); toggleFace();
     }
   });
-
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      clearTimeout(dragSafetyTimer);
-      dragging = false;
-      activePointerId = undefined;
-      scene.classList.remove('is-dragging');
-      stop();
-    } else {
-      state.rx = 0;
-      state.ry = Math.round(state.ry / 180) * 180;
-      state.rz = 0;
-      render();
-      scheduleAuto();
-    }
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0; lastTime = 0;
+      pointer = null; scene.classList.remove('is-dragging');
+    } else { resumeAt = performance.now() + 2000; wake(); }
   });
-
-  window.addEventListener('pagehide', stop, { once: true });
-  card.style.transformOrigin = '50% 50%';
-  state.rx = 0;
-  state.ry = 0;
-  state.rz = 0;
-  render();
-  scheduleAuto();
+  paint();
+  wake();
 }
 
 function showReducedMotionContent() {
