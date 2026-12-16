@@ -131,19 +131,27 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 }
 #heroCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;}
 #heroCanvas.dragging{cursor:grabbing;}
-.crt-screen::before{
-  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(1,12,4,.11) 2px 3px);
+.crt-screen{isolation:isolate;}
+.crt-layer{position:absolute;inset:0;pointer-events:none;}
+.crt-phosphor{z-index:0;background:radial-gradient(ellipse at 47% 45%,#203e26,#102516 65%,#09170e);}
+#heroCanvas{z-index:1;filter:drop-shadow(0 0 1px rgba(116,190,100,.12));}
+.crt-scanlines{z-index:2;background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(1,12,4,.14) 2px 3px);}
+.crt-glass-reflection{
+  z-index:3;
+  background:radial-gradient(ellipse 100% 76% at 12% -21%,rgba(223,241,213,.38) 0%,rgba(218,238,209,.23) 43%,rgba(212,234,202,.085) 65%,transparent 73%),
+    linear-gradient(126deg,rgba(229,242,219,.08),transparent 43%);
 }
-.crt-screen::after{
-  content:'';position:absolute;inset:0;z-index:2;pointer-events:none;
-  border-radius:7%;
-  background:radial-gradient(ellipse at 24% -32%,rgba(218,245,210,.075),transparent 66%),
-    radial-gradient(ellipse at 100% 70%,rgba(173,218,160,.025),transparent 55%),
-    radial-gradient(ellipse at center,transparent 48%,rgba(0,9,3,.65));
-  box-shadow:inset 0 0 13px 4px rgba(0,7,2,.65),inset 2px 3px 5px rgba(0,0,0,.45);
+.crt-glass-tint{
+  z-index:4;
+  background:linear-gradient(135deg,rgba(183,214,166,.035),rgba(12,36,22,.055) 55%,rgba(164,202,149,.035));
+  box-shadow:inset 0 0 20px rgba(100,150,95,.035);
+  backdrop-filter:blur(.18px);
 }
-#heroCanvas{filter:drop-shadow(0 0 1px rgba(116,190,100,.12));}
+.crt-inner-bezel{
+  z-index:5;border-radius:7%;
+  background:radial-gradient(ellipse at center,transparent 45%,rgba(0,9,3,.58));
+  box-shadow:inset 0 0 15px 4px rgba(0,7,2,.64),inset 3px 5px 7px rgba(0,0,0,.55),inset -1px -1px 2px rgba(166,197,147,.12);
+}
 .hero-badge{
   position:absolute;bottom:2.5rem;right:2rem;
   background:var(--bg);color:var(--green);
@@ -919,13 +927,25 @@ footer{
       <svg class="crt-art" viewBox="0 0 600 520" aria-hidden="true">
         <defs>
           <clipPath id="crtGlass"><path d="M153 114 Q272 97 405 95 Q423 94 423 110 L417 337 Q417 354 402 354 Q261 356 141 346 Q129 346 129 333 Q125 230 136 140 Q138 117 153 114Z"/></clipPath>
+          <mask id="crtBezelMask" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="520">
+            <rect width="600" height="520" fill="black"/>
+            <path d="M153 114 Q272 97 405 95 Q423 94 423 110 L417 337 Q417 354 402 354 Q261 356 141 346 Q129 346 129 333 Q125 230 136 140 Q138 117 153 114Z" fill="black" stroke="white" stroke-width="4"/>
+          </mask>
         </defs>
-        <image href="/studio/crt-monitor.webp" width="600" height="520" preserveAspectRatio="none"/>
+        <image href="/studio/crt-monitor.webp" width="600" height="520" preserveAspectRatio="none" style="pointer-events:none"/>
         <g clip-path="url(#crtGlass)">
           <foreignObject width="600" height="520">
-            <div class="crt-screen" id="crtScreen"><canvas id="heroCanvas"></canvas></div>
+            <div class="crt-screen" id="crtScreen">
+              <div class="crt-layer crt-phosphor" aria-hidden="true"></div>
+              <canvas id="heroCanvas"></canvas>
+              <div class="crt-layer crt-scanlines" aria-hidden="true"></div>
+              <div class="crt-layer crt-glass-reflection" aria-hidden="true"></div>
+              <div class="crt-layer crt-glass-tint" aria-hidden="true"></div>
+              <div class="crt-layer crt-inner-bezel" aria-hidden="true"></div>
+            </div>
           </foreignObject>
         </g>
+        <image class="crt-foreground-bezel" href="/studio/crt-monitor.webp" width="600" height="520" preserveAspectRatio="none" mask="url(#crtBezelMask)" style="pointer-events:none"/>
       </svg>
     </div>
     <div class="hero-badge" aria-label="Available for work"><span class="hero-badge-dot"></span>Available for Work</div>
@@ -1365,9 +1385,9 @@ mq.innerHTML = mHtml + mHtml;
   const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
   const limitingAngle = Math.min(halfFov, Math.atan(Math.tan(halfFov) * camera.aspect));
   camera.position.set(0, 0, radius / Math.sin(limitingAngle) * 1.12);
-  sculptureSpin.scale.setScalar(1.35);
-  camera.near = camera.position.z - radius * 1.35 - 0.2;
-  camera.far = camera.position.z + radius * 1.35 + 0.2;
+  sculptureSpin.scale.setScalar(1.1475);
+  camera.near = camera.position.z - radius * 1.1475 - 0.2;
+  camera.far = camera.position.z + radius * 1.1475 + 0.2;
   camera.updateProjectionMatrix();
   sculptureSpin.rotation.y = -0.45;
 
