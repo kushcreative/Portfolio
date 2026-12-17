@@ -206,3 +206,11 @@ body:has(#heroTime)>footer{width:calc(100% - var(--rail));margin-left:var(--rail
   text-rendering:optimizeLegibility;
 }
 .id-card-front .id-card-profile dd{text-shadow:none}
+.tva-service-catalogue{grid-template-columns:repeat(5,minmax(0,1fr))}
+.tva-service-catalogue .service{min-width:0;padding:24px 18px;transition:background .25s,border-color .25s}
+.tva-service-catalogue .service:hover{background:var(--char)}
+.tva-service-catalogue .service h3{font-size:clamp(21px,1.75vw,29px);overflow-wrap:anywhere}
+.tva-service-catalogue .service-list{list-style:none;margin:0;padding:0;color:var(--muted);font-size:11px;line-height:1.8}
+@media(max-width:1200px){.tva-service-catalogue{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){.tva-service-catalogue{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.tva-service-catalogue{grid-template-columns:1fr}}
