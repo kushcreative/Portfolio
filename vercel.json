@@ -2,33 +2,141 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": false,
   "redirects": [
-    { "source": "/studio/index.html", "destination": "/studio", "permanent": true },
-    { "source": "/tva/index.html", "destination": "/tva", "permanent": true },
-    { "source": "/studio/project-nexora", "destination": "/dreamcore", "permanent": true },
-    { "source": "/tva/project-nexora", "destination": "/dreamcore", "permanent": true }
+    {
+      "source": "/tva/project-nexora.html",
+      "destination": "/dreamcore",
+      "permanent": true
+    },
+    {
+      "source": "/tva/project-chronex.html",
+      "destination": "/tva/work",
+      "permanent": true
+    },
+    {
+      "source": "/tva/project-chronex",
+      "destination": "/tva/work",
+      "permanent": true
+    },
+    {
+      "source": "/studio/project-nexora.html",
+      "destination": "/dreamcore",
+      "permanent": true
+    },
+    {
+      "source": "/studio/project-chronex.html",
+      "destination": "/studio/work",
+      "permanent": true
+    },
+    {
+      "source": "/studio/project-chronex",
+      "destination": "/studio/work",
+      "permanent": true
+    },
+    {
+      "source": "/studio/index.html",
+      "destination": "/studio",
+      "permanent": true
+    },
+    {
+      "source": "/tva/index.html",
+      "destination": "/tva",
+      "permanent": true
+    },
+    {
+      "source": "/studio/project-nexora",
+      "destination": "/dreamcore",
+      "permanent": true
+    },
+    {
+      "source": "/tva/project-nexora",
+      "destination": "/dreamcore",
+      "permanent": true
+    }
   ],
   "rewrites": [
-    { "source": "/dreamcore", "destination": "/dreamcore/index.html" },
-    { "source": "/tva", "destination": "/tva/index.html" },
-    { "source": "/tva/work", "destination": "/tva/work.html" },
-    { "source": "/tva/creative-os", "destination": "/tva/creative-os.html" },
-    { "source": "/tva/lab", "destination": "/tva/creative-os.html" },
-    { "source": "/tva/about", "destination": "/tva/about.html" },
-    { "source": "/tva/contact", "destination": "/tva/contact.html" },
-    { "source": "/tva/project-nexora", "destination": "/tva/project-nexora.html" },
-    { "source": "/tva/project-chronex", "destination": "/tva/project-chronex.html" },
-    { "source": "/tva/project-echoes", "destination": "/tva/project-echoes.html" },
-    { "source": "/tva/project-poster", "destination": "/tva/project-poster.html" },
-
-    { "source": "/studio", "destination": "/studio/index.html" },
-    { "source": "/studio/work", "destination": "/studio/work.html" },
-    { "source": "/studio/creative-os", "destination": "/studio/creative-os.html" },
-    { "source": "/studio/about", "destination": "/studio/about.html" },
-    { "source": "/studio/contact", "destination": "/studio/contact.html" },
-    { "source": "/studio/lab", "destination": "/studio/lab.html" },
-    { "source": "/studio/project-nexora", "destination": "/studio/project-nexora.html" },
-    { "source": "/studio/project-chronex", "destination": "/studio/project-chronex.html" },
-    { "source": "/studio/project-echoes", "destination": "/studio/project-echoes.html" },
-    { "source": "/studio/project-poster", "destination": "/studio/project-poster.html" }
+    {
+      "source": "/dreamcore",
+      "destination": "/dreamcore/index.html"
+    },
+    {
+      "source": "/tva",
+      "destination": "/tva/index.html"
+    },
+    {
+      "source": "/tva/work",
+      "destination": "/tva/work.html"
+    },
+    {
+      "source": "/tva/creative-os",
+      "destination": "/tva/creative-os.html"
+    },
+    {
+      "source": "/tva/lab",
+      "destination": "/tva/creative-os.html"
+    },
+    {
+      "source": "/tva/about",
+      "destination": "/tva/about.html"
+    },
+    {
+      "source": "/tva/contact",
+      "destination": "/tva/contact.html"
+    },
+    {
+      "source": "/tva/project-nexora",
+      "destination": "/tva/project-nexora.html"
+    },
+    {
+      "source": "/tva/project-chronex",
+      "destination": "/tva/project-chronex.html"
+    },
+    {
+      "source": "/tva/project-echoes",
+      "destination": "/tva/project-echoes.html"
+    },
+    {
+      "source": "/tva/project-poster",
+      "destination": "/tva/project-poster.html"
+    },
+    {
+      "source": "/studio",
+      "destination": "/studio/index.html"
+    },
+    {
+      "source": "/studio/work",
+      "destination": "/studio/work.html"
+    },
+    {
+      "source": "/studio/creative-os",
+      "destination": "/studio/creative-os.html"
+    },
+    {
+      "source": "/studio/about",
+      "destination": "/studio/about.html"
+    },
+    {
+      "source": "/studio/contact",
+      "destination": "/studio/contact.html"
+    },
+    {
+      "source": "/studio/lab",
+      "destination": "/studio/lab.html"
+    },
+    {
+      "source": "/studio/project-nexora",
+      "destination": "/studio/project-nexora.html"
+    },
+    {
+      "source": "/studio/project-chronex",
+      "destination": "/studio/project-chronex.html"
+    },
+    {
+      "source": "/studio/project-echoes",
+      "destination": "/studio/project-echoes.html"
+    },
+    {
+      "source": "/studio/project-poster",
+      "destination": "/studio/project-poster.html"
+    }
   ]
 }
