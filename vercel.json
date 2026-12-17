@@ -3,11 +3,6 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/tva/project-nexora.html",
-      "destination": "/dreamcore",
-      "permanent": true
-    },
-    {
       "source": "/tva/project-chronex.html",
       "destination": "/tva/work",
       "permanent": true
@@ -15,11 +10,6 @@
     {
       "source": "/tva/project-chronex",
       "destination": "/tva/work",
-      "permanent": true
-    },
-    {
-      "source": "/studio/project-nexora.html",
-      "destination": "/dreamcore",
       "permanent": true
     },
     {
@@ -43,21 +33,37 @@
       "permanent": true
     },
     {
-      "source": "/studio/project-nexora",
-      "destination": "/dreamcore",
-      "permanent": true
+      "source": "/dreamcore",
+      "destination": "/studio/work",
+      "permanent": false
     },
     {
-      "source": "/tva/project-nexora",
-      "destination": "/dreamcore",
-      "permanent": true
+      "source": "/dreamcore/:path*",
+      "destination": "/studio/work",
+      "permanent": false
+    },
+    {
+      "source": "/studio/project-poster",
+      "destination": "/studio/work",
+      "permanent": false
+    },
+    {
+      "source": "/studio/project-poster.html",
+      "destination": "/studio/work",
+      "permanent": false
+    },
+    {
+      "source": "/tva/project-poster",
+      "destination": "/tva/work",
+      "permanent": false
+    },
+    {
+      "source": "/tva/project-poster.html",
+      "destination": "/tva/work",
+      "permanent": false
     }
   ],
   "rewrites": [
-    {
-      "source": "/dreamcore",
-      "destination": "/dreamcore/index.html"
-    },
     {
       "source": "/tva",
       "destination": "/tva/index.html"
@@ -93,10 +99,6 @@
     {
       "source": "/tva/project-echoes",
       "destination": "/tva/project-echoes.html"
-    },
-    {
-      "source": "/tva/project-poster",
-      "destination": "/tva/project-poster.html"
     },
     {
       "source": "/studio",
@@ -135,8 +137,12 @@
       "destination": "/studio/project-echoes.html"
     },
     {
-      "source": "/studio/project-poster",
-      "destination": "/studio/project-poster.html"
+      "source": "/studio/nexora",
+      "destination": "/studio/project-nexora.html"
+    },
+    {
+      "source": "/tva/nexora",
+      "destination": "/tva/project-nexora.html"
     }
   ]
 }

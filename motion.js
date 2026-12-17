@@ -243,9 +243,10 @@ function initSectionScroll() {
 
 function initWorkScroll() {
   const groups = [
+    ['.gallery-cell', ':scope > .pdf-preview'],
     ['.projects-grid', ':scope > .proj-card'],
     ['.work-grid', ':scope > .work-card'],
-    ['.grid.cols-2', ':scope > .record'],
+    ['.grid.cols-2', ':scope > .record, :scope > .line-cell > .record'],
   ];
 
   groups.forEach(([containerSelector, childSelector]) => {
