@@ -200,7 +200,20 @@ body:has(#heroTime)>footer{width:calc(100% - var(--rail));margin-left:var(--rail
 .id-card-face{border-radius:24px;box-shadow:inset 0 0 0 1px rgba(243,196,148,.35),inset 0 0 3px rgba(24,12,8,.8);-webkit-backface-visibility:hidden}
 @media(max-width:540px){.id-card-face,.id-card-core span{border-radius:21px}}
 .id-card-scene,.id-card-scene *{-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
-.id-card-scene{touch-action:none}
+.id-card-scene{touch-action:pan-y pinch-zoom}
+@media(max-width:540px), (max-height:540px) and (max-width:940px) and (pointer:coarse){
+  .site-main .hero:has(.id-card-stage){row-gap:28px;padding-bottom:52px;min-height:0}
+  .hero .id-card-stage{
+    position:relative;width:min(64vw,232px,29svh);margin:0 auto;justify-self:center;
+  }
+  /* Reserve just the scaled 55:88 footprint and keep the hint in normal flow. */
+  .id-card-stage::before{content:"";display:block;aspect-ratio:55/88}
+  .id-card-stage .id-card-scene{
+    position:absolute;top:0;left:50%;width:320px;margin-left:-160px;
+    transform-origin:50% 0;scale:var(--mobile-scale,.725)
+  }
+  .id-card-stage .id-card-hint{margin:10px -36px 0}
+}
 .id-card-front .id-card-profile{
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
