@@ -63,7 +63,7 @@ def main(folder):
         match = re.search(r"^Title:[ \t]*(.+)$",meta,re.M)
         title = (match[1] if match else pdf.stem).strip()
         key = slugify(pdf.stem)
-        slug = next((k for k,v in items.items() if slugify(v["title"])==slugify(title) or v.get("sourceKey")==key),key)
+        slug = next((k for k,v in items.items() if slugify(v.get("sourceTitle",v["title"]))==slugify(title) or v.get("sourceKey")==key),key)
         if not slug or len(slug)>140 or slug in seen or (slug in items and items[slug].get("sourceKey",slug)!=key):
             print("Review conflicting name:",pdf.name)
             continue
@@ -83,6 +83,9 @@ def main(folder):
                          description=info.get("description",old.get("description","")),
                          width=sizes[0][0],height=sizes[0][1],
                          sizes=sizes,pages=pages,sourceKey=key,sha256=sha,artHash=signature)
+            # Retain curated display titles when a source PDF is revised.
+            if "sourceTitle" in old:
+                entry.update(title=old["title"], sourceTitle=title)
             dest=OUT/slug
             if dest.exists() and not old:
                 raise FileExistsError(f"Unmanaged project directory: {dest}")
