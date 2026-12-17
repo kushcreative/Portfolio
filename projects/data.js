@@ -86,7 +86,8 @@ window.portfolioProjects = {
     "artHash": "c022867f8ee5214395f250a480a0bc07eb67a8c37944cf43dded34cbcaa5c390"
   },
   "armoured-desert-guardian-with-crescent-staff": {
-    "title": "Armoured Desert Guardian with Crescent Staff",
+    "title": "Desert Guardian",
+    "sourceTitle": "Armoured Desert Guardian with Crescent Staff",
     "category": "Illustration Design",
     "filter": "illustration-design",
     "description": "",
@@ -109,7 +110,8 @@ window.portfolioProjects = {
     "artHash": "8a1ed0beebea0afee7c3b125d248945eaa526b47e149892ad606032d7a5e6c10"
   },
   "dramatic-chessboard-under-the-giant-moon": {
-    "title": "Dramatic Chessboard Under the Giant Moon",
+    "title": "King's Gambit",
+    "sourceTitle": "Dramatic Chessboard Under the Giant Moon",
     "category": "Illustration Design",
     "filter": "illustration-design",
     "description": "",
@@ -132,7 +134,8 @@ window.portfolioProjects = {
     "artHash": "18eaaa7f20036ab288c7c53f549312e10171a68c16e0b503d7bc52b561ecf44a"
   },
   "duotone-anime-girl-with-lollipop": {
-    "title": "Duotone Anime Girl with Lollipop",
+    "title": "Duotone Muse",
+    "sourceTitle": "Duotone Anime Girl with Lollipop",
     "category": "Illustration Design",
     "filter": "illustration-design",
     "description": "",
@@ -155,7 +158,8 @@ window.portfolioProjects = {
     "artHash": "05d0d6aab5066e46e2832fb00ebaa21c54169591ea541ea02249b0c3b0892114"
   },
   "japanese-retro-record-shop-isometric-scene": {
-    "title": "Japanese Retro Record Shop Isometric Scene",
+    "title": "Tokyo Vinyl",
+    "sourceTitle": "Japanese Retro Record Shop Isometric Scene",
     "category": "Illustration Design",
     "filter": "illustration-design",
     "description": "",
@@ -178,7 +182,8 @@ window.portfolioProjects = {
     "artHash": "a67e2cb23fa5e1c98e92c732ac7cd45f82d5f93832fd07c3edc2c2f776db094e"
   },
   "modern-rooftop-cafe-under-blue-skies": {
-    "title": "Modern Rooftop Café Under Blue Skies",
+    "title": "Modern Rooftop Café",
+    "sourceTitle": "Modern Rooftop Café Under Blue Skies",
     "category": "Illustration Design",
     "filter": "illustration-design",
     "description": "",
@@ -201,7 +206,8 @@ window.portfolioProjects = {
     "artHash": "d9a14dec89e6cc7a9f41b1d8e606664145bdfed464a78f2e958c1fbbb67229db"
   },
   "orion-space-research-station": {
-    "title": "Orion Space Research Station",
+    "title": "Orbital Station",
+    "sourceTitle": "Orion Space Research Station",
     "category": "Illustration Design",
     "filter": "illustration-design",
     "description": "",
@@ -224,7 +230,8 @@ window.portfolioProjects = {
     "artHash": "4778d862abd12ca9fc1ac00fd0e3687311d14a7a77183f006f6200a4543d4946"
   },
   "vinyl-jazz-lounge-with-saxophone": {
-    "title": "Vinyl Jazz Lounge with Saxophone",
+    "title": "Midnight Jazz",
+    "sourceTitle": "Vinyl Jazz Lounge with Saxophone",
     "category": "Illustration Design",
     "filter": "illustration-design",
     "description": "",
@@ -247,7 +254,8 @@ window.portfolioProjects = {
     "artHash": "7b393208f1e3af451b6156e46372350f64bc13189aa26718c0f2527e79f7c355"
   },
   "warm-morning-light-by-the-window": {
-    "title": "Warm Morning Light by the Window",
+    "title": "Warm Morning Light",
+    "sourceTitle": "Warm Morning Light by the Window",
     "category": "Illustration Design",
     "filter": "illustration-design",
     "description": "",

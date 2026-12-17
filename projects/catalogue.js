@@ -23,21 +23,10 @@
       sizes="${sizes}" srcset="${widths.map(w => base+w+'.webp '+w+'w').join(', ')}" src="${base}800.webp">`;
   }
 
-  // Short cover captions are excerpts. The original PDF titles stay on case pages.
-  const captions = {
-    'armoured-desert-guardian-with-crescent-staff': 'Armoured Desert Guardian',
-    'dramatic-chessboard-under-the-giant-moon': 'Chessboard Under the Giant Moon',
-    'duotone-anime-girl-with-lollipop': 'Duotone Anime Girl',
-    'japanese-retro-record-shop-isometric-scene': 'Japanese Retro Record Shop',
-    'modern-rooftop-cafe-under-blue-skies': 'Modern Rooftop Café',
-    'vinyl-jazz-lounge-with-saxophone': 'Vinyl Jazz Lounge',
-    'warm-morning-light-by-the-window': 'Warm Morning Light'
-  };
-
   function preview(id, item) {
     const url = pageUrl(id);
     const image = artwork(id, 0, true);
-    const title = escape(captions[id] || item.title);
+    const title = escape(item.title);
     const category = escape(item.category);
     if (tva) return `<article class="record reveal pdf-preview" data-cat="${item.filter}">
       <a class="pdf-cover" href="${url}">${image}</a>

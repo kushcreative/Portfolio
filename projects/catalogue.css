@@ -106,3 +106,18 @@ html:has(.case-viewer[open]){overflow:hidden}
   .gallery-studio .gallery-cards{row-gap:38px}
   .gallery-studio .gallery-caption{padding-top:20px}
 }
+
+/* Project copy and metadata, scoped to the surface under each label. */
+.featured-sec{--muted:#485d46;--muted2:#53664f}
+.featured-sec .featured-badge{color:var(--green);background:rgba(245,240,232,.94)}
+.featured-sec .featured-year-tag{color:var(--cream);background:rgba(26,35,24,.86)}
+.gallery-studio .gallery-heading span,.gallery-studio .gallery-caption span,
+.pdf-case:not(.archive) .case-wrap figcaption,.filter-bar .filter-label{color:#51664e}
+.page-header:has(+ .filter-bar) :is(.ph-label,.ph-desc){color:#d6dcca}
+.gallery-tva .record p,.site-main:has(.gallery-tva) .page-desc,
+.archive .case-description,.archive .case-wrap figcaption{color:#c6b79d}
+.gallery-tva .record small,.gallery-tva .gallery-heading span,
+.archive .case-wrap :is(.case-meta,figcaption span){color:#e49454}
+@media(max-width:389px){
+  .featured-sec .featured-year-tag{top:auto;bottom:1.25rem}
+}
