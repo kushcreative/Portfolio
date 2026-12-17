@@ -59,7 +59,12 @@ html:not(.video-content-enabled) [data-video-content]{display:none!important}
 @media(max-width:540px){[data-services-grid].service-catalogue{--columns:1}}
 
 /* The final design category precedes the optional video services. */
-@media (820px < width <= 1200px), (max-width:540px){
+@media (max-width:540px){
+  .services-sec:has(> [data-services-grid="studio"]){padding-bottom:2rem}
+  .section:has(> [data-services-grid="tva"]){padding-bottom:24px}
+  [data-services-grid="tva"] > :nth-last-child(1 of :not([data-video-content])) > .service{min-height:0}
+}
+@media (820px < width <= 1200px){
   [data-services-grid] > :nth-last-child(1 of :not([data-video-content])) > *{
     container:creative-design / inline-size;
     min-height:0;
