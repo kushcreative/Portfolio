@@ -8,8 +8,48 @@ html:not(.video-content-enabled) [data-video-content]{display:none!important}
   flex-wrap:wrap;
   gap:var(--divider);
 }
-[data-services-grid] > *{
+[data-services-grid="studio"].service-catalogue{
+  --line-color:var(--border);
+  background:var(--bg);
+}
+[data-services-grid="tva"].service-catalogue{
+  --line-color:var(--cline);
+  background:var(--panel);
+  background-clip:padding-box;
+}
+[data-services-grid="tva"] .service{background:var(--panel)}
+[data-services-grid] > .service-cell{
+  position:relative;
+  display:grid;
+  min-width:0;
   flex:1 0 calc((100% + var(--divider)) / var(--columns) - var(--divider));
+}
+/* Keep the original gutter for sizing. Only the cell below or to the
+   right paints a shared edge, even if the gutter rounds to zero pixels. */
+.service-cell::before{
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  z-index:1;
+  inset:calc(-1 * var(--divider)) 0 0 calc(-1 * var(--divider));
+  border:0 solid var(--line-color);
+  border-width:var(--divider) 0 0 var(--divider);
+}
+@media (width > 1200px){
+  .service-cell:nth-child(5n+1)::before{border-left:0;left:0}
+  .service-cell:nth-child(-n+5)::before{border-top:0;top:0}
+}
+@media (820px < width <= 1200px){
+  .service-cell:nth-child(3n+1)::before{border-left:0;left:0}
+  .service-cell:nth-child(-n+3)::before{border-top:0;top:0}
+}
+@media (540px < width <= 820px){
+  .service-cell:nth-child(2n+1)::before{border-left:0;left:0}
+  .service-cell:nth-child(-n+2)::before{border-top:0;top:0}
+}
+@media (width <= 540px){
+  .service-cell::before{border-left:0;left:0}
+  .service-cell:first-child::before{border-top:0;top:0}
 }
 .service-catalogue .service-item{min-width:0;padding:2rem 1.25rem}
 .service-catalogue .service-name{overflow-wrap:anywhere}
@@ -20,7 +60,7 @@ html:not(.video-content-enabled) [data-video-content]{display:none!important}
 
 /* The final design category precedes the optional video services. */
 @media (820px < width <= 1200px), (max-width:540px){
-  [data-services-grid] > :nth-last-child(1 of :not([data-video-content])){
+  [data-services-grid] > :nth-last-child(1 of :not([data-video-content])) > *{
     container:creative-design / inline-size;
     min-height:0;
   }

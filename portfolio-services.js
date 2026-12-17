@@ -34,7 +34,15 @@
       card.append(number, title, list);
       fragment.append(card);
     });
-    grid.prepend(fragment);
+    // Keep divider painting independent of the animated card transforms.
+    fragment.append(...grid.children);
+    for (const card of Array.from(fragment.children)) {
+      const cell = document.createElement('div');
+      cell.className = 'service-cell';
+      if (card.hasAttribute('data-video-content')) cell.setAttribute('data-video-content', '');
+      cell.append(card);
+      grid.append(cell);
+    }
   }
   const select = document.querySelector('select[name="project_type"][data-service-options]');
   if (select) {
