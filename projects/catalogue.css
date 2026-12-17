@@ -1,0 +1,108 @@
+.case-sheet img{display:block;width:100%;height:auto}
+/* Case pages use the native typography and theme variables of each site. */
+.pdf-case{--accent:var(--green);--paper:var(--bg);--rule:var(--border);--ink:var(--text)}
+.pdf-case.archive{--accent:var(--orange);--paper:var(--black);--rule:var(--cline);--ink:#efe4ce}
+.case-wrap{width:min(1160px,90%);margin:auto;padding:clamp(104px,10vw,158px) 0 64px}
+.archive .case-wrap{padding-top:clamp(36px,6vw,84px)}
+.case-head{margin-bottom:clamp(36px,5vw,72px)}
+.case-wrap .case-back,.case-meta,.case-wrap figcaption,.case-tools{
+  font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+}
+.case-wrap .case-back,.case-meta,.case-wrap figcaption span{color:var(--accent);text-decoration:none}
+.case-meta{margin:44px 0 16px}
+.case-head .ph-title{color:var(--green)}
+.case-head h1{margin:0}
+.case-head .case-description{margin-top:24px}
+.case-wrap figcaption,.case-tools{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.case-description{font-size:1rem;max-width:52ch;line-height:1.6;margin:0}
+.case-tools button{border:1px solid var(--accent);color:var(--accent);padding:13px 17px;text-decoration:none;background:transparent;cursor:pointer}
+.case-tools button:hover{background:var(--accent);color:var(--paper)}
+.case-wrap figure{margin:0 0 clamp(40px,6vw,90px)}
+.case-wrap figcaption{border-top:1px solid var(--rule);padding:18px 0;color:var(--ink);gap:8px 16px}
+.case-sheet{display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in}
+.case-sheet img{aspect-ratio:3200/2263;object-fit:contain}
+html:has(.case-viewer[open]){overflow:hidden}
+.case-viewer{margin:auto;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--paper);color:var(--accent)}
+.case-viewer[open]{display:flex;flex-direction:column}
+.case-tools{justify-content:center;gap:6px;padding:10px 4px;border-bottom:1px solid var(--rule)}
+.case-tools button{font:inherit;letter-spacing:0;padding:8px;min-height:42px;min-width:40px}
+.case-viewport{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.case-viewport img{display:block;width:100%;height:100%;max-width:none;object-fit:contain;cursor:zoom-in}
+.case-viewport.magnified img{width:min(3200px,max(150%,1500px));height:auto;cursor:zoom-out}
+@media(max-width:540px){
+  .case-wrap{width:calc(100% - 36px)}
+  .case-tools,.case-wrap figcaption{font-size:11px;letter-spacing:.04em}
+  .pdf-case .ft-links,body:has(.projects-grid .pdf-preview) .ft-links{flex-wrap:wrap;gap:16px}
+}
+/* Use each sheet's own intrinsic ratio, including portraits and squares. */
+.case-sheet img{aspect-ratio:auto}
+.case-viewport.magnified img{width:max(150%,var(--zoom-width,1500px));max-width:3200px}
+.illustration-case .case-wrap{max-width:920px}
+.illustration-case .case-head h1{font-size:clamp(2.5rem,6vw,5.6rem);line-height:1;overflow-wrap:anywhere}
+.pdf-preview p:empty{display:none}
+.case-wrap figure{scroll-margin-top:100px}
+.featured-thumb:has(img){aspect-ratio:3200/2263}
+.featured-thumb img.featured-canvas{object-fit:contain}
+
+/* Wrap and grow cards inside each category. Use the space left by the TVA rail. */
+.portfolio-gallery{container:gallery / inline-size;min-width:0}
+.gallery-group:not([hidden]) ~ .gallery-group{margin-top:clamp(48px,6vw,92px)}
+.gallery-heading{
+  display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
+  overflow-wrap:anywhere;line-height:1.08;font-size:clamp(32px,4vw,56px)
+}
+.gallery-heading span{font:600 11px/1.5 'Space Grotesk',sans-serif;letter-spacing:.14em}
+.gallery-cards{
+  --columns:2;--gutter:clamp(24px,3vw,48px);
+  display:flex;flex-wrap:wrap;gap:var(--gutter)
+}
+.gallery-cell{
+  min-width:0;display:grid;grid-template-columns:minmax(0,1fr);
+  flex:1 0 calc((100% + var(--gutter)) / var(--columns) - var(--gutter))
+}
+@container gallery (min-width:900px){
+  .gallery-group:not([data-group="brand-identity"]) .gallery-cards{--columns:3}
+  /* Four left in a three-column grid form two pairs. */
+  .gallery-group:not([data-group="brand-identity"]) .gallery-cell:nth-child(3n+1):nth-last-child(4),
+  .gallery-group:not([data-group="brand-identity"]) .gallery-cell:nth-child(3n+1):nth-last-child(4) ~ .gallery-cell{--columns:2}
+}
+@container gallery (max-width:540px){
+  .gallery-cards{--columns:1}
+  .gallery-heading{flex-wrap:wrap;gap:8px 12px;margin-bottom:16px}
+}
+.gallery-cell .pdf-preview{min-width:0;min-height:0;overflow:visible;overflow-wrap:anywhere}
+.gallery-cell .pdf-cover,.gallery-cell img{display:block;width:100%;height:auto}
+.gallery-studio .gallery-heading{
+  font-family:'Bebas Neue',sans-serif;letter-spacing:.035em;color:var(--green);
+  border-top:1px solid var(--border2);padding-top:20px
+}
+.gallery-studio .gallery-heading span,.gallery-caption span{color:var(--muted)}
+.gallery-studio .pdf-preview{
+  display:block;aspect-ratio:auto;background:transparent;text-decoration:none;
+  color:var(--green);border:0;border-radius:0
+}
+.gallery-studio .gallery-caption{position:relative;padding:26px 30px 0 0}
+.gallery-caption span{font-size:.69rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.gallery-caption h3{font:600 clamp(1.125rem,1.6vw,1.55rem)/1.2 'Space Grotesk',sans-serif;letter-spacing:-.025em;margin:6px 0 0}
+.gallery-caption .gallery-arrow{position:absolute;right:0;bottom:0;font-size:1.2rem;color:var(--green);transition:transform .3s}
+.gallery-studio .pdf-preview:is(:hover,:focus-visible) .gallery-arrow{transform:translate(2px,-3px)}
+.gallery-studio .pdf-preview:is(:hover,:focus-visible) h3{color:var(--green3)}
+.gallery-tva .gallery-heading{color:var(--cream);text-transform:uppercase;flex-direction:column;gap:8px}
+.gallery-tva .gallery-heading span{font-family:inherit;color:var(--orange);font-size:12px;letter-spacing:.16em}
+.gallery-tva .gallery-cards{
+  --gutter:0px;background:var(--panel);
+  border-right:1px solid var(--cline);border-bottom:1px solid var(--cline)
+}
+.gallery-tva .gallery-cell{border-left:1px solid var(--cline);border-top:1px solid var(--cline)}
+.gallery-tva .pdf-preview{padding:clamp(18px,2vw,30px)}
+.gallery-tva .pdf-cover{margin:4px 0 26px}
+.gallery-tva .record h3{font-size:clamp(27px,2.4vw,40px)}
+.gallery-tva .record small{line-height:1.5}
+.gallery-tva .record .record-actions{padding-top:16px}
+.gallery-tva .record .pdf-cover{transition:transform .55s cubic-bezier(.23,1,.32,1)}
+.gallery-tva .record:hover .pdf-cover{transform:scale(1.02)}
+@media(max-width:620px){
+  .gallery-cards{--columns:1}
+  .gallery-studio .gallery-cards{row-gap:38px}
+  .gallery-studio .gallery-caption{padding-top:20px}
+}
