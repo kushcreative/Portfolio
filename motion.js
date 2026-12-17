@@ -48,9 +48,11 @@ function linkToScroll(targets, keyframes, options = {}) {
   });
 
   animation.pause();
-  scroll((progress) => {
+  const stop = scroll((progress) => {
     animation.time = progress * animation.duration;
   }, { target, offset });
+  return () => { stop(); animation.cancel(); };
+
 }
 
 function scrollReveal(items, options = {}) {
@@ -168,10 +170,18 @@ function initHeroScroll() {
       offset: ['start start', 'end start'],
       ease: 'linear',
     });
-    linkToScroll(cardStage, { y: [0, 74], x: [0, 16], scale: [1, 1.04], rotateZ: [0, 1.25] }, {
+    const compact = matchMedia('(max-width:540px), (max-height:540px) and (max-width:940px) and (pointer:coarse)');
+    const stageMotion = () => linkToScroll(cardStage, {
+      y: [0, 74], x: [0, compact.matches ? 0 : 16], scale: [1, 1.04], rotateZ: [0, 1.25]
+    }, {
       target: tvaHero,
       offset: ['start start', 'end start'],
       ease: 'linear',
+    });
+    let stopStage = stageMotion();
+    compact.addEventListener('change', () => {
+      stopStage?.();
+      stopStage = stageMotion();
     });
   }
 }
@@ -366,10 +376,17 @@ function initTVACard() {
   const card = scene?.querySelector('.tva-id-card');
   if (!scene || !card) return;
 
+  // Scale the complete scene, including perspective and edge depth, as one unit.
+  const stage = scene.parentElement;
+  new ResizeObserver(([entry]) => {
+    stage.style.setProperty('--mobile-scale', entry.contentRect.width / 320);
+  }).observe(stage);
+
   scene.addEventListener('dragstart', event => event.preventDefault());
   scene.addEventListener('selectstart', event => event.preventDefault());
 
   const rotation = { x: 0, y: 0 };
+  let pendingTouch = null;
   let pointer = null, startX = 0, startY = 0, startRotationX = 0, startRotationY = 0;
   let moved = false, suppressClick = false, resumeAt = 0, lastTime = 0, frame = 0;
   let flip = null, recovery = null, hoverX = 0, hoverTarget = 0;
@@ -381,7 +398,7 @@ function initTVACard() {
   };
   const draw = now => {
     frame = 0;
-    if (document.hidden) return;
+    if (document.hidden || pendingTouch) return;
     const elapsed = lastTime ? Math.min(now - lastTime, 100) : 0;
     lastTime = now;
     if (recovery && pointer === null && now >= recovery.start) {
@@ -417,18 +434,44 @@ function initTVACard() {
     flip = { from: rotation.y, start: performance.now() };
     wake();
   }
-  scene.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0 || pointer !== null) return;
+  function finishTouchIntent() {
+    const pause = performance.now() - pendingTouch.start;
+    if (flip) flip.start += pause;
+    if (recovery) recovery.start += pause;
+    pendingTouch = null;
+    wake();
+  }
+  function beginDrag(event, x, y) {
     pointer = event.pointerId;
     flip = null;
     recovery = null;
     moved = false;
-    startX = event.clientX; startY = event.clientY;
+    startX = x; startY = y;
     startRotationX = rotation.x; startRotationY = rotation.y;
     scene.classList.add('is-dragging');
     scene.setPointerCapture(pointer);
+  }
+  scene.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || pointer !== null) return;
+    suppressClick = false;
+    if (event.pointerType === 'touch') {
+      pendingTouch = { start: performance.now(), id: event.pointerId, x: event.clientX, y: event.clientY };
+      return;
+    }
+    beginDrag(event, event.clientX, event.clientY);
   });
   scene.addEventListener('pointermove', event => {
+    if (pendingTouch?.id === event.pointerId) {
+      const { x, y } = pendingTouch;
+      const dx = Math.abs(event.clientX - x), dy = Math.abs(event.clientY - y);
+      if (Math.max(dx, dy) < 8) return;
+      finishTouchIntent();
+      if (dx <= dy * 1.2) {
+        suppressClick = true;
+        return;
+      }
+      beginDrag(event, x, y);
+    }
     if (pointer === null && event.pointerType === 'mouse') {
       const bounds = scene.getBoundingClientRect();
       hoverTarget = -((event.clientY - bounds.top) / bounds.height - .5) * 7;
@@ -438,12 +481,15 @@ function initTVACard() {
     if (event.pointerId !== pointer) return;
     const dx = event.clientX - startX, dy = event.clientY - startY;
     if (Math.hypot(dx, dy) > 7) moved = true;
-    rotation.x = Math.max(-18, Math.min(18, startRotationX - dy * .2));
+    if (event.pointerType !== 'touch') rotation.x = Math.max(-18, Math.min(18, startRotationX - dy * .2));
     rotation.y = startRotationY + dx * .72;
     paint();
-    if (Math.abs(dx) > Math.abs(dy)) event.preventDefault();
+    if (event.pointerType !== 'touch' && Math.abs(dx) > Math.abs(dy)) event.preventDefault();
   });
   function release(event) {
+    // Taking capture from the touched face fires a bubbling loss on that child.
+    if (event.type === 'lostpointercapture' && event.target !== scene) return;
+    if (pendingTouch?.id === event.pointerId) finishTouchIntent();
     if (event.pointerId !== pointer) return;
     pointer = null;
     scene.classList.remove('is-dragging');
@@ -471,7 +517,7 @@ function initTVACard() {
     if (document.hidden) {
       if (frame) cancelAnimationFrame(frame);
       frame = 0; lastTime = 0;
-      pointer = null; scene.classList.remove('is-dragging');
+      pendingTouch = null; pointer = null; scene.classList.remove('is-dragging');
     } else { resumeAt = performance.now() + 2000; wake(); }
   });
   paint();
