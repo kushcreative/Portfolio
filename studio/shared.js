@@ -104,34 +104,7 @@ const motionReady = import('/motion.js');
       ],
       projectUrl: '/dreamcore',
     },
-    chronex: {
-      title: 'CHRONEX',
-      subtitle: 'Luxury watch product render — full production pipeline.',
-      steps: [
-        {
-          num: '01',
-          title: 'Reference & Wireframe',
-          desc: 'Dial proportions, bezel geometry and material references gathered. Block-out wireframe for accurate scale.',
-          label: 'Wireframe',
-          color: '#141d33',
-        },
-        {
-          num: '02',
-          title: '3D Model & Materials',
-          desc: 'High-poly modelling with PBR materials — brushed steel, sapphire crystal and leather strap texturing.',
-          label: '3D Model',
-          color: '#1e2d4a',
-        },
-        {
-          num: '03',
-          title: 'Final Render',
-          desc: 'Cinematic lighting setup, depth of field and post-processing for photorealistic product imagery.',
-          label: 'Final Render',
-          color: '#284a70',
-        },
-      ],
-      projectUrl: '/studio/project-chronex',
-    },
+
   };
 
   function buildModalHTML() {

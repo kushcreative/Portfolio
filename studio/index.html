@@ -1,16 +1,17 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kushal — Graphic Designer · 3D Artist · Animator</title>
-<link rel="icon" type="image/svg+xml" href="/studio/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/studio/favicon-32.png">
-<link rel="icon" type="image/png" sizes="64x64" href="/studio/favicon-64.png">
-<link rel="alternate icon" href="/studio/favicon.ico">
-<meta name="description" content="Kushal — Graphic designer, 3D artist and motion graphics creator based in India. Available for freelance branding, 3D visualization and motion projects.">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/studio/shared.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kushal Gahlot — Graphic Designer · Visual Designer</title>
+<link href="/studio/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/studio/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/studio/favicon-64.png" rel="icon" sizes="64x64" type="image/png"/>
+<link href="/studio/favicon.ico" rel="alternate icon"/>
+<meta content="Kushal Gahlot — graphic designer and visual designer based in India. Available for freelance branding and visual design projects." name="description"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Bebas+Neue&amp;display=swap" rel="stylesheet"/>
+<link href="/studio/shared.css" rel="stylesheet"/>
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 :root{
@@ -120,9 +121,13 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .btn-outline:hover{border-color:var(--green3);color:var(--green);background:rgba(58,115,54,.04);}
 .hero-right{display:flex;align-items:center;justify-content:center;position:relative;}
 .crt-wrap{position:relative;width:100%;max-width:560px;aspect-ratio:954/827;user-select:none;}
-.crt-art{display:block;width:100%;height:100%;overflow:visible;}
+.crt-wrap{overflow:hidden;min-width:0;}
+.crt-composition{position:absolute;inset:0;width:600px;height:520px;transform-origin:0 0;}
+.crt-cabinet,.crt-art,.crt-glass-mask{position:absolute;inset:0;width:100%;height:100%;}
+.crt-cabinet,.crt-art{display:block;pointer-events:none;}
+.crt-glass-mask{clip-path:path("M153 114 Q272 97 405 95 Q423 94 423 110 L417 337 Q417 354 402 354 Q261 356 141 346 Q129 346 129 333 Q125 230 136 140 Q138 117 153 114Z");}
 /* Project a rectangular raster onto the four corners of the photographed glass.
-   The enclosing SVG scales the cabinet, glass outline and raster together. */
+   The shared composition scales the cabinet, glass outline and raster together. */
 .crt-screen{
   position:absolute;left:0;top:0;width:300px;height:250px;overflow:hidden;
   transform-origin:0 0;
@@ -131,7 +136,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 }
 #heroCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;}
 #heroCanvas.dragging{cursor:grabbing;}
-.crt-screen{isolation:isolate;}
+.crt-screen{isolation:isolate;will-change:transform;}
 .crt-layer{position:absolute;inset:0;pointer-events:none;}
 .crt-phosphor{z-index:0;background:radial-gradient(ellipse at 47% 45%,#203e26,#102516 65%,#09170e);}
 #heroCanvas{z-index:1;filter:drop-shadow(0 0 1px rgba(116,190,100,.12));}
@@ -588,6 +593,8 @@ footer{
   .ft-top{grid-template-columns:1fr;}
   .services-grid{grid-template-columns:1fr;}
   .trust-items{gap:1.5rem;}
+  .trust-strip{flex-wrap:wrap;gap:1rem;}
+  .trust-strip-label{padding-right:0;margin-right:0;border-right:0;}
 }
 
 /* ═══════════════════════════════════════════════════
@@ -869,435 +876,380 @@ footer{
 @media(max-width:600px){.motion-sec{padding:4rem 1.25rem}.motion-header{align-items:flex-start;flex-direction:column}.motion-reels{grid-template-columns:1fr}.video-wrap--916{aspect-ratio:16/10}}
 
 </style>
-</head>
+<link href="/portfolio-features.css?v=services-20261216" rel="stylesheet"/><script src="/portfolio-features.js?v=1"></script><script defer="" src="/portfolio-services.js?v=1"></script></head>
 <body>
-
 <!-- LOADING SCREEN -->
 <div id="loader">
-  <div class="loader-logo">KUSHAL<span class="loader-dot"></span></div>
+<div class="loader-logo">KUSHAL<span class="loader-dot"></span></div>
 </div>
-
 <!-- NAV -->
 <nav>
-  <a href="/studio" class="nav-logo">KUSHAL.<div class="nav-logo-dot"></div></a>
-    <ul class="nav-links">
-    <li><a href="/studio" class="active">Home</a></li>
-    <li><a href="/studio/work">Work</a></li>
-    <li><a href="/studio/creative-os">Creative OS</a></li>
-    <li><a href="/studio/about">About</a></li>
-    <li><a href="/studio/contact">Contact</a></li>
-  </ul>
-  <a href="/studio/contact" class="nav-cta">Hire Me ↗</a>
-  <button class="nav-hamburger" id="navHamburger" aria-label="Open navigation" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
+<a class="nav-logo" href="/studio">KUSHAL.<div class="nav-logo-dot"></div></a>
+<ul class="nav-links">
+<li><a class="active" href="/studio">Home</a></li>
+<li><a href="/studio/work">Work</a></li>
+<li><a href="/studio/creative-os">Creative OS</a></li>
+<li><a href="/studio/about">About</a></li>
+<li><a href="/studio/contact">Contact</a></li>
+</ul>
+<a class="nav-cta" href="/studio/contact">Hire Me ↗</a>
+<button aria-expanded="false" aria-label="Open navigation" class="nav-hamburger" id="navHamburger">
+<span></span><span></span><span></span>
+</button>
 </nav>
 <!-- MOBILE MENU OVERLAY -->
-<div class="nav-mobile-menu" id="navMobileMenu" role="dialog" aria-modal="true" aria-label="Navigation">
-  <button class="nav-mobile-close" id="navMobileClose" aria-label="Close navigation">✕</button>
-  <a href="/studio">Home</a>
-  <a href="/studio/work">Work</a>
-  <a href="/studio/creative-os">Creative OS</a>
-  <a href="/studio/about">About</a>
-  <a href="/studio/contact">Contact</a>
-  <a href="/studio/contact" class="nav-mobile-cta">Hire Me ↗</a>
+<div aria-label="Navigation" aria-modal="true" class="nav-mobile-menu" id="navMobileMenu" role="dialog">
+<button aria-label="Close navigation" class="nav-mobile-close" id="navMobileClose">✕</button>
+<a href="/studio">Home</a>
+<a href="/studio/work">Work</a>
+<a href="/studio/creative-os">Creative OS</a>
+<a href="/studio/about">About</a>
+<a href="/studio/contact">Contact</a>
+<a class="nav-mobile-cta" href="/studio/contact">Hire Me ↗</a>
 </div>
-
 <!-- HERO -->
 <section class="hero" id="home">
-  <div class="hero-bg-texture" aria-hidden="true"></div>
-  <div class="hero-left">
-    <p class="hero-eyebrow reveal">Creative Portfolio</p>
-    <h1 class="hero-name reveal">KU<span>SH</span>AL</h1>
-    <div class="hero-positioning reveal">
-      <span>Graphic Designer</span>
-      <span class="hdot">•</span>
-      <span>3D Artist</span>
-      <span class="hdot">•</span>
-      <span>Animator</span>
-    </div>
-    <p class="hero-desc reveal">Creating visual experiences through branding,<br>motion graphics and immersive 3D design.</p>
-    <div class="hero-btns reveal">
-      <a href="/studio/work" class="btn-fill">View Work ↗</a>
-      <a href="/studio/contact" class="btn-outline">Start a Project →</a>
-    </div>
-  </div>
-  <div class="hero-right">
-    <div class="crt-wrap" role="img" aria-label="Vintage CRT monitor with a rotating abstract sculpture. Drag the screen to rotate the sculpture and pedestal.">
-      <svg class="crt-art" viewBox="0 0 600 520" aria-hidden="true">
-        <defs>
-          <clipPath id="crtGlass"><path d="M153 114 Q272 97 405 95 Q423 94 423 110 L417 337 Q417 354 402 354 Q261 356 141 346 Q129 346 129 333 Q125 230 136 140 Q138 117 153 114Z"/></clipPath>
-          <mask id="crtBezelMask" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="520">
-            <rect width="600" height="520" fill="black"/>
-            <path d="M153 114 Q272 97 405 95 Q423 94 423 110 L417 337 Q417 354 402 354 Q261 356 141 346 Q129 346 129 333 Q125 230 136 140 Q138 117 153 114Z" fill="black" stroke="white" stroke-width="4"/>
-          </mask>
-        </defs>
-        <image href="/studio/crt-monitor.webp" width="600" height="520" preserveAspectRatio="none" style="pointer-events:none"/>
-        <g clip-path="url(#crtGlass)">
-          <foreignObject width="600" height="520">
-            <div class="crt-screen" id="crtScreen">
-              <div class="crt-layer crt-phosphor" aria-hidden="true"></div>
-              <canvas id="heroCanvas"></canvas>
-              <div class="crt-layer crt-scanlines" aria-hidden="true"></div>
-              <div class="crt-layer crt-glass-reflection" aria-hidden="true"></div>
-              <div class="crt-layer crt-glass-tint" aria-hidden="true"></div>
-              <div class="crt-layer crt-inner-bezel" aria-hidden="true"></div>
-            </div>
-          </foreignObject>
-        </g>
-        <image class="crt-foreground-bezel" href="/studio/crt-monitor.webp" width="600" height="520" preserveAspectRatio="none" mask="url(#crtBezelMask)" style="pointer-events:none"/>
-      </svg>
-    </div>
-    <div class="hero-badge" aria-label="Available for work"><span class="hero-badge-dot"></span>Available for Work</div>
-  </div>
+<div aria-hidden="true" class="hero-bg-texture"></div>
+<div class="hero-left">
+<p class="hero-eyebrow reveal">Creative Portfolio</p>
+<h1 class="hero-name reveal">KU<span>SH</span>AL</h1>
+<div class="hero-positioning reveal">
+<span>Graphic Designer</span>
+<span class="hdot">•</span>
+<span>Visual Designer</span>
+<span class="hdot">•</span>
+</div>
+<p class="hero-desc reveal">Creating visual experiences through branding,<br/>graphic design and visual storytelling.</p>
+<div class="hero-btns reveal">
+<a class="btn-fill" href="/studio/work">View Work ↗</a>
+<a class="btn-outline" href="/studio/contact">Start a Project →</a>
+</div>
+</div>
+<div class="hero-right">
+<div aria-label="Vintage CRT monitor with a rotating abstract sculpture. Drag the screen to rotate the sculpture and pedestal." class="crt-wrap" role="img">
+<div class="crt-composition" aria-hidden="true">
+<img class="crt-cabinet" src="/studio/crt-monitor.webp" alt="" draggable="false"/>
+<div class="crt-glass-mask">
+<div class="crt-screen" id="crtScreen">
+<div aria-hidden="true" class="crt-layer crt-phosphor"></div>
+<canvas id="heroCanvas"></canvas>
+<div aria-hidden="true" class="crt-layer crt-scanlines"></div>
+<div aria-hidden="true" class="crt-layer crt-glass-reflection"></div>
+<div aria-hidden="true" class="crt-layer crt-glass-tint"></div>
+<div aria-hidden="true" class="crt-layer crt-inner-bezel"></div>
+</div>
+</div>
+<svg class="crt-art" viewBox="0 0 600 520">
+<defs><mask height="520" id="crtBezelMask" maskunits="userSpaceOnUse" width="600" x="0" y="0">
+<rect fill="black" height="520" width="600"></rect>
+<path d="M153 114 Q272 97 405 95 Q423 94 423 110 L417 337 Q417 354 402 354 Q261 356 141 346 Q129 346 129 333 Q125 230 136 140 Q138 117 153 114Z" fill="black" stroke="white" stroke-width="4"></path>
+</mask></defs>
+<image class="crt-foreground-bezel" height="520" href="/studio/crt-monitor.webp" mask="url(#crtBezelMask)" preserveaspectratio="none" style="pointer-events:none" width="600"/>
+</svg>
+</div>
+</div>
+<div aria-label="Available for work" class="hero-badge"><span class="hero-badge-dot"></span>Available for Work</div>
+</div>
 </section>
-
 <!-- TRUST STRIP -->
-<div class="trust-strip" aria-label="Areas of expertise">
-  <span class="trust-strip-label">Expertise</span>
-  <div class="trust-items">
-    <span class="trust-item">Brand Identity</span>
-    <span class="trust-item">Motion Graphics</span>
-    <span class="trust-item">3D Visualization</span>
-    <span class="trust-item">Visual Design</span>
-  </div>
+<div aria-label="Areas of expertise" class="trust-strip">
+<span class="trust-strip-label">Expertise</span>
+<div class="trust-items">
+<span class="trust-item">Brand Identity</span>
+<span class="trust-item" data-video-content="">Motion Graphics</span>
+<span class="trust-item">Graphic Design</span>
+<span class="trust-item">Packaging Design</span>
+<span class="trust-item">Visual Communication</span>
 </div>
-
+</div>
 <!-- SOCIAL PROOF STRIP -->
-<div class="social-proof-strip" aria-label="Portfolio numbers">
-  <span class="sp-label">At a Glance</span>
-  <div class="sp-items">
-    <div class="sp-item"><span class="sp-item-val">10+</span><span class="sp-item-label">Projects Completed</span></div>
-    <div class="sp-item"><span class="sp-item-val">3+</span><span class="sp-item-label">Years Creating</span></div>
-    <div class="sp-item"><span class="sp-item-val">5</span><span class="sp-item-label">Creative Tools Mastered</span></div>
-    <div class="sp-item"><span class="sp-item-val">100%</span><span class="sp-item-label">Freelance Independent</span></div>
-  </div>
+<div aria-label="Portfolio numbers" class="social-proof-strip">
+<span class="sp-label">At a Glance</span>
+<div class="sp-items">
+<div class="sp-item"><span class="sp-item-val">10+</span><span class="sp-item-label">Projects Completed</span></div>
+<div class="sp-item"><span class="sp-item-val">3+</span><span class="sp-item-label">Years Creating</span></div>
+<div class="sp-item"><span class="sp-item-val">5</span><span class="sp-item-label">Creative Tools Mastered</span></div>
+<div class="sp-item"><span class="sp-item-val">100%</span><span class="sp-item-label">Freelance Independent</span></div>
 </div>
-
+</div>
 <!-- MARQUEE -->
-<div class="marquee-wrap" aria-hidden="true">
-  <div class="marquee-inner" id="mq"></div>
+<div aria-hidden="true" class="marquee-wrap">
+<div class="marquee-inner" id="mq"></div>
 </div>
-
 <!-- SERVICES -->
 <section class="services-sec" id="services">
-  <div class="services-header">
-    <div class="services-header-left">
-      <p class="sec-label reveal">What I Do</p>
-      <h2 class="sec-title reveal" style="margin-bottom:0;">Services</h2>
-    </div>
-    <p class="services-intro reveal">Craft-driven work across branding,<br>spatial and moving image.</p>
-  </div>
-  <div class="services-grid">
-    <div class="service-item reveal">
-      <div class="service-num">01</div>
-      <span class="service-icon">⬡</span>
-      <div class="service-name">Brand Identity</div>
-      <div class="service-desc">Full visual identity systems — logos, colour palettes, typography and brand guidelines built to last.</div>
-    </div>
-    <div class="service-item reveal">
-      <div class="service-num">02</div>
-      <span class="service-icon">◰</span>
-      <div class="service-name">Graphic Design</div>
-      <div class="service-desc">Digital design across editorial layouts and visual campaigns — precise, expressive and production-ready.</div>
-    </div>
-    <div class="service-item reveal">
-      <div class="service-num">03</div>
-      <span class="service-icon">▷</span>
-      <div class="service-name">Motion Graphics</div>
-      <div class="service-desc">Kinetic sequences, title animations and brand films crafted in After Effects with Blender compositing.</div>
-    </div>
-    <div class="service-item reveal">
-      <div class="service-num">04</div>
-      <span class="service-icon">◈</span>
-      <div class="service-name">3D Visualization</div>
-      <div class="service-desc">Photorealistic product renders and abstract 3D compositions with precise lighting and material work.</div>
-    </div>
-  </div>
-</section>
+<div class="services-header">
+<div class="services-header-left">
+<p class="sec-label reveal">What I Do</p>
+<h2 class="sec-title reveal" style="margin-bottom:0;">Services</h2>
+</div>
+<p class="services-intro reveal">Craft-driven visual design across identity, print, packaging and creative communication.</p>
+</div>
+<div class="services-grid service-catalogue" data-services-grid="studio">
 
+
+<div class="service-item reveal" data-video-content="">
+<div class="service-num">03</div>
+<span class="service-icon">▷</span>
+<div class="service-name">Motion Graphics</div>
+<div class="service-desc">Kinetic sequences, title animations and brand films crafted in After Effects with Blender compositing.</div>
+</div>
+</div>
+</section>
 <!-- FEATURED PROJECT -->
 <section class="featured-sec" id="featured">
-  <p class="sec-label reveal">Featured Project</p>
-  <div class="featured-inner">
-    <div class="featured-thumb reveal">
-      <img class="featured-canvas" src="/dreamcore/assets/environments/hero-sunrise.webp" alt="Dreamcore sunrise overlooking a misty city" width="1536" height="1024">
-      <div class="featured-overlay" aria-hidden="true"></div>
-      <span class="featured-badge">Art Direction · Web Experience</span>
-      <span class="featured-year-tag">Selected Work</span>
-    </div>
-    <div class="featured-info">
-      <p class="feat-label reveal">Case Study</p>
-      <div class="feat-number reveal" aria-hidden="true">01</div>
-      <h2 class="feat-title reveal">DREAMCORE</h2>
-      <p class="feat-tagline reveal">One world. One day. Five memories.</p>
-      <p class="feat-desc reveal">An interactive digital dream archive shaped by nostalgia, surrealism and quiet loneliness — moving from sunrise to night through five cinematic poster memories.</p>
-      <div class="feat-scope-tags reveal">
-        <span class="feat-scope-tag">Art Direction</span>
-        <span class="feat-scope-tag">Poster Series</span>
-        <span class="feat-scope-tag">Interaction</span>
-      </div>
-      <div class="feat-meta reveal">
-        <div class="feat-meta-item">
-          <div class="fmi-label">Category</div>
-          <div class="fmi-val">Digital Experience</div>
-        </div>
-        <div class="feat-meta-item">
-          <div class="fmi-label">Medium</div>
-          <div class="fmi-val">Web · Image</div>
-        </div>
-        <div class="feat-meta-item">
-          <div class="fmi-label">Deliverable</div>
-          <div class="fmi-val">Interactive Archive</div>
-        </div>
-      </div>
-      <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
-        <a href="/dreamcore" class="feat-cta reveal">Enter Dreamcore →</a>
-        <button type="button" class="btn-process reveal" data-case="dreamcore" style="font-size:.72rem;">Behind the Atmosphere ↗</button>
-      </div>
-    </div>
-  </div>
+<p class="sec-label reveal">Featured Project</p>
+<div class="featured-inner">
+<div class="featured-thumb reveal">
+<img alt="Dreamcore sunrise overlooking a misty city" class="featured-canvas" height="1024" src="/dreamcore/assets/environments/hero-sunrise.webp" width="1536"/>
+<div aria-hidden="true" class="featured-overlay"></div>
+<span class="featured-badge">Art Direction · Web Experience</span>
+<span class="featured-year-tag">Selected Work</span>
+</div>
+<div class="featured-info">
+<p class="feat-label reveal">Case Study</p>
+<div aria-hidden="true" class="feat-number reveal">01</div>
+<h2 class="feat-title reveal">DREAMCORE</h2>
+<p class="feat-tagline reveal">One world. One day. Five memories.</p>
+<p class="feat-desc reveal">An interactive digital dream archive shaped by nostalgia, surrealism and quiet loneliness — moving from sunrise to night through five cinematic poster memories.</p>
+<div class="feat-scope-tags reveal">
+<span class="feat-scope-tag">Art Direction</span>
+<span class="feat-scope-tag">Poster Series</span>
+<span class="feat-scope-tag">Interaction</span>
+</div>
+<div class="feat-meta reveal">
+<div class="feat-meta-item">
+<div class="fmi-label">Category</div>
+<div class="fmi-val">Digital Experience</div>
+</div>
+<div class="feat-meta-item">
+<div class="fmi-label">Medium</div>
+<div class="fmi-val">Web · Image</div>
+</div>
+<div class="feat-meta-item">
+<div class="fmi-label">Deliverable</div>
+<div class="fmi-val">Interactive Archive</div>
+</div>
+</div>
+<div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+<a class="feat-cta reveal" href="/dreamcore">Enter Dreamcore →</a>
+<button class="btn-process reveal" data-case="dreamcore" style="font-size:.72rem;" type="button">Behind the Atmosphere ↗</button>
+</div>
+</div>
+</div>
 </section>
-
 <!-- SELECTED WORK -->
 <section class="sec" id="work">
-  <div class="work-header">
-    <div>
-      <p class="sec-label reveal">Selected Work</p>
-      <h2 class="sec-title reveal">More <span>Projects</span></h2>
-    </div>
-    <a href="/studio/work" class="view-all reveal">View All Work ↗</a>
-  </div>
-  <div class="work-grid reveal">
-    <a href="/studio/project-chronex" class="work-card">
-      <canvas class="work-canvas" data-idx="2" aria-label="CHRONEX product render preview"></canvas>
-      <div class="work-hover-overlay" aria-hidden="true"></div>
-      <span class="work-badge">3D Art</span>
-      <div class="work-arrow" aria-hidden="true">↗</div>
-      <div class="work-info">
-        <div class="work-tags"><span class="work-tag">Product Render</span><span class="work-tag-sep">•</span><span class="work-tag">3D Art</span></div>
-        <p class="work-title">CHRONEX</p>
-        <p class="work-cta-line"><button type="button" class="btn-process btn-process--inline" data-case="chronex" onclick="event.preventDefault();event.stopPropagation();">Behind the Scenes ↗</button></p>
-      </div>
-    </a>
-    <a href="/studio/project-echoes" class="work-card">
-      <canvas class="work-canvas" data-idx="3" aria-label="ECHOES motion graphics preview"></canvas>
-      <div class="work-hover-overlay" aria-hidden="true"></div>
-      <div class="work-arrow" aria-hidden="true">↗</div>
-      <div class="work-info">
-        <div class="work-tags"><span class="work-tag">Motion Graphics</span></div>
-        <p class="work-title">ECHOES</p>
-        <p class="work-cta-line">View Case Study →</p>
-      </div>
-    </a>
-    <a href="/dreamcore" class="work-card">
-      <img class="work-image" src="/dreamcore/assets/posters/04-sunset.webp" alt="Dreamcore sunset poster" width="1024" height="1536" loading="lazy" decoding="async">
-      <div class="work-hover-overlay" aria-hidden="true"></div>
-      <span class="work-badge">Dream Archive</span>
-      <div class="work-arrow" aria-hidden="true">↗</div>
-      <div class="work-info">
-        <div class="work-tags"><span class="work-tag">Art Direction</span><span class="work-tag-sep">•</span><span class="work-tag">Interactive</span></div>
-        <p class="work-title">DREAMCORE</p>
-        <p class="work-cta-line"><button type="button" class="btn-process btn-process--inline" data-case="dreamcore" onclick="event.preventDefault();event.stopPropagation();">Behind the Atmosphere ↗</button></p>
-      </div>
-    </a>
-  </div>
+<div class="work-header">
+<div>
+<p class="sec-label reveal">Selected Work</p>
+<h2 class="sec-title reveal">More <span>Projects</span></h2>
+</div>
+<a class="view-all reveal" href="/studio/work">View All Work ↗</a>
+</div>
+<div class="work-grid reveal">
+<a class="work-card" data-video-content="" href="/studio/project-echoes">
+<canvas aria-label="ECHOES motion graphics preview" class="work-canvas" data-idx="3"></canvas>
+<div aria-hidden="true" class="work-hover-overlay"></div>
+<div aria-hidden="true" class="work-arrow">↗</div>
+<div class="work-info">
+<div class="work-tags"><span class="work-tag">Motion Graphics</span></div>
+<p class="work-title">ECHOES</p>
+<p class="work-cta-line">View Case Study →</p>
+</div>
+</a>
+<a class="work-card" href="/dreamcore">
+<img alt="Dreamcore sunset poster" class="work-image" decoding="async" height="1536" loading="lazy" src="/dreamcore/assets/posters/04-sunset.webp" width="1024"/>
+<div aria-hidden="true" class="work-hover-overlay"></div>
+<span class="work-badge">Dream Archive</span>
+<div aria-hidden="true" class="work-arrow">↗</div>
+<div class="work-info">
+<div class="work-tags"><span class="work-tag">Art Direction</span><span class="work-tag-sep">•</span><span class="work-tag">Interactive</span></div>
+<p class="work-title">DREAMCORE</p>
+<p class="work-cta-line"><button class="btn-process btn-process--inline" data-case="dreamcore" onclick="event.preventDefault();event.stopPropagation();" type="button">Behind the Atmosphere ↗</button></p>
+</div>
+</a>
+</div>
 </section>
-
 <!-- SCROLL-TRIGGERED TEXT REPLACEMENT -->
 <section class="scroll-swap-wrap" id="scrollSwap">
-  <div class="scroll-swap-sticky">
-    <div class="scroll-swap-video scroll-swap-fallback" aria-hidden="true"></div>
-    <div class="scroll-swap-content">
-      <p class="scroll-swap-static">I made for</p>
-      <span class="scroll-swap-anchor" aria-hidden="true"></span>
-      <div class="scroll-swap-stage" id="scrollSwapStage">
-        <span class="scroll-swap-word active" data-word="Creators">Creators</span>
-        <span class="scroll-swap-word" data-word="Businesses">Businesses</span>
-        <span class="scroll-swap-word" data-word="Designers">Designers</span>
-        <span class="scroll-swap-word" data-word="Artists">Artists</span>
-        <span class="scroll-swap-word" data-word="You">You</span>
-      </div>
-    </div>
-  </div>
+<div class="scroll-swap-sticky">
+<div aria-hidden="true" class="scroll-swap-video scroll-swap-fallback"></div>
+<div class="scroll-swap-content">
+<p class="scroll-swap-static">I made for</p>
+<span aria-hidden="true" class="scroll-swap-anchor"></span>
+<div class="scroll-swap-stage" id="scrollSwapStage">
+<span class="scroll-swap-word active" data-word="Creators">Creators</span>
+<span class="scroll-swap-word" data-word="Businesses">Businesses</span>
+<span class="scroll-swap-word" data-word="Designers">Designers</span>
+<span class="scroll-swap-word" data-word="Artists">Artists</span>
+<span class="scroll-swap-word" data-word="You">You</span>
+</div>
+</div>
+</div>
 </section>
-
 <!-- MOTION & CINEMATIC -->
-<section class="motion-sec" id="motion">
-  <div class="motion-header">
-    <div>
-      <p class="sec-label reveal">Motion & Animation</p>
-      <h2 class="sec-title reveal">Cinematic <span>Reels</span></h2>
-    </div>
-    <a href="/studio/work" class="view-all reveal">View All Motion ↗</a>
-  </div>
-  <div class="motion-layout reveal">
-    <div class="motion-cinematic">
-      <div class="video-wrap video-wrap--169">
-        <span class="video-badge">4K · 16:9</span>
-        <video class="lazy lazy-shimmer" muted loop playsinline preload="none" data-media-missing="true"
-          aria-label="Cinematic showreel — 4K horizontal"></video>
-        <div class="video-poster"><div class="video-play">Media pending</div></div>
-        <div class="video-meta">
-          <div class="video-title">Showreel</div>
-          <div class="video-tag">Motion · 3D · Brand Film</div>
-        </div>
-      </div>
-      <div class="video-wrap video-wrap--169">
-        <span class="video-badge">4K · 16:9</span>
-        <video class="lazy lazy-shimmer" muted loop playsinline preload="none" data-media-missing="true"
-          aria-label="Dreamcore atmosphere study — 4K"></video>
-        <div class="video-poster"><div class="video-play">Media pending</div></div>
-        <div class="video-meta">
-          <div class="video-title">Dreamcore Atmosphere Study</div>
-          <div class="video-tag">Art Direction · Motion</div>
-        </div>
-      </div>
-    </div>
-    <div class="motion-reels">
-      <div class="video-wrap video-wrap--916">
-        <span class="video-badge">4K · 9:16</span>
-        <video class="lazy lazy-shimmer" muted loop playsinline preload="none" data-media-missing="true"
-          aria-label="CHRONEX vertical reel — 4K"></video>
-        <div class="video-poster"><div class="video-play">Media pending</div></div>
-        <div class="video-meta">
-          <div class="video-title">CHRONEX Reel</div>
-          <div class="video-tag">Product · 3D</div>
-        </div>
-      </div>
-      <div class="video-wrap video-wrap--916">
-        <span class="video-badge">4K · 9:16</span>
-        <video class="lazy lazy-shimmer" muted loop playsinline preload="none" data-media-missing="true"
-          aria-label="ECHOES motion reel — 4K"></video>
-        <div class="video-poster"><div class="video-play">Media pending</div></div>
-        <div class="video-meta">
-          <div class="video-title">ECHOES Motion</div>
-          <div class="video-tag">Motion Graphics</div>
-        </div>
-      </div>
-    </div>
-  </div>
+<section class="motion-sec" data-video-content="" id="motion">
+<div class="motion-header">
+<div>
+<p class="sec-label reveal">Motion &amp; Animation</p>
+<h2 class="sec-title reveal">Cinematic <span>Reels</span></h2>
+</div>
+<a class="view-all reveal" href="/studio/work">View All Motion ↗</a>
+</div>
+<div class="motion-layout reveal">
+<div class="motion-cinematic">
+<div class="video-wrap video-wrap--169">
+<span class="video-badge">4K · 16:9</span>
+<video aria-label="Cinematic showreel — 4K horizontal" class="lazy lazy-shimmer" data-media-missing="true" loop="" muted="" playsinline="" preload="none"></video>
+<div class="video-poster"><div class="video-play">Media pending</div></div>
+<div class="video-meta">
+<div class="video-title">Showreel</div>
+<div class="video-tag">Motion · 3D · Brand Film</div>
+</div>
+</div>
+<div class="video-wrap video-wrap--169">
+<span class="video-badge">4K · 16:9</span>
+<video aria-label="Dreamcore atmosphere study — 4K" class="lazy lazy-shimmer" data-media-missing="true" loop="" muted="" playsinline="" preload="none"></video>
+<div class="video-poster"><div class="video-play">Media pending</div></div>
+<div class="video-meta">
+<div class="video-title">Dreamcore Atmosphere Study</div>
+<div class="video-tag">Art Direction · Motion</div>
+</div>
+</div>
+</div>
+<div class="motion-reels">
+<div class="video-wrap video-wrap--916">
+<span class="video-badge">4K · 9:16</span>
+<video aria-label="CHRONEX vertical reel — 4K" class="lazy lazy-shimmer" data-media-missing="true" loop="" muted="" playsinline="" preload="none"></video>
+<div class="video-poster"><div class="video-play">Media pending</div></div>
+<div class="video-meta">
+<div class="video-title">CHRONEX Reel</div>
+<div class="video-tag">Product · 3D</div>
+</div>
+</div>
+<div class="video-wrap video-wrap--916">
+<span class="video-badge">4K · 9:16</span>
+<video aria-label="ECHOES motion reel — 4K" class="lazy lazy-shimmer" data-media-missing="true" loop="" muted="" playsinline="" preload="none"></video>
+<div class="video-poster"><div class="video-play">Media pending</div></div>
+<div class="video-meta">
+<div class="video-title">ECHOES Motion</div>
+<div class="video-tag">Motion Graphics</div>
+</div>
+</div>
+</div>
+</div>
 </section>
-
 <!-- BRANDING GRID -->
 <section class="branding-sec" id="branding">
-  <p class="sec-label reveal">Graphic Design</p>
-  <h2 class="sec-title reveal">Real-World <span>Branding</span></h2>
-  <p class="reveal" style="font-size:.92rem;line-height:1.8;color:var(--muted);max-width:520px;font-weight:300;margin-top:-1.5rem;margin-bottom:.5rem;">High-fidelity mockups across physical touchpoints — business cards, letterheads, standees and more.</p>
-  <div class="branding-grid reveal">
-    <div class="branding-item branding-item--wide">
-      <div class="mockup-placeholder lazy-shimmer" style="min-height:180px;">Dreamcore Poster Series</div>
-      <div class="branding-caption"><div class="bc-label">Editorial</div><div class="bc-title">Dreamcore — Five Memories</div></div>
-    </div>
-    <div class="branding-item branding-item--tall">
-      <div class="mockup-placeholder lazy-shimmer" style="min-height:300px;">Standee — 4K Mockup</div>
-      <div class="branding-caption"><div class="bc-label">Environmental</div><div class="bc-title">Event Standee Design</div></div>
-    </div>
-    <div class="branding-item branding-item--square">
-      <div class="mockup-placeholder lazy-shimmer">Letterhead</div>
-      <div class="branding-caption"><div class="bc-label">Stationery</div><div class="bc-title">Corporate Letterhead</div></div>
-    </div>
-    <div class="branding-item branding-item--square">
-      <div class="mockup-placeholder lazy-shimmer">Social Template</div>
-      <div class="branding-caption"><div class="bc-label">Digital</div><div class="bc-title">Instagram Grid Kit</div></div>
-    </div>
-  </div>
+<p class="sec-label reveal">Graphic Design</p>
+<h2 class="sec-title reveal">Real-World <span>Branding</span></h2>
+<p class="reveal" style="font-size:.92rem;line-height:1.8;color:var(--muted);max-width:520px;font-weight:300;margin-top:-1.5rem;margin-bottom:.5rem;">High-fidelity mockups across physical touchpoints — business cards, letterheads, standees and more.</p>
+<div class="branding-grid reveal">
+<div class="branding-item branding-item--wide">
+<div class="mockup-placeholder lazy-shimmer" style="min-height:180px;">Dreamcore Poster Series</div>
+<div class="branding-caption"><div class="bc-label">Editorial</div><div class="bc-title">Dreamcore — Five Memories</div></div>
+</div>
+<div class="branding-item branding-item--tall">
+<div class="mockup-placeholder lazy-shimmer" style="min-height:300px;">Standee — 4K Mockup</div>
+<div class="branding-caption"><div class="bc-label">Environmental</div><div class="bc-title">Event Standee Design</div></div>
+</div>
+<div class="branding-item branding-item--square">
+<div class="mockup-placeholder lazy-shimmer">Letterhead</div>
+<div class="branding-caption"><div class="bc-label">Stationery</div><div class="bc-title">Corporate Letterhead</div></div>
+</div>
+<div class="branding-item branding-item--square">
+<div class="mockup-placeholder lazy-shimmer">Social Template</div>
+<div class="branding-caption"><div class="bc-label">Digital</div><div class="bc-title">Instagram Grid Kit</div></div>
+</div>
+</div>
 </section>
-
 <!-- ABOUT PREVIEW -->
 <div class="about-preview">
-  <div class="about-prev-grid">
-    <div>
-      <p class="about-prev-label reveal">About Me</p>
-      <h2 class="about-prev-title reveal">Designing with purpose,<br>creating with passion.</h2>
-      <p class="reveal" style="font-family:'Cormorant Garamond',serif;font-size:1.35rem;line-height:1.85;color:rgba(245,240,232,.75);font-weight:300;margin-bottom:1.25rem;">I'm <strong style="color:var(--cream);">Kushal</strong>, a graphic designer exploring the world of <strong style="color:var(--cream);">3D art and animation</strong>. I love turning ideas into visuals that connect, communicate and leave an impact.</p>
-      <p class="reveal" style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;line-height:1.8;color:rgba(245,240,232,.6);font-weight:300;">Constantly evolving at the intersection of <strong style="color:rgba(245,240,232,.85);">2D & 3D animation</strong> — every day is a new dimension to explore.</p>
-      <div class="about-prev-stats reveal">
-        <div><div class="ap-stat-num">10+</div><div class="ap-stat-label">Projects</div></div>
-        <div><div class="ap-stat-num">3+</div><div class="ap-stat-label">Years Creating</div></div>
-        <div><div class="ap-stat-num">5+</div><div class="ap-stat-label">Creative Tools</div></div>
-      </div>
-      <a href="/studio/about" class="about-prev-cta reveal">Read Full Story ↗</a>
-    </div>
-    <div class="about-prev-right reveal">
-      <div class="exp-mini">
-        <div class="exp-mini-icon">🎨</div>
-        <div class="exp-mini-name">Graphic Design</div>
-        <div class="exp-mini-desc">Visual identities and digital design systems.</div>
-      </div>
-      <div class="exp-mini">
-        <div class="exp-mini-icon">◈</div>
-        <div class="exp-mini-name">Branding</div>
-        <div class="exp-mini-desc">Building brands that connect and inspire.</div>
-      </div>
-      <div class="exp-mini">
-        <div class="exp-mini-icon">📦</div>
-        <div class="exp-mini-name">3D Modeling</div>
-        <div class="exp-mini-desc">Creating 3D models with precision.</div>
-      </div>
-      <div class="exp-mini">
-        <div class="exp-mini-icon">▶</div>
-        <div class="exp-mini-name">Animation</div>
-        <div class="exp-mini-desc">Bringing ideas to life through motion.</div>
-      </div>
-    </div>
-  </div>
+<div class="about-prev-grid">
+<div>
+<p class="about-prev-label reveal">About Me</p>
+<h2 class="about-prev-title reveal">Designing with purpose,<br/>creating with passion.</h2>
+<p class="reveal" style="font-family:'Cormorant Garamond',serif;font-size:1.35rem;line-height:1.85;color:rgba(245,240,232,.75);font-weight:300;margin-bottom:1.25rem;">I'm <strong style="color:var(--cream);">Kushal</strong>, a graphic designer exploring the world of <strong style="color:var(--cream);">visual design</strong>. I love turning ideas into visuals that connect, communicate and leave an impact.</p>
+<p class="reveal" style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;line-height:1.8;color:rgba(245,240,232,.6);font-weight:300;">Constantly evolving at the intersection of <strong style="color:rgba(245,240,232,.85);">graphic design and visual storytelling</strong> — every day is a new dimension to explore.</p>
+<div class="about-prev-stats reveal">
+<div><div class="ap-stat-num">10+</div><div class="ap-stat-label">Projects</div></div>
+<div><div class="ap-stat-num">3+</div><div class="ap-stat-label">Years Creating</div></div>
+<div><div class="ap-stat-num">5+</div><div class="ap-stat-label">Creative Tools</div></div>
 </div>
-
+<a class="about-prev-cta reveal" href="/studio/about">Read Full Story ↗</a>
+</div>
+<div class="about-prev-right reveal">
+<div class="exp-mini">
+<div class="exp-mini-icon">🎨</div>
+<div class="exp-mini-name">Graphic Design</div>
+<div class="exp-mini-desc">Visual identities and digital design systems.</div>
+</div>
+<div class="exp-mini">
+<div class="exp-mini-icon">◈</div>
+<div class="exp-mini-name">Branding</div>
+<div class="exp-mini-desc">Building brands that connect and inspire.</div>
+</div>
+<div class="exp-mini">
+<div class="exp-mini-icon">▶</div>
+<div class="exp-mini-name">Animation</div>
+<div class="exp-mini-desc">Bringing ideas to life through motion.</div>
+</div>
+</div>
+</div>
+</div>
 <!-- MEMORIAL FOOTER -->
 <footer id="site-footer">
-  <div class="footer-statement">
-    <p class="footer-statement-label">Ready to create</p>
-    <h2 class="footer-tagline">
-      LET'S BUILD<br>SOMETHING<br><span>REMARKABLE.</span>
-    </h2>
-    <div class="footer-cta-row">
-      <a href="/studio/contact" class="footer-cta-link">Email ↗</a>
-      <span class="footer-cta-sep">—</span>
-      <a href="https://instagram.com/" target="_blank" rel="noopener" class="footer-cta-link">Instagram ↗</a>
-      <span class="footer-cta-sep">—</span>
-      <a href="https://behance.net/" target="_blank" rel="noopener" class="footer-cta-link">Behance ↗</a>
-    </div>
-  </div>
-  <div class="ft-top">
-    <div class="ft-brand">
-      <div class="ft-logo">KUSHAL.</div>
-      <p class="ft-tagline">Graphic designer, 3D artist and animator based in India. Available for freelance work.</p>
-      <div class="ft-avail">Available for Projects</div>
-      <p style="font-size:.68rem;color:rgba(245,240,232,.35);margin-top:.4rem;letter-spacing:.04em;">Taking on new work from Q3 2026</p>
-    </div>
-    <div>
-      <p class="ft-col-label">Navigation</p>
-      <div class="ft-col-links">
-        <a href="/studio/work" class="ft-col-link">Work</a>
-        <a href="/studio/creative-os" class="ft-col-link">Creative OS</a>
-        <a href="/studio/about" class="ft-col-link">About</a>
-        <a href="/studio/contact" class="ft-col-link">Contact</a>
-      </div>
-    </div>
-    <div>
-      <p class="ft-col-label">Connect</p>
-      <div class="ft-col-links">
-        <a href="/studio/contact" class="ft-col-link">Email</a>
-        <a href="https://instagram.com/" target="_blank" rel="noopener" class="ft-col-link">Instagram</a>
-        <a href="https://behance.net/" target="_blank" rel="noopener" class="ft-col-link">Behance</a>
-      </div>
-    </div>
-    <div>
-      <p class="ft-col-label">Specialisms</p>
-      <div class="ft-col-links">
-        <a href="/studio/work" class="ft-col-link">Brand Identity</a>
-        <a href="/studio/work" class="ft-col-link">3D Art</a>
-        <a href="/studio/work" class="ft-col-link">Motion Graphics</a>
-      </div>
-    </div>
-  </div>
-  <div class="ft-bottom">
-    <p class="ft-copy">© 2026 Kushal. All Rights Reserved.</p>
-    <a href="#home" class="back-top">↑ Back to Top</a>
-  </div>
+<div class="footer-statement">
+<p class="footer-statement-label">Ready to create</p>
+<h2 class="footer-tagline">
+      LET'S BUILD<br/>SOMETHING<br/><span>REMARKABLE.</span>
+</h2>
+<div class="footer-cta-row">
+<a class="footer-cta-link" href="/studio/contact">Email ↗</a>
+<span class="footer-cta-sep">—</span>
+<a class="footer-cta-link" href="https://instagram.com/" rel="noopener" target="_blank">Instagram ↗</a>
+<span class="footer-cta-sep">—</span>
+<a class="footer-cta-link" href="https://behance.net/" rel="noopener" target="_blank">Behance ↗</a>
+</div>
+</div>
+<div class="ft-top">
+<div class="ft-brand">
+<div class="ft-logo">KUSHAL.</div>
+<p class="ft-tagline">Graphic designer and visual designer based in India. Available for freelance work.</p>
+<div class="ft-avail">Available for Projects</div>
+<p style="font-size:.68rem;color:rgba(245,240,232,.35);margin-top:.4rem;letter-spacing:.04em;">Taking on new work from Q3 2026</p>
+</div>
+<div>
+<p class="ft-col-label">Navigation</p>
+<div class="ft-col-links">
+<a class="ft-col-link" href="/studio/work">Work</a>
+<a class="ft-col-link" href="/studio/creative-os">Creative OS</a>
+<a class="ft-col-link" href="/studio/about">About</a>
+<a class="ft-col-link" href="/studio/contact">Contact</a>
+</div>
+</div>
+<div>
+<p class="ft-col-label">Connect</p>
+<div class="ft-col-links">
+<a class="ft-col-link" href="/studio/contact">Email</a>
+<a class="ft-col-link" href="https://instagram.com/" rel="noopener" target="_blank">Instagram</a>
+<a class="ft-col-link" href="https://behance.net/" rel="noopener" target="_blank">Behance</a>
+</div>
+</div>
+<div>
+<p class="ft-col-label">Specialisms</p>
+<div class="ft-col-links">
+<a class="ft-col-link" href="/studio/work">Brand Identity</a>
+<a class="ft-col-link" data-video-content="" href="/studio/work">Motion Graphics</a>
+</div>
+</div>
+</div>
+<div class="ft-bottom">
+<p class="ft-copy">© 2026 Kushal. All Rights Reserved.</p>
+<a class="back-top" href="#home">↑ Back to Top</a>
+</div>
 </footer>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /* ── LOADER ── */
@@ -1306,7 +1258,7 @@ window.addEventListener('load', () => setTimeout(hideLoader, 900), { once: true 
 setTimeout(hideLoader, 1600);
 
 /* ── MARQUEE ── */
-const mItems = ['BRANDING','MOTION','3D','VISUAL DESIGN'];
+const mItems = ['BRANDING','TYPOGRAPHY','GRAPHIC DESIGN','VISUAL DESIGN'];
 const mq = document.getElementById('mq');
 let mHtml = '';
 const repeated = [...mItems, ...mItems, ...mItems, ...mItems];
@@ -1317,8 +1269,20 @@ mq.innerHTML = mHtml + mHtml;
 
 /* ── HERO CRT SCREEN SCENE (static monitor image + live 3D sculpture masked to the screen) ── */
 (function(){
+  const composition = document.querySelector('.crt-composition');
+  const wrapper = composition.parentElement;
+  function fitMonitor(width) {
+    composition.style.transform = 'scale(' + width / 600 + ')';
+  }
+  fitMonitor(parseFloat(getComputedStyle(wrapper).width));
+  new ResizeObserver(([entry]) => fitMonitor(entry.contentRect.width)).observe(wrapper);
   const canvas = document.getElementById('heroCanvas');
   const screenEl = document.getElementById('crtScreen');
+  // Some WebKit compositors flatten the projective terms. Detect the
+  // shortened right edge and cover the same curved aperture with a skewed plane.
+  if (screenEl.getBoundingClientRect().width < wrapper.getBoundingClientRect().width * .46) {
+    screenEl.style.transform = 'matrix(.99,-.035,-.032,1.11,134,89)';
+  }
   if (!canvas || !screenEl || typeof THREE === 'undefined') return;
 
   /* ── renderer / scene / camera — transparent, sized to the screen cutout only ── */
@@ -1399,7 +1363,7 @@ mq.innerHTML = mHtml + mHtml;
     };
   }
 
-  const art = canvas.closest('svg');
+  const art = canvas.closest('.crt-wrap');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const autoSpeed = 2 * Math.PI / 25;
   const damping = 5;
@@ -1412,7 +1376,9 @@ mq.innerHTML = mHtml + mHtml;
   const glassProjection = new DOMMatrix(getComputedStyle(screenEl).transform).inverse();
   function trackball(event, result){
     // Undo both responsive SVG scaling and the photographed screen perspective.
-    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(art.getScreenCTM().inverse());
+    const rect = art.getBoundingClientRect();
+    const point = new DOMPoint((event.clientX - rect.left) * 600 / rect.width,
+                               (event.clientY - rect.top) * 520 / rect.height);
     const local = glassProjection.transformPoint(point);
     const x = (local.x / local.w - 150) / 125;
     const y = (125 - local.y / local.w) / 125;
@@ -1686,6 +1652,5 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
 <script src="/studio/shared.js?v=ed2e57345832"></script>
 <script>
 </script>
-
 </body>
 </html>

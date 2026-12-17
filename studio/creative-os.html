@@ -1,15 +1,16 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Creative OS — Kushal</title>
-<link rel="icon" type="image/svg+xml" href="/studio/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/studio/favicon-32.png">
-<link rel="icon" type="image/png" sizes="64x64" href="/studio/favicon-64.png">
-<link rel="alternate icon" href="/studio/favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/studio/shared.css">
+<link href="/studio/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/studio/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/studio/favicon-64.png" rel="icon" sizes="64x64" type="image/png"/>
+<link href="/studio/favicon.ico" rel="alternate icon"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Bebas+Neue&amp;display=swap" rel="stylesheet"/>
+<link href="/studio/shared.css" rel="stylesheet"/>
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 :root{
@@ -261,363 +262,288 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:2.5rem 3
   .proj-progress-bar{display:none;}
 }
 </style>
-</head>
+<link href="/portfolio-features.css?v=1" rel="stylesheet"/><script src="/portfolio-features.js?v=1"></script></head>
 <body>
-
 <!-- NAV -->
 <nav>
-  <a href="/studio" class="nav-logo">KUSHAL.<div class="nav-logo-dot"></div></a>
-    <ul class="nav-links">
-    <li><a href="/studio">Home</a></li>
-    <li><a href="/studio/work">Work</a></li>
-    <li><a href="/studio/creative-os" class="active">Creative OS</a></li>
-    <li><a href="/studio/about">About</a></li>
-    <li><a href="/studio/contact">Contact</a></li>
-  </ul>
-  <a href="/studio/contact" class="nav-cta">Hire Me ↗</a>
-  <button class="nav-hamburger" id="navHamburger" aria-label="Open navigation" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
+<a class="nav-logo" href="/studio">KUSHAL.<div class="nav-logo-dot"></div></a>
+<ul class="nav-links">
+<li><a href="/studio">Home</a></li>
+<li><a href="/studio/work">Work</a></li>
+<li><a class="active" href="/studio/creative-os">Creative OS</a></li>
+<li><a href="/studio/about">About</a></li>
+<li><a href="/studio/contact">Contact</a></li>
+</ul>
+<a class="nav-cta" href="/studio/contact">Hire Me ↗</a>
+<button aria-expanded="false" aria-label="Open navigation" class="nav-hamburger" id="navHamburger">
+<span></span><span></span><span></span>
+</button>
 </nav>
-
 <!-- MOBILE MENU -->
-<div class="nav-mobile-menu" id="navMobileMenu" role="dialog" aria-modal="true" aria-label="Navigation">
-  <button class="nav-mobile-close" id="navMobileClose" aria-label="Close navigation">✕</button>
-  <a href="/studio">Home</a>
-  <a href="/studio/work">Work</a>
-  <a href="/studio/creative-os">Creative OS</a>
-  <a href="/studio/about">About</a>
-  <a href="/studio/contact">Contact</a>
-  <a href="/studio/contact" class="nav-mobile-cta">Hire Me ↗</a>
+<div aria-label="Navigation" aria-modal="true" class="nav-mobile-menu" id="navMobileMenu" role="dialog">
+<button aria-label="Close navigation" class="nav-mobile-close" id="navMobileClose">✕</button>
+<a href="/studio">Home</a>
+<a href="/studio/work">Work</a>
+<a href="/studio/creative-os">Creative OS</a>
+<a href="/studio/about">About</a>
+<a href="/studio/contact">Contact</a>
+<a class="nav-mobile-cta" href="/studio/contact">Hire Me ↗</a>
 </div>
-
 <!-- ── HERO ── -->
 <header class="page-header">
-  <p class="ph-label">Studio System · Private Access</p>
-  <h1 class="ph-title">CREATIVE<br>OS</h1>
-  <p class="ph-desc">A private creative operating system documenting projects, experiments, learning, workflow and studio progress.</p>
-  <div class="ph-meta">
-    <div class="ph-meta-item">
-      <span class="ph-meta-label">Status</span>
-      <span class="ph-meta-val"><span class="ph-meta-dot"></span>Active &amp; Building</span>
-    </div>
-    <div class="ph-meta-item">
-      <span class="ph-meta-label">Local Time</span>
-      <span class="ph-meta-val" id="heroTime">—</span>
-    </div>
-    <div class="ph-meta-item">
-      <span class="ph-meta-label">Location</span>
-      <span class="ph-meta-val">India · IST</span>
-    </div>
-    <div class="ph-meta-item">
-      <span class="ph-meta-label">Availability</span>
-      <span class="ph-meta-val">Open to Projects</span>
-    </div>
-  </div>
-  <div class="ph-ghost">OS</div>
+<p class="ph-label">Studio System · Private Access</p>
+<h1 class="ph-title">CREATIVE<br/>OS</h1>
+<p class="ph-desc">A private creative operating system documenting projects, experiments, learning, workflow and studio progress.</p>
+<div class="ph-meta">
+<div class="ph-meta-item">
+<span class="ph-meta-label">Status</span>
+<span class="ph-meta-val"><span class="ph-meta-dot"></span>Active &amp; Building</span>
+</div>
+<div class="ph-meta-item">
+<span class="ph-meta-label">Local Time</span>
+<span class="ph-meta-val" id="heroTime">—</span>
+</div>
+<div class="ph-meta-item">
+<span class="ph-meta-label">Location</span>
+<span class="ph-meta-val">India · IST</span>
+</div>
+<div class="ph-meta-item">
+<span class="ph-meta-label">Availability</span>
+<span class="ph-meta-val">Open to Projects</span>
+</div>
+</div>
+<div class="ph-ghost">OS</div>
 </header>
-
 <!-- ── SECTION 01 — STUDIO STATUS ── -->
 <section class="cos-sec reveal">
-  <p class="sec-eyebrow">Section 01</p>
-  <h2 class="sec-heading">Studio <span>Status</span></h2>
-  <div class="status-cards">
-    <div class="st-card">
-      <div class="st-card-label"><div class="st-card-label-dot" style="background:var(--greenlight);"></div>Current Focus</div>
-      <div class="st-card-val">Brand Systems</div>
-      <div class="st-card-sub">3D render pipelines, identity design and motion — building a tighter workflow between Blender and After Effects.</div>
-      <div class="st-card-badge badge-green">● Active</div>
-    </div>
-    <div class="st-card">
-      <div class="st-card-label"><div class="st-card-label-dot" style="background:var(--green3);"></div>Current Project</div>
-      <div class="st-card-val">DREAMCORE</div>
-      <div class="st-card-sub">Interactive dream archive — cinematic environments, five poster memories and a responsive atmospheric motion system.</div>
-      <div class="st-card-badge badge-green">Published</div>
-    </div>
-    <div class="st-card">
-      <div class="st-card-label"><div class="st-card-label-dot" style="background:var(--greenlight);"></div>Availability</div>
-      <div class="st-card-val">Open</div>
-      <div class="st-card-sub">Accepting new briefs for branding, 3D art, motion and creative direction. 1–2 week response window.</div>
-      <div class="st-card-badge badge-green">Available Now</div>
-    </div>
-    <div class="st-card">
-      <div class="st-card-label"><div class="st-card-label-dot" style="background:var(--gold);"></div>Response Time</div>
-      <div class="st-card-val">24–48h</div>
-      <div class="st-card-sub">All enquiries replied to within 24–48 hours. Urgent briefs considered on request.</div>
-      <div class="st-card-badge badge-gold">Weekdays</div>
-    </div>
-    <div class="st-card">
-      <div class="st-card-label"><div class="st-card-label-dot" style="background:var(--green2);"></div>Learning Goal</div>
-      <div class="st-card-val">Maya + Nuke</div>
-      <div class="st-card-sub">Building hard-surface modelling fundamentals in Maya (Revolve, Loft, Birail, Multi-Cut) alongside node-based compositing in Nuke.</div>
-      <div class="st-card-badge badge-muted">Self-Study</div>
-    </div>
-    <div class="st-card">
-      <div class="st-card-label"><div class="st-card-label-dot" style="background:var(--muted2);"></div>Studio Mode</div>
-      <div class="st-card-val">Deep Work</div>
-      <div class="st-card-sub">Currently in focused project delivery mode. Checking messages at 9am and 5pm IST daily.</div>
-      <div class="st-card-badge badge-muted">Async-Friendly</div>
-    </div>
-  </div>
+<p class="sec-eyebrow">Section 01</p>
+<h2 class="sec-heading">Studio <span>Status</span></h2>
+<div class="status-cards">
+<div class="st-card" data-video-content="">
+<div class="st-card-label"><div class="st-card-label-dot" style="background:var(--greenlight);"></div>Current Focus</div>
+<div class="st-card-val">Brand Systems</div>
+<div class="st-card-sub">3D render pipelines, identity design and motion — building a tighter workflow between Blender and After Effects.</div>
+<div class="st-card-badge badge-green">● Active</div>
+</div>
+<div class="st-card">
+<div class="st-card-label"><div class="st-card-label-dot" style="background:var(--green3);"></div>Current Project</div>
+<div class="st-card-val">DREAMCORE</div>
+<div class="st-card-sub">Interactive dream archive — cinematic environments, five poster memories and a responsive atmospheric motion system.</div>
+<div class="st-card-badge badge-green">Published</div>
+</div>
+<div class="st-card">
+<div class="st-card-label"><div class="st-card-label-dot" style="background:var(--gold);"></div>Response Time</div>
+<div class="st-card-val">24–48h</div>
+<div class="st-card-sub">All enquiries replied to within 24–48 hours. Urgent briefs considered on request.</div>
+<div class="st-card-badge badge-gold">Weekdays</div>
+</div>
+<div class="st-card">
+<div class="st-card-label"><div class="st-card-label-dot" style="background:var(--muted2);"></div>Studio Mode</div>
+<div class="st-card-val">Deep Work</div>
+<div class="st-card-sub">Currently in focused project delivery mode. Checking messages at 9am and 5pm IST daily.</div>
+<div class="st-card-badge badge-muted">Async-Friendly</div>
+</div>
+</div>
 </section>
-
 <!-- ── SECTION 02 — PROJECT CONTROL ── -->
 <section class="cos-sec cos-sec--alt reveal">
-  <p class="sec-eyebrow">Section 02</p>
-  <h2 class="sec-heading">Project <span>Control</span></h2>
-  <div class="proj-control-grid">
-    <div class="pc-card">
-      <div class="pc-num">02</div>
-      <div class="pc-label">Active Projects</div>
-    </div>
-    <div class="pc-card">
-      <div class="pc-num">08</div>
-      <div class="pc-label">Completed Projects</div>
-    </div>
-    <div class="pc-card">
-      <div class="pc-num">01</div>
-      <div class="pc-label">In Progress</div>
-    </div>
-    <div class="pc-card">
-      <div class="pc-num">03</div>
-      <div class="pc-label">Recent Deliveries</div>
-    </div>
-  </div>
-  <div class="proj-list">
-    <div class="proj-row">
-      <div class="proj-row-name">DREAMCORE — Digital Archive</div>
-      <div class="proj-row-type">Art Direction · Web</div>
-      <div class="proj-progress-bar"><div class="proj-progress-fill" style="width:100%"></div></div>
-      <div class="proj-status ps-complete">Published</div>
-    </div>
-    <div class="proj-row">
-      <div class="proj-row-name">CHRONEX — Watch Renders</div>
-      <div class="proj-row-type">3D Art · Product</div>
-      <div class="proj-progress-bar"><div class="proj-progress-fill" style="width:100%"></div></div>
-      <div class="proj-status ps-complete">Delivered</div>
-    </div>
-    <div class="proj-row">
-      <div class="proj-row-name">ECHOES — Motion Piece</div>
-      <div class="proj-row-type">Motion · AE</div>
-      <div class="proj-progress-bar"><div class="proj-progress-fill" style="width:100%"></div></div>
-      <div class="proj-status ps-complete">Published</div>
-    </div>
-  </div>
+<p class="sec-eyebrow">Section 02</p>
+<h2 class="sec-heading">Project <span>Control</span></h2>
+<div class="proj-control-grid">
+<div class="pc-card">
+<div class="pc-num">02</div>
+<div class="pc-label">Active Projects</div>
+</div>
+<div class="pc-card">
+<div class="pc-num">08</div>
+<div class="pc-label">Completed Projects</div>
+</div>
+<div class="pc-card">
+<div class="pc-num">01</div>
+<div class="pc-label">In Progress</div>
+</div>
+<div class="pc-card">
+<div class="pc-num">03</div>
+<div class="pc-label">Recent Deliveries</div>
+</div>
+</div>
+<div class="proj-list">
+<div class="proj-row">
+<div class="proj-row-name">DREAMCORE — Digital Archive</div>
+<div class="proj-row-type">Art Direction · Web</div>
+<div class="proj-progress-bar"><div class="proj-progress-fill" style="width:100%"></div></div>
+<div class="proj-status ps-complete">Published</div>
+</div>
+<div class="proj-row">
+<div class="proj-row-name" data-video-content="">ECHOES — Motion Piece</div>
+<div class="proj-row-type">Motion · AE</div>
+<div class="proj-progress-bar"><div class="proj-progress-fill" style="width:100%"></div></div>
+<div class="proj-status ps-complete">Published</div>
+</div>
+</div>
 </section>
-
 <!-- ── SECTION 03 — LEARNING TRACKER ── -->
 <section class="cos-sec reveal">
-  <p class="sec-eyebrow">Section 03</p>
-  <h2 class="sec-heading">Learning <span>Tracker</span></h2>
-  <p class="skill-stage-legend">Learning → Practicing → Building Projects → Improving</p>
-  <div class="learn-cols">
-    <div class="learn-list">
-      <div class="learn-item skill-item--stage">
-        <div class="skill-name-row"><span class="learn-name">Blender</span><span class="stage-tag stage-practicing">Practicing</span></div>
-        <div class="learn-note">Modelling, shading, Cycles rendering, camera animation — next: geometry nodes.</div>
-      </div>
-      <div class="learn-item skill-item--stage">
-        <div class="skill-name-row"><span class="learn-name">Autodesk Maya</span><span class="stage-tag stage-learning">Learning</span></div>
-        <div class="learn-note">Fundamentals — Revolve, Loft, Birail, Bevel Plus, Multi-Cut, edge shaping and topology for hard-surface, high-poly modelling.</div>
-      </div>
-      <div class="learn-item skill-item--stage">
-        <div class="skill-name-row"><span class="learn-name">After Effects</span><span class="stage-tag stage-practicing">Practicing</span></div>
-        <div class="learn-note">Motion graphics, text animation, expressions — studying kinetic typography.</div>
-      </div>
-      <div class="learn-item skill-item--stage">
-        <div class="skill-name-row"><span class="learn-name">Nuke</span><span class="stage-tag stage-learning">Learning</span></div>
-        <div class="learn-note">Early stage — node-based compositing, keying basics, CGI integration.</div>
-      </div>
-    </div>
-    <div class="learn-list">
-      <div class="learn-item skill-item--stage">
-        <div class="skill-name-row"><span class="learn-name">Web Development</span><span class="stage-tag stage-building">Building Projects</span></div>
-        <div class="learn-note">HTML, CSS, vanilla JS — portfolio sites, interactive presentations, creative experiments.</div>
-      </div>
-      <div class="learn-item skill-item--stage">
-        <div class="skill-name-row"><span class="learn-name">Brand Identity</span><span class="stage-tag stage-improving">Improving</span></div>
-        <div class="learn-note">Logo systems, brand guidelines, visual language — studying Swiss typographic traditions.</div>
-      </div>
-      <div class="learn-item skill-item--stage">
-        <div class="skill-name-row"><span class="learn-name">3D Sculpting</span><span class="stage-tag stage-learning">Learning</span></div>
-        <div class="learn-note">Organic forms, character assets, texture baking — early development phase.</div>
-      </div>
-    </div>
-  </div>
+<p class="sec-eyebrow">Section 03</p>
+<h2 class="sec-heading">Learning <span>Tracker</span></h2>
+<p class="skill-stage-legend">Learning → Practicing → Building Projects → Improving</p>
+<div class="learn-cols">
+<div class="learn-list">
+<div class="learn-item skill-item--stage" data-video-content="">
+<div class="skill-name-row"><span class="learn-name">After Effects</span><span class="stage-tag stage-practicing">Practicing</span></div>
+<div class="learn-note">Motion graphics, text animation, expressions — studying kinetic typography.</div>
+</div>
+<div class="learn-item skill-item--stage">
+<div class="skill-name-row"><span class="learn-name">Nuke</span><span class="stage-tag stage-learning">Learning</span></div>
+<div class="learn-note">Early stage — node-based compositing, keying basics, CGI integration.</div>
+</div>
+</div>
+<div class="learn-list">
+<div class="learn-item skill-item--stage">
+<div class="skill-name-row"><span class="learn-name">Web Development</span><span class="stage-tag stage-building">Building Projects</span></div>
+<div class="learn-note">HTML, CSS, vanilla JS — portfolio sites, interactive presentations, creative experiments.</div>
+</div>
+<div class="learn-item skill-item--stage">
+<div class="skill-name-row"><span class="learn-name">Brand Identity</span><span class="stage-tag stage-improving">Improving</span></div>
+<div class="learn-note">Logo systems, brand guidelines, visual language — studying Swiss typographic traditions.</div>
+</div>
+</div>
+</div>
 </section>
-
 <!-- ── SECTION 04 — STUDIO SETUP ── -->
 <section class="cos-sec cos-sec--alt reveal">
-  <p class="sec-eyebrow">Section 04</p>
-  <h2 class="sec-heading">Studio <span>Setup</span></h2>
-  <div class="setup-grid">
-    <div class="setup-card">
-      <span class="setup-icon">⬛</span>
-      <div class="setup-cat">Workstation</div>
-      <div class="setup-name">Current PC Rig</div>
-      <div class="setup-detail">Intel Core i7-14700K · RTX 5070 Ti · 32GB DDR5 RAM · Samsung 990 Pro NVMe SSD · MSI Z790 Gaming Plus WiFi · Corsair RM850 80+ Gold · DeepCool LT520 · Corsair 4000D Airflow. Planned future workstation for high-poly modelling, rendering, VFX and motion graphics.</div>
-    </div>
-    <div class="setup-card">
-      <span class="setup-icon">⬜</span>
-      <div class="setup-cat">Monitor</div>
-      <div class="setup-name">Lenovo Legion 27Q-10</div>
-      <div class="setup-detail">3840×2160 · 99% sRGB / 90% DCI-P3 · Response 0.5ms MPRT · USB-C hub — primary display for design and colour work.</div>
-    </div>
-    <div class="setup-card">
-      <span class="setup-icon">◈</span>
-      <div class="setup-cat">Software Stack</div>
-      <div class="setup-name">Creative Suite</div>
-      <div class="setup-detail">Blender · After Effects · Photoshop · Illustrator · InDesign · Figma · DaVinci Resolve · VS Code.</div>
-    </div>
-    <div class="setup-card">
-      <span class="setup-icon">◇</span>
-      <div class="setup-cat">Creative Tools</div>
-      <div class="setup-name">XP Pen V3</div>
-      <div class="setup-detail">Medium tablet — used for sculpting, photo retouching, hand-drawn typography sketches and pressure-sensitive brushwork.</div>
-    </div>
-    <div class="setup-card">
-      <span class="setup-icon">○</span>
-      <div class="setup-cat">Camera Gear</div>
-      <div class="setup-name">Sony ZV-E10</div>
-      <div class="setup-detail">APS-C mirrorless camera — used for product photography, 3D reference capture, behind-the-scenes content and creative video work.</div>
-    </div>
-    <div class="setup-card">
-      <span class="setup-icon">▲</span>
-      <div class="setup-cat">Audio</div>
-      <div class="setup-name">Sony WH-1000XM5</div>
-      <div class="setup-detail">Studio reference headphones — critical listening for motion and video work. Paired with Focusrite Scarlett 2i2 interface.</div>
-    </div>
-  </div>
+<p class="sec-eyebrow">Section 04</p>
+<h2 class="sec-heading">Studio <span>Setup</span></h2>
+<div class="setup-grid">
+<div class="setup-card" data-video-content="">
+<span class="setup-icon">⬛</span>
+<div class="setup-cat">Workstation</div>
+<div class="setup-name">Current PC Rig</div>
+<div class="setup-detail">Intel Core i7-14700K · RTX 5070 Ti · 32GB DDR5 RAM · Samsung 990 Pro NVMe SSD · MSI Z790 Gaming Plus WiFi · Corsair RM850 80+ Gold · DeepCool LT520 · Corsair 4000D Airflow. Planned future workstation for high-poly modelling, rendering, VFX and motion graphics.</div>
+</div>
+<div class="setup-card">
+<span class="setup-icon">⬜</span>
+<div class="setup-cat">Monitor</div>
+<div class="setup-name">Lenovo Legion 27Q-10</div>
+<div class="setup-detail">3840×2160 · 99% sRGB / 90% DCI-P3 · Response 0.5ms MPRT · USB-C hub — primary display for design and colour work.</div>
+</div>
+<div class="setup-card" data-video-content="">
+<span class="setup-icon">◈</span>
+<div class="setup-cat">Software Stack</div>
+<div class="setup-name">Creative Suite</div>
+<div class="setup-detail">Blender · After Effects · Photoshop · Illustrator · InDesign · Figma · DaVinci Resolve · VS Code.</div>
+</div>
+<div class="setup-card" data-video-content="">
+<span class="setup-icon">▲</span>
+<div class="setup-cat">Audio</div>
+<div class="setup-name">Sony WH-1000XM5</div>
+<div class="setup-detail">Studio reference headphones — critical listening for motion and video work. Paired with Focusrite Scarlett 2i2 interface.</div>
+</div>
+</div>
 </section>
-
 <!-- ── SECTION 05 — EXPERIMENT LAB ── -->
 <section class="cos-sec reveal">
-  <p class="sec-eyebrow">Section 05</p>
-  <h2 class="sec-heading">Experiment <span>Lab</span></h2>
-  <div class="exp-grid">
-    <div class="exp-card">
-      <div class="exp-num">01</div>
-      <div class="exp-title">Typography Systems</div>
-      <div class="exp-desc">Exploring modular type systems where scale, weight, and spacing encode information hierarchy — not decoration. Testing across editorial and UI contexts.</div>
-      <div class="exp-status-bar">
-        <span class="exp-tag et-active">Active</span>
-        <span class="exp-tag et-testing">Ongoing</span>
-      </div>
-    </div>
-    <div class="exp-card">
-      <div class="exp-num">02</div>
-      <div class="exp-title">Motion Tests</div>
-      <div class="exp-desc">Short-form motion experiments in After Effects and Blender. Studying easing curves, anticipation, and the point at which motion becomes language rather than decoration.</div>
-      <div class="exp-status-bar">
-        <span class="exp-tag et-active">Active</span>
-        <span class="exp-tag et-concept">Exploratory</span>
-      </div>
-    </div>
-    <div class="exp-card">
-      <div class="exp-num">03</div>
-      <div class="exp-title">Brand Concepts</div>
-      <div class="exp-desc">Self-initiated brand identities for fictional companies — a way to experiment without client constraints. Five complete brand systems built so far in 2025.</div>
-      <div class="exp-status-bar">
-        <span class="exp-tag et-active">5 Built</span>
-        <span class="exp-tag et-testing">Unseen</span>
-      </div>
-    </div>
-    <div class="exp-card">
-      <div class="exp-num">04</div>
-      <div class="exp-title">3D Experiments</div>
-      <div class="exp-desc">Abstract geometry, procedural materials and render farm tests. These explore what's possible before being applied to real client work — Blender Cycles and EEVEE.</div>
-      <div class="exp-status-bar">
-        <span class="exp-tag et-concept">Concept</span>
-        <span class="exp-tag et-testing">Renders Only</span>
-      </div>
-    </div>
-    <div class="exp-card">
-      <div class="exp-num">05</div>
-      <div class="exp-title">Web Interactions</div>
-      <div class="exp-desc">Vanilla JS experiments — scroll-driven reveals, canvas animations, cursor effects. Testing the boundary between graphic design and coded interaction.</div>
-      <div class="exp-status-bar">
-        <span class="exp-tag et-active">Active</span>
-        <span class="exp-tag et-concept">Prototyping</span>
-      </div>
-    </div>
-    <div class="exp-card">
-      <div class="exp-num">06</div>
-      <div class="exp-title">Archival Work</div>
-      <div class="exp-desc">Old concepts, abandoned directions and failed experiments — kept as reference. Everything that didn't make the portfolio taught something the portfolio work relied on.</div>
-      <div class="exp-status-bar">
-        <span class="exp-tag et-archive">Archived</span>
-        <a href="/studio/lab" class="exp-tag et-concept" style="text-decoration:none;cursor:pointer;">View Lab →</a>
-      </div>
-    </div>
-  </div>
+<p class="sec-eyebrow">Section 05</p>
+<h2 class="sec-heading">Experiment <span>Lab</span></h2>
+<div class="exp-grid">
+<div class="exp-card">
+<div class="exp-num">01</div>
+<div class="exp-title">Typography Systems</div>
+<div class="exp-desc">Exploring modular type systems where scale, weight, and spacing encode information hierarchy — not decoration. Testing across editorial and UI contexts.</div>
+<div class="exp-status-bar">
+<span class="exp-tag et-active">Active</span>
+<span class="exp-tag et-testing">Ongoing</span>
+</div>
+</div>
+<div class="exp-card" data-video-content="">
+<div class="exp-num">02</div>
+<div class="exp-title">Motion Tests</div>
+<div class="exp-desc">Short-form motion experiments in After Effects and Blender. Studying easing curves, anticipation, and the point at which motion becomes language rather than decoration.</div>
+<div class="exp-status-bar">
+<span class="exp-tag et-active">Active</span>
+<span class="exp-tag et-concept">Exploratory</span>
+</div>
+</div>
+<div class="exp-card">
+<div class="exp-num">03</div>
+<div class="exp-title">Brand Concepts</div>
+<div class="exp-desc">Self-initiated brand identities for fictional companies — a way to experiment without client constraints. Five complete brand systems built so far in 2025.</div>
+<div class="exp-status-bar">
+<span class="exp-tag et-active">5 Built</span>
+<span class="exp-tag et-testing">Unseen</span>
+</div>
+</div>
+<div class="exp-card">
+<div class="exp-num">05</div>
+<div class="exp-title">Web Interactions</div>
+<div class="exp-desc">Vanilla JS experiments — scroll-driven reveals, canvas animations, cursor effects. Testing the boundary between graphic design and coded interaction.</div>
+<div class="exp-status-bar">
+<span class="exp-tag et-active">Active</span>
+<span class="exp-tag et-concept">Prototyping</span>
+</div>
+</div>
+<div class="exp-card">
+<div class="exp-num">06</div>
+<div class="exp-title">Archival Work</div>
+<div class="exp-desc">Old concepts, abandoned directions and failed experiments — kept as reference. Everything that didn't make the portfolio taught something the portfolio work relied on.</div>
+<div class="exp-status-bar">
+<span class="exp-tag et-archive">Archived</span>
+<a class="exp-tag et-concept" href="/studio/lab" style="text-decoration:none;cursor:pointer;">View Lab →</a>
+</div>
+</div>
+</div>
 </section>
-
 <!-- ── SECTION 06 — CREATIVE NOTES ── -->
 <section class="cos-sec cos-sec--alt reveal">
-  <p class="sec-eyebrow">Section 06</p>
-  <h2 class="sec-heading">Creative <span>Notes</span></h2>
-  <div class="notes-area">
-
-    <div class="note-block">
-      <div class="note-category">Observation</div>
-      <p class="note-text">"The work that looks effortless took the most effort. The constraints that felt limiting were the ones that shaped the strongest ideas."</p>
-      <div class="note-date">June 2025</div>
-    </div>
-
-    <div class="note-block">
-      <div class="note-category">Thought</div>
-      <p class="note-text">Stop explaining the concept. If the visual doesn't communicate it on its own, the concept isn't finished — write less, design more.</p>
-      <div class="note-date">May 2025</div>
-    </div>
-
-    <div class="note-block">
-      <div class="note-category">Creative Principle</div>
-      <p class="note-text">Every project has one decision that determines everything else. Find it early. The rest is craft.</p>
-      <div class="note-date">May 2025</div>
-    </div>
-
-    <div class="note-block">
-      <div class="note-category">Idea</div>
-      <p class="note-text">Build a brand identity for a luxury silence — no product, no service. Just the concept of absence as premium. Would be an interesting constraint exercise.</p>
-      <div class="note-date">April 2025</div>
-    </div>
-
-    <div class="note-block">
-      <div class="note-category">Observation</div>
-      <p class="note-text">The best 3D work this year uses render as a starting point, not an end. Colour grading in post is where the mood gets made.</p>
-      <div class="note-date">April 2025</div>
-    </div>
-
-    <div class="note-block">
-      <div class="note-category">Creative Principle</div>
-      <p class="note-text">Reference broadly, steal nothing. The goal is to understand why something works, then make the same decision from first principles.</p>
-      <div class="note-date">March 2025</div>
-    </div>
-
-    <div class="notes-sig">— K. Studio, 2025</div>
-  </div>
+<p class="sec-eyebrow">Section 06</p>
+<h2 class="sec-heading">Creative <span>Notes</span></h2>
+<div class="notes-area">
+<div class="note-block">
+<div class="note-category">Observation</div>
+<p class="note-text">"The work that looks effortless took the most effort. The constraints that felt limiting were the ones that shaped the strongest ideas."</p>
+<div class="note-date">June 2025</div>
+</div>
+<div class="note-block">
+<div class="note-category">Thought</div>
+<p class="note-text">Stop explaining the concept. If the visual doesn't communicate it on its own, the concept isn't finished — write less, design more.</p>
+<div class="note-date">May 2025</div>
+</div>
+<div class="note-block">
+<div class="note-category">Creative Principle</div>
+<p class="note-text">Every project has one decision that determines everything else. Find it early. The rest is craft.</p>
+<div class="note-date">May 2025</div>
+</div>
+<div class="note-block">
+<div class="note-category">Idea</div>
+<p class="note-text">Build a brand identity for a luxury silence — no product, no service. Just the concept of absence as premium. Would be an interesting constraint exercise.</p>
+<div class="note-date">April 2025</div>
+</div>
+<div class="note-block">
+<div class="note-category">Creative Principle</div>
+<p class="note-text">Reference broadly, steal nothing. The goal is to understand why something works, then make the same decision from first principles.</p>
+<div class="note-date">March 2025</div>
+</div>
+<div class="notes-sig">— K. Studio, 2025</div>
+</div>
 </section>
-
 <!-- ── SECTION 07 — SECRET ACCESS ── -->
 <div class="secret-zone">
-  <a href="/studio/lab" class="secret-link">LAB_01</a>
+<a class="secret-link" href="/studio/lab">LAB_01</a>
 </div>
-
 <!-- ── FOOTER ── -->
 <footer>
-  <div>
-    <div class="ft-logo">KUSHAL.</div>
-    <div class="ft-copy">© 2026 Kushal. All Rights Reserved.</div>
-  </div>
-  <div class="ft-links">
-    <a href="/studio/work" class="ft-link">Work</a>
-    <a href="/studio/creative-os" class="ft-link">Creative OS</a>
-    <a href="/studio/about" class="ft-link">About</a>
-    <a href="/studio/contact" class="ft-link">Contact</a>
-  </div>
-  <a href="#" class="back-top">↑ Back to Top</a>
+<div>
+<div class="ft-logo">KUSHAL.</div>
+<div class="ft-copy">© 2026 Kushal. All Rights Reserved.</div>
+</div>
+<div class="ft-links">
+<a class="ft-link" href="/studio/work">Work</a>
+<a class="ft-link" href="/studio/creative-os">Creative OS</a>
+<a class="ft-link" href="/studio/about">About</a>
+<a class="ft-link" href="/studio/contact">Contact</a>
+</div>
+<a class="back-top" href="#">↑ Back to Top</a>
 </footer>
-
 <script>
 /* ── LIVE CLOCK ── */
 (function(){

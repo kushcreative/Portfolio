@@ -1,17 +1,18 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <!-- Hidden/secret page — kept out of search results and site nav on purpose -->
-<meta name="robots" content="noindex, nofollow">
+<meta content="noindex, nofollow" name="robots"/>
 <title>LAB_01 — Kushal</title>
-<link rel="icon" type="image/svg+xml" href="/studio/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/studio/favicon-32.png">
-<link rel="icon" type="image/png" sizes="64x64" href="/studio/favicon-64.png">
-<link rel="alternate icon" href="/studio/favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/studio/shared.css">
+<link href="/studio/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/studio/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/studio/favicon-64.png" rel="icon" sizes="64x64" type="image/png"/>
+<link href="/studio/favicon.ico" rel="alternate icon"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Bebas+Neue&amp;display=swap" rel="stylesheet"/>
+<link href="/studio/shared.css" rel="stylesheet"/>
 <style>
 /* ══════════════════════════════════════════════════════════════
    LAB_01 — ISOLATED STYLES
@@ -249,38 +250,33 @@
   .lab-page .lab-footer{padding:1.5rem;flex-direction:column;align-items:flex-start;}
 }
 </style>
-</head>
+<link href="/portfolio-features.css?v=1" rel="stylesheet"/><script src="/portfolio-features.js?v=1"></script></head>
 <body>
-
 <main class="lab-page">
-
 <div class="lab-topbar">
-  <span class="lab-mark">LAB_01</span>
-  <a href="/studio" class="lab-back">BACK TO PORTFOLIO ↗</a>
+<span class="lab-mark">LAB_01</span>
+<a class="lab-back" href="/studio">BACK TO PORTFOLIO ↗</a>
 </div>
-
 <header class="lab-hero">
-  <p class="lab-eyebrow reveal">Private Experimental Space</p>
-  <h1 class="lab-headline reveal">EXPERIMENTS &amp;<br>BEHIND THE SCENES</h1>
-  <p class="lab-desc reveal">A private space for experiments, tests, and unfinished ideas.<br>Where I play, break rules and explore without limits.</p>
-  <span class="lab-status reveal">Work in Progress</span>
+<p class="lab-eyebrow reveal">Private Experimental Space</p>
+<h1 class="lab-headline reveal">EXPERIMENTS &amp;<br/>BEHIND THE SCENES</h1>
+<p class="lab-desc reveal">A private space for experiments, tests, and unfinished ideas.<br/>Where I play, break rules and explore without limits.</p>
+<span class="lab-status reveal">Work in Progress</span>
 </header>
-
 <!-- CATEGORY FILTER — filtering is by data-cat on each .lab-card.
      Uses a <div> (role="navigation" for the same a11y semantics a
      <nav> would give) instead of a literal <nav> tag so it can
      never inherit the sitewide global nav{...} element rule from
      shared.css. -->
-<div class="lab-filter-bar" role="navigation" aria-label="Experiment categories">
-  <button class="lab-filter-btn active" data-filter="all">All</button>
-  <button class="lab-filter-btn" data-filter="3d">3D Experiments</button>
-  <button class="lab-filter-btn" data-filter="motion">Motion Tests</button>
-  <button class="lab-filter-btn" data-filter="lookdev">Lookdev</button>
-  <button class="lab-filter-btn" data-filter="wip">WIP</button>
-  <button class="lab-filter-btn" data-filter="photo">Photo Studies</button>
-  <button class="lab-filter-btn" data-filter="vfx">VFX Tests</button>
-</div>
+<div aria-label="Experiment categories" class="lab-filter-bar" role="navigation">
+<button class="lab-filter-btn active" data-filter="all">All</button>
 
+<button class="lab-filter-btn" data-filter="motion" data-video-content="">Motion Tests</button>
+<button class="lab-filter-btn" data-filter="lookdev">Lookdev</button>
+<button class="lab-filter-btn" data-filter="wip">WIP</button>
+<button class="lab-filter-btn" data-filter="photo">Photo Studies</button>
+<button class="lab-filter-btn" data-filter="vfx">VFX Tests</button>
+</div>
 <!-- ══════════════════════════════════════════════════════════════
      EXPERIMENTAL GALLERY — all entries below are PLACEHOLDERS.
      To add a real study: duplicate one .lab-card block, then —
@@ -292,110 +288,71 @@
        4) pick any icon glyph for .lab-card-icon
      ══════════════════════════════════════════════════════════════ -->
 <section class="lab-gallery">
-  <div class="lab-grid">
+<div class="lab-grid">
 
-    <div class="lab-card reveal" data-cat="3d">
-      <div class="lab-card-visual"><div class="lab-placeholder-txt">Image / render placeholder</div></div>
-      <div class="lab-card-body">
-        <div>
-          <div class="lab-card-cat">3D Experiment</div>
-          <div class="lab-card-title">Cyberpunk Alley Study</div>
-        </div>
-        <div class="lab-card-icon">⬡</div>
-      </div>
-    </div>
+<div class="lab-card reveal" data-cat="lookdev">
+<div class="lab-card-visual"><div class="lab-placeholder-txt">Image / render placeholder</div></div>
+<div class="lab-card-body">
+<div>
+<div class="lab-card-cat">Lookdev</div>
+<div class="lab-card-title">Material &amp; Wear Test</div>
+</div>
+<div class="lab-card-icon">◈</div>
+</div>
+</div>
+<div class="lab-card reveal" data-cat="motion" data-video-content="">
+<div class="lab-card-visual"><div class="lab-placeholder-txt">Frame / clip placeholder</div></div>
+<div class="lab-card-body">
+<div>
+<div class="lab-card-cat">Motion Test</div>
+<div class="lab-card-title">Fluid Simulation Test</div>
+</div>
+<div class="lab-card-icon">▷</div>
+</div>
+</div>
 
-    <div class="lab-card reveal" data-cat="lookdev">
-      <div class="lab-card-visual"><div class="lab-placeholder-txt">Image / render placeholder</div></div>
-      <div class="lab-card-body">
-        <div>
-          <div class="lab-card-cat">Lookdev</div>
-          <div class="lab-card-title">Material &amp; Wear Test</div>
-        </div>
-        <div class="lab-card-icon">◈</div>
-      </div>
-    </div>
 
-    <div class="lab-card reveal" data-cat="motion">
-      <div class="lab-card-visual"><div class="lab-placeholder-txt">Frame / clip placeholder</div></div>
-      <div class="lab-card-body">
-        <div>
-          <div class="lab-card-cat">Motion Test</div>
-          <div class="lab-card-title">Fluid Simulation Test</div>
-        </div>
-        <div class="lab-card-icon">▷</div>
-      </div>
-    </div>
-
-    <div class="lab-card reveal" data-cat="3d">
-      <div class="lab-card-visual"><div class="lab-placeholder-txt">Image / render placeholder</div></div>
-      <div class="lab-card-body">
-        <div>
-          <div class="lab-card-cat">3D Experiment</div>
-          <div class="lab-card-title">Interior Lighting Study</div>
-        </div>
-        <div class="lab-card-icon">○</div>
-      </div>
-    </div>
-
-    <div class="lab-card reveal" data-cat="3d">
-      <div class="lab-card-visual"><div class="lab-placeholder-txt">Image / render placeholder</div></div>
-      <div class="lab-card-body">
-        <div>
-          <div class="lab-card-cat">3D Experiment</div>
-          <div class="lab-card-title">Robot Concept WIP</div>
-        </div>
-        <div class="lab-card-icon">◻</div>
-      </div>
-    </div>
-
-    <div class="lab-card reveal" data-cat="photo">
-      <div class="lab-card-visual"><div class="lab-placeholder-txt">Photo placeholder</div></div>
-      <div class="lab-card-body">
-        <div>
-          <div class="lab-card-cat">Photo Study</div>
-          <div class="lab-card-title">Light &amp; Shadow Study</div>
-        </div>
-        <div class="lab-card-icon">▲</div>
-      </div>
-    </div>
-
-    <!-- Not one of the seven filter categories above — filed under WIP
+<div class="lab-card reveal" data-cat="photo">
+<div class="lab-card-visual"><div class="lab-placeholder-txt">Photo placeholder</div></div>
+<div class="lab-card-body">
+<div>
+<div class="lab-card-cat">Photo Study</div>
+<div class="lab-card-title">Light &amp; Shadow Study</div>
+</div>
+<div class="lab-card-icon">▲</div>
+</div>
+</div>
+<!-- Not one of the seven filter categories above — filed under WIP
          since it's an early/loose exploration. Change data-cat + add
          a dedicated filter button above if this grows into its own set. -->
-    <div class="lab-card reveal" data-cat="wip">
-      <div class="lab-card-visual"><div class="lab-placeholder-txt">Image placeholder</div></div>
-      <div class="lab-card-body">
-        <div>
-          <div class="lab-card-cat">Typography</div>
-          <div class="lab-card-title">Type Exploration</div>
-        </div>
-        <div class="lab-card-icon">◇</div>
-      </div>
-    </div>
-
-    <div class="lab-card reveal" data-cat="vfx">
-      <div class="lab-card-visual"><div class="lab-placeholder-txt">Frame / clip placeholder</div></div>
-      <div class="lab-card-body">
-        <div>
-          <div class="lab-card-cat">VFX Test</div>
-          <div class="lab-card-title">Environment Test</div>
-        </div>
-        <div class="lab-card-icon">⬛</div>
-      </div>
-    </div>
-
-  </div>
+<div class="lab-card reveal" data-cat="wip">
+<div class="lab-card-visual"><div class="lab-placeholder-txt">Image placeholder</div></div>
+<div class="lab-card-body">
+<div>
+<div class="lab-card-cat">Typography</div>
+<div class="lab-card-title">Type Exploration</div>
+</div>
+<div class="lab-card-icon">◇</div>
+</div>
+</div>
+<div class="lab-card reveal" data-cat="vfx">
+<div class="lab-card-visual"><div class="lab-placeholder-txt">Frame / clip placeholder</div></div>
+<div class="lab-card-body">
+<div>
+<div class="lab-card-cat">VFX Test</div>
+<div class="lab-card-title">Environment Test</div>
+</div>
+<div class="lab-card-icon">⬛</div>
+</div>
+</div>
+</div>
 </section>
-
 <footer class="lab-footer">
-  <a href="/studio/work" class="lab-footer-item">Projects</a>
-  <span class="lab-footer-item lab-footer-center">Scroll to Explore</span>
-  <span class="lab-footer-item lab-footer-right">✦ LAB_01</span>
+<a class="lab-footer-item" href="/studio/work">Projects</a>
+<span class="lab-footer-item lab-footer-center">Scroll to Explore</span>
+<span class="lab-footer-item lab-footer-right">✦ LAB_01</span>
 </footer>
-
 </main>
-
 <script>
 (function(){
   var labRoot = document.querySelector('.lab-page');
