@@ -224,7 +224,7 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:2.5rem 3
 }
 
 </style>
-<link href="/portfolio-features.css?v=1" rel="stylesheet"/><script src="/portfolio-features.js?v=1"></script></head>
+<link href="/portfolio-features.css?v=1" rel="stylesheet"/><script src="/portfolio-features.js?v=1"></script><link rel="stylesheet" href="/projects/catalogue.css"></head>
 <body>
 <nav>
 <a class="nav-logo" href="/studio">KUSHAL.<div class="nav-logo-dot"></div></a>
@@ -259,35 +259,14 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:2.5rem 3
 <div class="filter-bar">
 <span class="filter-label">Filter:</span>
 <button class="filter-btn active" data-filter="all">All</button>
-<button class="filter-btn" data-filter="branding">Branding</button>
+
 
 <button class="filter-btn" data-filter="motion" data-video-content="">Motion</button>
 </div>
 <section class="work-sec">
 <div class="projects-grid">
-<div class="proj-card proj-card--modal reveal" data-cat="branding">
-<div class="proj-thumb">
-<img alt="Dreamcore sunrise overlooking a misty city" class="proj-image" decoding="async" height="1024" loading="lazy" src="/dreamcore/assets/environments/hero-sunrise.webp" width="1536"/>
-</div>
-<div class="proj-body">
-<div class="proj-meta">
-<span class="proj-tag">Art Direction</span>
-<span class="proj-tag">Interactive</span>
-<span class="proj-year">2026</span>
-</div>
-<h2 class="proj-title">DREAMCORE</h2>
-<p class="proj-desc">A cinematic digital dream archive following one surreal world from sunrise to night through five poster memories.</p>
-<div class="proj-card-actions">
-<button class="btn-process" data-case="dreamcore" type="button">Behind the Atmosphere ↗</button>
-<a class="btn-view-proj" href="/dreamcore">Enter Dreamcore</a>
-</div>
-</div>
-</div>
+<script src="/projects/data.js"></script><script src="/projects/catalogue.js" data-site="studio" data-view="work"></script>
 
-<a class="proj-card reveal" data-cat="branding" href="/studio/project-poster">
-<div class="proj-thumb"><canvas class="proj-canvas" data-project="poster" aria-label="Poster design preview"></canvas><div class="proj-arrow">↗</div></div>
-<div class="proj-body"><div class="proj-meta"><span class="proj-tag">Graphic Design</span><span class="proj-year">2024</span></div>
-<h2 class="proj-title">POSTER DESIGN</h2><p class="proj-desc">A series of experimental posters exploring the intersections of bold typography, geometric form and layered visual narrative.</p></div></a>
 <a class="proj-card reveal" data-cat="motion" data-video-content="" href="/studio/project-echoes">
 <div class="proj-thumb">
 <canvas class="proj-canvas" data-project="echoes"></canvas>
@@ -338,29 +317,7 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:2.5rem 3
 </div>
 </section>
 <!-- GRAPHIC DESIGN BRANDING GRID -->
-<section class="branding-sec" id="branding">
-<p class="sec-label reveal">Graphic Design</p>
-<h2 class="sec-title reveal">Real-World <span>Branding</span></h2>
-<p class="reveal" style="font-size:.92rem;line-height:1.8;color:var(--muted);max-width:520px;font-weight:300;margin-top:-1.5rem;margin-bottom:.5rem;">High-fidelity mockups and physical brand applications — hover to explore each piece.</p>
-<div class="branding-grid reveal">
-<div class="branding-item branding-item--wide">
-<div class="mockup-placeholder lazy-shimmer">Business Card — 4K Mockup</div>
-<div class="branding-caption"><div class="bc-label">Stationery</div><div class="bc-title">Business Cards</div></div>
-</div>
-<div class="branding-item branding-item--tall">
-<div class="mockup-placeholder lazy-shimmer">Standee — 4K Mockup</div>
-<div class="branding-caption"><div class="bc-label">Environmental</div><div class="bc-title">Event Standee</div></div>
-</div>
-<div class="branding-item branding-item--square">
-<div class="mockup-placeholder lazy-shimmer">Letterhead</div>
-<div class="branding-caption"><div class="bc-label">Stationery</div><div class="bc-title">Letterhead</div></div>
-</div>
-<div class="branding-item branding-item--square">
-<div class="mockup-placeholder lazy-shimmer">Social Template</div>
-<div class="branding-caption"><div class="bc-label">Digital</div><div class="bc-title">Instagram Grid</div></div>
-</div>
-</div>
-</section>
+
 <footer>
 <div><div class="ft-logo">KUSHAL.</div><div class="ft-copy">© 2026 Kushal. All Rights Reserved.</div></div>
 <div class="ft-links"><a class="ft-link" href="/studio/work">Work</a><a class="ft-link" href="/studio/creative-os">Creative OS</a><a class="ft-link" href="/studio/about">About</a><a class="ft-link" href="/studio/contact">Contact</a></div>
@@ -378,19 +335,18 @@ document.querySelectorAll('.filter-btn').forEach(btn=>{
     const f=btn.dataset.filter;
     document.querySelectorAll('.proj-card').forEach(card=>{
       const cats=card.dataset.cat||'';
-      card.style.display=(f==='all'||cats.includes(f))?'block':'none';
+      card.style.display=(f==='all'||cats.includes(f))?'':'none';
     });
   });
 });
 
 // PROJECT CANVASES
 const palettes={
-  dreamcore:{bg:['#111927','#b56856','#e8b070'],accent:'rgba(232,176,112,'},
   chronex:{bg:['#0a0d1a','#141d33','#1e2d4a'],accent:'rgba(80,130,190,'},
   echoes:{bg:['#120a1a','#211433','#321e4a'],accent:'rgba(140,80,200,'}
 };
 document.querySelectorAll('.proj-canvas').forEach(c=>{
-  const key=c.dataset.project;const pal=palettes[key]||palettes.dreamcore;
+  const key=c.dataset.project;const pal=palettes[key]||palettes.echoes;
   const draw=()=>{
     c.width=c.offsetWidth||600;c.height=c.offsetHeight||340;
     const ctx=c.getContext('2d'),w=c.width,h=c.height;
@@ -399,11 +355,7 @@ document.querySelectorAll('.proj-canvas').forEach(c=>{
     ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
     for(let r=0;r<w;r+=20)for(let s=0;s<h;s+=20){ctx.beginPath();ctx.arc(r,s,0.8,0,Math.PI*2);ctx.fillStyle='rgba(245,240,232,.04)';ctx.fill();}
     ctx.save();ctx.translate(w*.5,h*.5);
-    if(key==='dreamcore'){
-      const hex=(r,label)=>{ctx.beginPath();for(let k=0;k<6;k++){const a=k*Math.PI/3;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);}ctx.closePath();ctx.strokeStyle=pal.accent+'.35)';ctx.lineWidth=1.5;ctx.stroke();};
-      hex(h*.35);hex(h*.22);hex(h*.1);
-      ctx.font=`700 ${w*.1}px "Bebas Neue",sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='rgba(245,240,232,.3)';ctx.fillText('DREAMCORE',0,0);
-    } else if(key==='chronex'){
+    if(key==='chronex'){
       ctx.beginPath();ctx.arc(0,0,h*.28,0,Math.PI*2);ctx.strokeStyle=pal.accent+'.3)';ctx.lineWidth=2;ctx.stroke();
       ctx.beginPath();ctx.arc(0,0,h*.2,0,Math.PI*2);ctx.strokeStyle=pal.accent+'.15)';ctx.lineWidth=1;ctx.stroke();
       for(let k=0;k<12;k++){const a=k*Math.PI/6-Math.PI/2;ctx.beginPath();ctx.moveTo(Math.cos(a)*h*.2,Math.sin(a)*h*.2);ctx.lineTo(Math.cos(a)*h*.28,Math.sin(a)*h*.28);ctx.strokeStyle=k%3===0?pal.accent+'.6)':pal.accent+'.2)';ctx.lineWidth=k%3===0?2:1;ctx.stroke();}

@@ -76,35 +76,6 @@ const motionReady = import('/motion.js');
 
   /* ── CASE STUDY MODALS ── */
   const caseStudies = {
-    dreamcore: {
-      title: 'DREAMCORE',
-      subtitle: 'A digital dream archive — from first light to midnight.',
-      steps: [
-        {
-          num: '01',
-          title: 'World & Atmosphere',
-          desc: 'Built a visual language around nostalgia, surrealism and quiet loneliness, led by a cinematic sunrise environment.',
-          label: 'Atmosphere',
-          color: '#6b6573',
-        },
-        {
-          num: '02',
-          title: 'Five Memories',
-          desc: 'Sequenced five posters as one continuous day: morning, two afternoons, sunset and night.',
-          label: 'Poster Series',
-          color: '#b56856',
-        },
-        {
-          num: '03',
-          title: 'Living Archive',
-          desc: 'Layered parallax, fog, light shifts and restrained transitions make the finished website feel like it is breathing.',
-          label: 'Interactive Experience',
-          color: '#e8b070',
-        },
-      ],
-      projectUrl: '/dreamcore',
-    },
-
   };
 
   function buildModalHTML() {

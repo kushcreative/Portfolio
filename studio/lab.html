@@ -258,10 +258,10 @@
 <a class="lab-back" href="/studio">BACK TO PORTFOLIO ↗</a>
 </div>
 <header class="lab-hero">
-<p class="lab-eyebrow reveal">Private Experimental Space</p>
-<h1 class="lab-headline reveal">EXPERIMENTS &amp;<br/>BEHIND THE SCENES</h1>
-<p class="lab-desc reveal">A private space for experiments, tests, and unfinished ideas.<br/>Where I play, break rules and explore without limits.</p>
-<span class="lab-status reveal">Work in Progress</span>
+<p class="lab-eyebrow reveal">Brand Identity</p>
+<h1 class="lab-headline reveal">DESIGN LAB &amp;<br/>BEHIND THE SCENES</h1>
+<p class="lab-desc reveal">Colour systems, logo construction and typography from the original brand guidelines.</p>
+<span class="lab-status reveal">Design Process</span>
 </header>
 <!-- CATEGORY FILTER — filtering is by data-cat on each .lab-card.
      Uses a <div> (role="navigation" for the same a11y semantics a
@@ -272,34 +272,12 @@
 <button class="lab-filter-btn active" data-filter="all">All</button>
 
 <button class="lab-filter-btn" data-filter="motion" data-video-content="">Motion Tests</button>
-<button class="lab-filter-btn" data-filter="lookdev">Lookdev</button>
-<button class="lab-filter-btn" data-filter="wip">WIP</button>
-<button class="lab-filter-btn" data-filter="photo">Photo Studies</button>
-<button class="lab-filter-btn" data-filter="vfx">VFX Tests</button>
+<button class="lab-filter-btn" data-filter="nexora">Nexora</button>
+<button class="lab-filter-btn" data-filter="sorevya">Sorevya</button>
 </div>
-<!-- ══════════════════════════════════════════════════════════════
-     EXPERIMENTAL GALLERY — all entries below are PLACEHOLDERS.
-     To add a real study: duplicate one .lab-card block, then —
-       1) swap the background on .lab-card-visual (or drop in an
-          <img class="lazy lazy-shimmer" data-lazy-src="..."> instead)
-       2) update .lab-card-cat (category label) and data-cat
-          (all lowercase, must match a data-filter value above)
-       3) update .lab-card-title
-       4) pick any icon glyph for .lab-card-icon
-     ══════════════════════════════════════════════════════════════ -->
-<section class="lab-gallery">
-<div class="lab-grid">
-
-<div class="lab-card reveal" data-cat="lookdev">
-<div class="lab-card-visual"><div class="lab-placeholder-txt">Image / render placeholder</div></div>
-<div class="lab-card-body">
-<div>
-<div class="lab-card-cat">Lookdev</div>
-<div class="lab-card-title">Material &amp; Wear Test</div>
-</div>
-<div class="lab-card-icon">◈</div>
-</div>
-</div>
+<section class="lab-gallery"><div class="lab-grid">
+<script src="/projects/data.js"></script>
+<script src="/projects/catalogue.js" data-site="studio" data-view="lab"></script>
 <div class="lab-card reveal" data-cat="motion" data-video-content="">
 <div class="lab-card-visual"><div class="lab-placeholder-txt">Frame / clip placeholder</div></div>
 <div class="lab-card-body">
@@ -310,43 +288,7 @@
 <div class="lab-card-icon">▷</div>
 </div>
 </div>
-
-
-<div class="lab-card reveal" data-cat="photo">
-<div class="lab-card-visual"><div class="lab-placeholder-txt">Photo placeholder</div></div>
-<div class="lab-card-body">
-<div>
-<div class="lab-card-cat">Photo Study</div>
-<div class="lab-card-title">Light &amp; Shadow Study</div>
-</div>
-<div class="lab-card-icon">▲</div>
-</div>
-</div>
-<!-- Not one of the seven filter categories above — filed under WIP
-         since it's an early/loose exploration. Change data-cat + add
-         a dedicated filter button above if this grows into its own set. -->
-<div class="lab-card reveal" data-cat="wip">
-<div class="lab-card-visual"><div class="lab-placeholder-txt">Image placeholder</div></div>
-<div class="lab-card-body">
-<div>
-<div class="lab-card-cat">Typography</div>
-<div class="lab-card-title">Type Exploration</div>
-</div>
-<div class="lab-card-icon">◇</div>
-</div>
-</div>
-<div class="lab-card reveal" data-cat="vfx">
-<div class="lab-card-visual"><div class="lab-placeholder-txt">Frame / clip placeholder</div></div>
-<div class="lab-card-body">
-<div>
-<div class="lab-card-cat">VFX Test</div>
-<div class="lab-card-title">Environment Test</div>
-</div>
-<div class="lab-card-icon">⬛</div>
-</div>
-</div>
-</div>
-</section>
+</div></section>
 <footer class="lab-footer">
 <a class="lab-footer-item" href="/studio/work">Projects</a>
 <span class="lab-footer-item lab-footer-center">Scroll to Explore</span>
