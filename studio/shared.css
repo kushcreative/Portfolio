@@ -138,3 +138,25 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
   .case-title{font-size:1.9rem;}
   .process-step-item{grid-template-columns:1fr;}
 }
+
+/* Studio project links move as a unit. Leave room for the artwork's scroll motion. */
+.gallery-studio .gallery-cell > .pdf-preview{
+  position:relative;
+  padding:clamp(24px,2.2vw,32px);
+  border-radius:0;
+}
+.gallery-studio .pdf-preview .gallery-caption{
+  padding:clamp(24px,2.2vw,32px) 0 0;
+}
+/* Isolate the border transition from the link's existing reveal transitions. */
+.gallery-studio .gallery-cell > .pdf-preview::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  border:1px solid rgba(35,67,36,.24);
+  transition:border-color .25s ease;
+}
+.gallery-studio .gallery-cell > .pdf-preview:is(:hover,:focus-visible)::after{
+  border-color:rgba(35,67,36,.48);
+}
