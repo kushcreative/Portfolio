@@ -16,11 +16,13 @@
     const item = catalogue[id];
     const [width, height] = item.sizes?.[index] || [item.width, item.height];
     const base = `/projects/${id}/${number(index + 1)}-`;
-    const widths = thumb ? [480, 800, 1600] : [800, 1600];
+    const variants = item.widths?.[index] || [480, 800, 1600, 3200];
+    const widths = variants.filter(w => (thumb || w >= Math.min(width, 800)) && w <= 1600);
+    const fallback = widths.find(w => w >= 800) || widths[0];
     const sizes = thumb ? '(max-width:820px) 90vw, (max-width:1200px) 55vw, 640px' : '(max-width:1200px) 94vw, 1160px';
     return `<img width="${width}" height="${height}" alt="${escape(item.pages[index][1])}"
       ${thumb || index ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"
-      sizes="${sizes}" srcset="${widths.map(w => base+w+'.webp '+w+'w').join(', ')}" src="${base}800.webp">`;
+      sizes="${thumb ? 'auto, ' : ''}${sizes}" srcset="${widths.map(w => base+w+'.webp '+w+'w').join(', ')}" src="${base}${fallback}.webp">`;
   }
 
   function preview(id, item) {
@@ -61,30 +63,51 @@
     // Use the category as the filter unit, including its heading and dividers.
     gallery.classList.remove('grid','cols-2','work-grid','projects-grid','reveal');
     gallery.classList.add('portfolio-gallery', 'gallery-' + site);
+    // A fixed edit keeps both homepages independent of archive growth.
+    const selected = new Set(['nexora','sorevya','tavola-packaging','sorevya-parfum',
+      'autumn-arts-fest','precision-in-motion','campus-sports']);
     const groups = new Map();
     for (const [id, item] of Object.entries(catalogue)) {
+      if (view === "home" && !selected.has(id)) continue;
       if (!item.pages?.length || !item.category || !item.filter) continue;
       if (!groups.has(item.filter)) groups.set(item.filter, []);
       groups.get(item.filter).push([id, item]);
     }
-    const priority = ['brand-identity', 'illustration-design'];
+    const priority = ['brand-identity','corporate-design','packaging-design','print-design',
+      'social-media-design','poster-advertising-design','illustration-design',
+      'typography-experimental-design','merchandise-design','creative-design'];
+    const all = filters?.querySelector('[data-filter="all"]');
+    if (all) all.textContent = 'All (' + [...groups.values()].reduce((sum,g) => sum + g.length, 0) + ')';
     const rank = key => priority.includes(key) ? priority.indexOf(key) : priority.length;
     const keys = [...groups.keys()].sort((a,b) => rank(a)-rank(b) || a.localeCompare(b));
     keys.forEach((key,index) => {
       const entries = groups.get(key);
       const category = escape(entries[0][1].category);
       // Place similar proportions in the same row, retaining source order for ties.
-      if (key !== 'brand-identity') entries.sort(([,a],[,b]) => a.width/a.height - b.width/b.height);
+      if (key === 'illustration-design') entries.sort(([,a],[,b]) => a.width/a.height - b.width/b.height);
       const group = document.createElement('div');
       group.className = 'gallery-group';
       group.dataset.group = key;
+      group.id = key;
       const label = tva ? 'Archive division ' + number(index+1) : number(index+1);
-      group.innerHTML = `<h2 class="gallery-heading"><span>${label}</span>${category}</h2>
-        <div class="gallery-cards">${entries.map(([id,item]) =>
-          '<div class="gallery-cell">'+preview(id,item)+'</div>').join('')}</div>`;
+      group.innerHTML = `<h2 class="gallery-heading"><span>${label}</span>${category}</h2>`;
+      // Keep portraits, spreads and wide banners in independent wrapping rows.
+      const sets = new Map();
+      for (const [id, item] of entries) {
+        const ratio = item.width / item.height;
+        const format = key === 'brand-identity' ? 'landscape' :
+          key === 'illustration-design' ? 'standard' :
+          ratio >= 2.4 ? 'banner' : ratio > 1 ? 'landscape' : 'portrait';
+        if (!sets.has(format)) sets.set(format, []);
+        sets.get(format).push('<div class="gallery-cell">'+preview(id,item)+'</div>');
+      }
+      for (const [format, cards] of sets) {
+        group.insertAdjacentHTML('beforeend',
+          `<div class="gallery-cards" data-format="${format}">${cards.join('')}</div>`);
+      }
       slot.before(group);
       filters?.insertAdjacentHTML('beforeend',
-        `<button type="button" class="filter-btn" data-filter="${key}">${category}</button>`);
+        `<button type="button" class="filter-btn" data-filter="${key}">${category} (${entries.length})</button>`);
     });
     filters?.addEventListener('click', event => {
       const key = event.target.closest('[data-filter]')?.dataset.filter;
@@ -103,20 +126,22 @@
     document.querySelector('meta[name="description"]').content = item.description || item.title + ' — ' + item.category;
   }
   if (item.filter === 'illustration-design') document.body.classList.add('illustration-case');
+  if (!['brand-identity','illustration-design'].includes(item.filter)) document.body.classList.add('collection-case');
   const path = '/projects/' + project + '/';
   const pageCount = item.pages.length;
+  const description = item.description || (item.filter === 'illustration-design' ? item.pages[0][1] : '');
   slot.insertAdjacentHTML('beforebegin', `<div class="case-wrap">
     <header class="case-head">
-      <a class="case-back" href="/${site}/work">← ${tva ? 'Temporal Records' : 'All Work'}</a>
+      <a class="case-back" href="/${site}/work#${item.filter}">← ${tva ? 'Temporal Records' : 'All Work'}</a>
       <p class="case-meta">${tva ? 'Classified record / ' : ''}${item.category}</p>
       <h1 class="${tva ? 'page-title' : 'ph-title'}">${escape(item.title)}</h1>
-      ${item.description ? '<p class="case-description">'+escape(item.description)+'</p>' : ''}
+      ${description ? '<p class="case-description">'+escape(description)+'</p>' : ''}
     </header>
     ${item.pages.map(([title], i) => `<figure id="sheet-${i+1}">
       <figcaption><span>${number(i+1)} / ${number(pageCount)}</span> ${escape(title)}</figcaption>
-      <button type="button" class="case-sheet" aria-label="Enlarge ${escape(title)}">${artwork(project,i)}</button>
+      <button type="button" class="case-sheet" style="--sheet-width:${item.sizes?.[i]?.[0] || item.width}px" aria-label="Enlarge ${escape(title)}">${artwork(project,i)}</button>
     </figure>`).join('')}
-    <a class="case-back" href="/${site}/work">← All Work</a>
+    <a class="case-back" href="/${site}/work#${item.filter}">← All Work</a>
   </div>
   <dialog class="case-viewer" aria-label="Enlarged artwork">
     <div class="case-tools">
@@ -141,8 +166,10 @@
     current = (i + pageCount) % pageCount;
     magnify(false);
     img.alt = item.pages[current][1];
-    img.style.setProperty('--zoom-width', Math.min(1600, 2050 * item.width / item.height) + 'px');
-    img.src = path + number(current+1) + '-3200.webp';
+    const [w, h] = item.sizes?.[current] || [item.width, item.height];
+    img.style.setProperty('--zoom-width', Math.min(1600, 2050 * w / h) + 'px');
+    const detail = item.widths?.[current]?.at(-1) || 3200;
+    img.src = path + number(current+1) + '-' + detail + '.webp';
     viewer.querySelector('span').textContent = number(current+1) + ' / ' + number(pageCount);
     if (!viewer.open) viewer.showModal();
   }

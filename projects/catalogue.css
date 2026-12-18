@@ -38,7 +38,7 @@ html:has(.case-viewer[open]){overflow:hidden}
 .case-sheet img{aspect-ratio:auto}
 .case-viewport.magnified img{width:max(150%,var(--zoom-width,1500px));max-width:3200px}
 .illustration-case .case-wrap{max-width:920px}
-.illustration-case .case-head h1{font-size:clamp(2.5rem,6vw,5.6rem);line-height:1;overflow-wrap:anywhere}
+:is(.illustration-case,.collection-case) .case-head h1{font-size:clamp(2.5rem,6vw,5.6rem);line-height:1;overflow-wrap:anywhere}
 .pdf-preview p:empty{display:none}
 .case-wrap figure{scroll-margin-top:100px}
 .featured-thumb:has(img){aspect-ratio:3200/2263}
@@ -46,6 +46,9 @@ html:has(.case-viewer[open]){overflow:hidden}
 
 /* Wrap and grow cards inside each category. Use the space left by the TVA rail. */
 .portfolio-gallery{container:gallery / inline-size;min-width:0}
+.gallery-group{scroll-margin-top:100px}
+.filter-bar .filter-btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.collection-case .case-sheet{max-width:var(--sheet-width,100%);margin-inline:auto}
 .gallery-group:not([hidden]) ~ .gallery-group{margin-top:clamp(48px,6vw,92px)}
 .gallery-heading{
   display:flex;align-items:baseline;gap:14px;margin:0 0 24px;
@@ -60,11 +63,14 @@ html:has(.case-viewer[open]){overflow:hidden}
   min-width:0;display:grid;grid-template-columns:minmax(0,1fr);
   flex:1 0 calc((100% + var(--gutter)) / var(--columns) - var(--gutter))
 }
+.gallery-studio .gallery-cards + .gallery-cards{margin-top:var(--gutter)}
+.gallery-tva .gallery-cards:not(:last-child){border-bottom:0}
+.gallery-cards[data-format="banner"]{--columns:1}
 @container gallery (min-width:900px){
-  .gallery-group:not([data-group="brand-identity"]) .gallery-cards{--columns:3}
+  .gallery-cards:is([data-format="standard"],[data-format="portrait"]){--columns:3}
   /* Four left in a three-column grid form two pairs. */
-  .gallery-group:not([data-group="brand-identity"]) .gallery-cell:nth-child(3n+1):nth-last-child(4),
-  .gallery-group:not([data-group="brand-identity"]) .gallery-cell:nth-child(3n+1):nth-last-child(4) ~ .gallery-cell{--columns:2}
+  .gallery-cards:is([data-format="standard"],[data-format="portrait"]) .gallery-cell:nth-child(3n+1):nth-last-child(4),
+  .gallery-cards:is([data-format="standard"],[data-format="portrait"]) .gallery-cell:nth-child(3n+1):nth-last-child(4) ~ .gallery-cell{--columns:2}
 }
 @container gallery (max-width:540px){
   .gallery-cards{--columns:1}
@@ -97,13 +103,13 @@ html:has(.case-viewer[open]){overflow:hidden}
 .gallery-tva .pdf-preview{padding:clamp(18px,2vw,30px)}
 .gallery-tva .pdf-cover{margin:4px 0 26px}
 .gallery-tva .record h3{font-size:clamp(27px,2.4vw,40px)}
-.gallery-tva .record small{line-height:1.5}
+.gallery-tva .record small{line-height:1.5;white-space:normal}
 .gallery-tva .record .record-actions{padding-top:16px}
 .gallery-tva .record .pdf-cover{transition:transform .55s cubic-bezier(.23,1,.32,1)}
 .gallery-tva .record:hover .pdf-cover{transform:scale(1.02)}
 @media(max-width:620px){
   .gallery-cards{--columns:1}
-  .gallery-studio .gallery-cards{row-gap:38px}
+  .gallery-studio .gallery-cards{row-gap:38px;--gutter:38px}
   .gallery-studio .gallery-caption{padding-top:20px}
 }
 
