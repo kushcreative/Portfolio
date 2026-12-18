@@ -16,7 +16,7 @@
     const item = catalogue[id];
     const [width, height] = item.sizes?.[index] || [item.width, item.height];
     const base = `/projects/${id}/${number(index + 1)}-`;
-    const variants = item.widths?.[index] || [480, 800, 1600, 3200];
+    const variants = item.widths?.[index] || (index ? [800, 1600, 3200] : [480, 800, 1600, 3200]);
     const widths = variants.filter(w => (thumb || w >= Math.min(width, 800)) && w <= 1600);
     const fallback = widths.find(w => w >= 800) || widths[0];
     const sizes = thumb ? '(max-width:820px) 90vw, (max-width:1200px) 55vw, 640px' : '(max-width:1200px) 94vw, 1160px';
@@ -25,21 +25,42 @@
       sizes="${thumb ? 'auto, ' : ''}${sizes}" srcset="${widths.map(w => base+w+'.webp '+w+'w').join(', ')}" src="${base}${fallback}.webp">`;
   }
 
+  const typesOf = item => [item.primaryType, ...(item.additionalTypes || [])].filter(Boolean);
+  const displayTypes = item => [...new Set([...typesOf(item),
+    ...(item.filter === 'merchandise-design' ? item.deliverables?.flat() || [] : [])])];
+  const copyOf = item => item.description || (item.filter === 'illustration-design' ? item.pages[0][1] : '');
+  function typeLine(item) {
+    const types = displayTypes(item);
+    return types.length ? '<div class="design-types">' + types.map(escape).join(' · ') + '</div>' : '';
+  }
+
+  function sheetLabel(item, index) {
+    const title = item.pages[index][0];
+    const labels = item.deliverables?.[index] || [];
+    if (item.pages.length === 1) return title;
+    const extra = labels.filter(label => !title.toLowerCase().includes(label.toLowerCase().replace(/ design$/, '')));
+    if (title === 'Brand Identity' || title === 'Typography & Guidelines' || /^Instagram (post|story)$/i.test(title)) return labels.join(' · ') || title;
+    return [...extra, title].join(' · ');
+  }
+
   function preview(id, item) {
     const url = pageUrl(id);
     const image = artwork(id, 0, true);
     const title = escape(item.title);
     const category = escape(item.category);
+    const copy = copyOf(item);
+    const details = typeLine(item) + (copy ? '<p class="project-copy">'+escape(copy)+'</p>' : '');
     if (tva) return `<article class="record reveal pdf-preview" data-cat="${item.filter}">
       <a class="pdf-cover" href="${url}">${image}</a>
       <small>Classified record / ${category}</small><h3>${title}</h3>
-      ${item.description ? '<p>'+escape(item.description)+'</p>' : ''}
+      ${details}
       <div class="record-actions"><a class="text-link" href="${url}" aria-label="View record — ${title}">View record →</a></div>
     </article>`;
     return `<a class="${view === 'home' ? 'work-card' : 'proj-card'} reveal pdf-preview" href="${url}" data-cat="${item.filter}">
       <div class="pdf-cover">${image}</div>
       <div class="gallery-caption"><span>${category}</span>
-        <h3>${title}</h3><span class="gallery-arrow" aria-hidden="true">↗</span>
+        <h3>${title}</h3>${details}
+        <div class="case-link">View Case Study <span class="gallery-arrow" aria-hidden="true">→</span></div>
       </div></a>`;
   }
 
@@ -58,6 +79,15 @@
   }
 
   if (view !== 'case') {
+    const scope = document.querySelector('.feat-scope-tags[data-project-id]');
+    if (scope && catalogue[scope.dataset.projectId]) {
+      scope.replaceChildren(...typesOf(catalogue[scope.dataset.projectId]).map(type => {
+        const tag = document.createElement('span');
+        tag.className = 'feat-scope-tag';
+        tag.textContent = type;
+        return tag;
+      }));
+    }
     const filters = document.querySelector('.filter-bar');
     const gallery = slot.parentElement;
     // Use the category as the filter unit, including its heading and dividers.
@@ -99,7 +129,7 @@
           key === 'illustration-design' ? 'standard' :
           ratio >= 2.4 ? 'banner' : ratio > 1 ? 'landscape' : 'portrait';
         if (!sets.has(format)) sets.set(format, []);
-        sets.get(format).push('<div class="gallery-cell">'+preview(id,item)+'</div>');
+        sets.get(format).push(`<div class="gallery-cell" data-project-id="${escape(id)}">${preview(id,item)}</div>`);
       }
       for (const [format, cards] of sets) {
         group.insertAdjacentHTML('beforeend',
@@ -109,37 +139,121 @@
       filters?.insertAdjacentHTML('beforeend',
         `<button type="button" class="filter-btn" data-filter="${key}">${category} (${entries.length})</button>`);
     });
-    filters?.addEventListener('click', event => {
-      const key = event.target.closest('[data-filter]')?.dataset.filter;
-      if (!key) return;
-      for (const group of gallery.querySelectorAll('.gallery-group')) {
-        group.hidden = key !== 'all' && key !== group.dataset.group;
+    if (filters && view === 'work') {
+      const types = document.createElement('div');
+      types.className = 'type-filters';
+      types.setAttribute('role', 'group');
+      types.hidden = true;
+      filters.append(types);
+      let activeGroup;
+
+      function selectType(type) {
+        for (const button of types.children) {
+          button.setAttribute('aria-pressed', String(button.dataset.type === type));
+        }
+        for (const set of activeGroup.querySelectorAll('.gallery-cards')) {
+          let visible = 0;
+          for (const cell of set.children) {
+            const id = cell.dataset.projectId;
+            const item = catalogue[id];
+            cell.hidden = Boolean(type) && !typesOf(item).includes(type);
+            if (cell.hidden) continue;
+            visible++;
+            // Keep the original card and animation target. Only change the preview source.
+            const index = type ? Math.max(0, item.deliverables?.findIndex(row => row.includes(type)) ?? 0) : 0;
+            if (Number(cell.dataset.sheet || 0) !== index) {
+              const image = cell.querySelector('img');
+              const template = document.createElement('template');
+              template.innerHTML = artwork(id, index, true);
+              const preview = template.content.firstElementChild;
+              for (const attr of ['width','height','alt','sizes','srcset','src']) {
+                image.setAttribute(attr,preview.getAttribute(attr));
+              }
+              cell.dataset.sheet = index;
+            }
+            const line = cell.querySelector('.design-types');
+            if (line) line.textContent = (type ? [type, ...displayTypes(item).filter(t => t !== type)] : displayTypes(item)).join(' · ');
+          }
+          set.hidden = !visible;
+          set.classList.toggle('single-result', Boolean(type) && visible === 1);
+        }
       }
-    });
+
+      types.addEventListener('click', event => {
+        const button = event.target.closest('[data-type]');
+        if (button) selectType(button.dataset.type);
+      });
+      filters.addEventListener('click', event => {
+        const key = event.target.closest('[data-filter]')?.dataset.filter;
+        if (!key) return;
+        if (activeGroup) selectType('');
+        types.replaceChildren();
+        types.hidden = true;
+        activeGroup = null;
+        for (const group of gallery.querySelectorAll('.gallery-group')) {
+          group.hidden = key !== 'all' && key !== group.dataset.group;
+          if (group.dataset.group === key) activeGroup = group;
+        }
+        if (!activeGroup) return;
+        const entries = groups.get(key);
+        const category = entries[0][1].category;
+        const available = new Set(entries.flatMap(([,item]) => typesOf(item)));
+        const published = (window.portfolioServices.get(category) || []).filter(t => available.has(t));
+        if (!published.length) return;
+        types.setAttribute('aria-label',category + ' design types');
+        for (const type of ['', ...published]) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.dataset.type = type;
+          button.textContent = type || 'All';
+          button.setAttribute('aria-pressed', String(!type));
+          types.append(button);
+        }
+        types.hidden = false;
+      });
+    }
     slot.remove();
     return;
   }
 
   const item = catalogue[project];
   if (!slot.dataset.project) {
-    document.title = item.title + ' — ' + item.category + ' | Kushal Gahlot';
-    document.querySelector('meta[name="description"]').content = item.description || item.title + ' — ' + item.category;
+    document.title = item.title + ' — ' + item.category + ' | Kushal Gahlot' + (tva ? ' · TVA' : '');
+    const description = [item.title, item.description || item.pages[0][1], item.category + ' by Kushal Gahlot'].join(' · ');
+    const canonical = 'https://www.kushportfolio.com/studio/project.html?id=' + project;
+    document.querySelector('meta[name="description"]').content = description;
+    const link = document.createElement('link');
+    link.rel = 'canonical';
+    link.href = canonical;
+    document.head.append(link);
+    const cover = 'https://www.kushportfolio.com/projects/' + project + '/01-' + Math.min(800,item.width) + '.webp';
+    for (const [key,value] of Object.entries({title:document.title,description,url:canonical,image:cover})) {
+      document.querySelector('meta[property="og:' + key + '"]').content = value;
+    }
+    const schema = document.createElement('script');
+    schema.type = 'application/ld+json';
+    schema.textContent = JSON.stringify({
+      '@context':'https://schema.org', '@type':'CreativeWork', name:item.title, description,
+      image:cover, url:canonical, genre:item.category, keywords:typesOf(item), creator:{'@type':'Person',name:'Kushal Gahlot'}
+    });
+    document.head.append(schema);
   }
   if (item.filter === 'illustration-design') document.body.classList.add('illustration-case');
   if (!['brand-identity','illustration-design'].includes(item.filter)) document.body.classList.add('collection-case');
   const path = '/projects/' + project + '/';
   const pageCount = item.pages.length;
-  const description = item.description || (item.filter === 'illustration-design' ? item.pages[0][1] : '');
+  const description = copyOf(item);
   slot.insertAdjacentHTML('beforebegin', `<div class="case-wrap">
     <header class="case-head">
       <a class="case-back" href="/${site}/work#${item.filter}">← ${tva ? 'Temporal Records' : 'All Work'}</a>
       <p class="case-meta">${tva ? 'Classified record / ' : ''}${item.category}</p>
       <h1 class="${tva ? 'page-title' : 'ph-title'}">${escape(item.title)}</h1>
+      ${typeLine(item)}
       ${description ? '<p class="case-description">'+escape(description)+'</p>' : ''}
     </header>
-    ${item.pages.map(([title], i) => `<figure id="sheet-${i+1}">
-      <figcaption><span>${number(i+1)} / ${number(pageCount)}</span> ${escape(title)}</figcaption>
-      <button type="button" class="case-sheet" style="--sheet-width:${item.sizes?.[i]?.[0] || item.width}px" aria-label="Enlarge ${escape(title)}">${artwork(project,i)}</button>
+    ${item.pages.map((_, i) => `<figure id="sheet-${i+1}">
+      <figcaption><span>${number(i+1)} / ${number(pageCount)}</span> ${escape(sheetLabel(item,i))}</figcaption>
+      <button type="button" class="case-sheet" style="--sheet-width:${item.sizes?.[i]?.[0] || item.width}px" aria-label="Enlarge ${escape(sheetLabel(item,i))}">${artwork(project,i)}</button>
     </figure>`).join('')}
     <a class="case-back" href="/${site}/work#${item.filter}">← All Work</a>
   </div>
@@ -148,24 +262,28 @@
       <button ${pageCount===1 ? 'hidden' : ''} aria-label="Previous page">←</button><span aria-live="polite"></span><button ${pageCount===1 ? 'hidden' : ''} aria-label="Next page">→</button>
       <button>Zoom in</button><button>Close ×</button>
     </div>
-    <div class="case-viewport"><img alt=""></div>
+    <div class="case-viewport" tabindex="0" aria-label="Artwork"><img alt=""></div>
   </dialog>`);
   slot.remove();
 
   const viewer = document.querySelector('.case-viewer');
   const viewport = viewer.querySelector('.case-viewport');
   const img = viewport.querySelector('img');
+  viewer.addEventListener('close', () => {
+    if (!viewer.open) img.removeAttribute('src');
+  });
   const [prev, next, zoom, close] = viewer.querySelectorAll('button');
   let current = 0;
   function magnify(on) {
     viewport.classList.toggle('magnified', on);
     zoom.textContent = on ? 'Fit page' : 'Zoom in';
+    zoom.setAttribute('aria-pressed',String(on));
     viewport.scrollTo(0,0);
   }
   function show(i) {
     current = (i + pageCount) % pageCount;
     magnify(false);
-    img.alt = item.pages[current][1];
+    img.alt = sheetLabel(item,current) + ' — ' + item.pages[current][1];
     const [w, h] = item.sizes?.[current] || [item.width, item.height];
     img.style.setProperty('--zoom-width', Math.min(1600, 2050 * w / h) + 'px');
     const detail = item.widths?.[current]?.at(-1) || 3200;
