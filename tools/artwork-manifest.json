@@ -1,0 +1,708 @@
+{
+  "projects": {
+    "tavola-packaging": {
+      "title": "Tavola Food & Drinks",
+      "category": "Packaging Design",
+      "description": "Fruit illustrations and botanical labels carry across glass bottles, takeaway cartons and paper bags.",
+      "sheets": [
+        {
+          "file": "Packaging Design/Beverage Packaging/Tavola Botanical Beverage Packaging Board.png",
+          "page": 1,
+          "caption": "Beverage packaging"
+        },
+        {
+          "file": "Packaging Design/Food Packaging/Tavola Artisan Eats Packaging Board.png",
+          "page": 1,
+          "caption": "Food packaging"
+        }
+      ]
+    },
+    "sorevya-botanicals": {
+      "title": "Sorevya Botanical Skincare",
+      "category": "Packaging Design",
+      "description": "Leaf illustrations frame a range of tubes, dropper bottles, jars and cartons.",
+      "sheets": [
+        {
+          "file": "Packaging Design/Cosmetic Packaging/SOREVYA Botanical Skincare Packaging Board.png",
+          "page": 1,
+          "caption": "Cosmetic packaging"
+        }
+      ]
+    },
+    "sorevya-gift-set": {
+      "title": "Sorevya Gift Packaging",
+      "category": "Packaging Design",
+      "description": "Gold botanical details on a fitted presentation box and a series of shopping bags with floral panels.",
+      "sheets": [
+        {
+          "file": "Packaging Design/Luxury Packaging/Sorevya Luxury Packaging Board.png",
+          "page": 1,
+          "caption": "Luxury gift box"
+        },
+        {
+          "file": "Packaging Design/Shopping Bag/Sorevya Luxury Packaging Design Board.png",
+          "page": 1,
+          "caption": "Shopping bags"
+        }
+      ]
+    },
+    "sorevya-parfum": {
+      "title": "Sorevya Perfume",
+      "category": "Packaging Design",
+      "description": "A glass fragrance bottle and folding carton with a lily illustration and alternate colourways.",
+      "sheets": [
+        {
+          "file": "Packaging Design/Perfume Packaging/Sorevya Perfume Packaging Design Board.png",
+          "page": 1,
+          "caption": "Perfume packaging"
+        }
+      ]
+    },
+    "casa-verde": {
+      "title": "Casa Verde",
+      "category": "Social Media Design",
+      "description": "Seasonal café menus, pastries and coffee in a green and cream social campaign.",
+      "sheets": [
+        {
+          "file": "Social Media Design/Instagram Posts/Casa Verde Seasonal Café Menu.png",
+          "page": 1,
+          "caption": "Instagram post"
+        },
+        {
+          "file": "Social Media Design/Instagram Stories/Casa Verde Seasonal Menu.png",
+          "page": 1,
+          "caption": "Instagram story"
+        },
+        {
+          "file": "Social Media Design/Carousel Design/Casa Verde Café_ Seasonal Brews & Bakes.png",
+          "page": 1,
+          "caption": "Menu carousel"
+        },
+        {
+          "file": "Social Media Design/Social Media Banner/Casa Verde Artisan Bakes & Brews.png",
+          "page": 1,
+          "caption": "Artisan Bakes & Brews · Banner"
+        },
+        {
+          "file": "Social Media Design/Social Media Campaign/Casa Verde Café Campaign Grid.png",
+          "page": 1,
+          "caption": "Campaign grid"
+        }
+      ]
+    },
+    "tavola-hibiscus": {
+      "title": "Tavola Hibiscus",
+      "category": "Social Media Design",
+      "description": "A sparkling drink campaign built around hibiscus petals, red glass and ice.",
+      "sheets": [
+        {
+          "file": "Social Media Design/Instagram Posts/Tavola Hibiscus Sparkling Drink Ad.png",
+          "page": 1,
+          "caption": "Naturally Refreshing · Post and story",
+          "duplicate": "Social Media Design/Instagram Stories/Tavola Hibiscus Sparkling Drink Ad.png"
+        },
+        {
+          "file": "Social Media Design/Carousel Design/Tavola Hibiscus Sparkling Drink Carousel.png",
+          "page": 1,
+          "caption": "Hibiscus carousel"
+        },
+        {
+          "file": "Social Media Design/Social Media Banner/Tavola Hibiscus Sparkling Drink.png",
+          "page": 1,
+          "caption": "Social media banner"
+        },
+        {
+          "file": "Social Media Design/Social Media Campaign/Tavola Hibiscus Botanical Campaign Board.png",
+          "page": 1,
+          "caption": "Campaign grid"
+        }
+      ]
+    },
+    "flow-control": {
+      "title": "Flow Control Systems",
+      "category": "Social Media Design",
+      "description": "An orange valve wheel frames the Nexora industrial product range.",
+      "sheets": [
+        {
+          "file": "Social Media Design/Instagram Posts/Nexora Industrial Valve Branding.png",
+          "page": 1,
+          "caption": "Nexora · Instagram post"
+        }
+      ]
+    },
+    "sorevya-no-03": {
+      "title": "Sorevya No. 03",
+      "category": "Social Media Design",
+      "description": "A fragrance bottle, white flowers and stone set against deep olive green.",
+      "sheets": [
+        {
+          "file": "Social Media Design/Instagram Posts/Sorevya No. 03 Perfume Advertisement.png",
+          "page": 1,
+          "caption": "Fragrance · Instagram post"
+        }
+      ]
+    },
+    "creative-advertising": {
+      "title": "Creative Advertising",
+      "category": "Poster & Advertising Design",
+      "description": "Two collage posters combine photography, torn paper, type and geometric shapes.",
+      "sheets": [
+        {
+          "file": "Poster & Advertising Design/Creative Advertising/Retro Creative Advertising Collage.png",
+          "page": 1,
+          "caption": "Turning Ideas Into Impact"
+        },
+        {
+          "file": "Poster & Advertising Design/Creative Advertising/Vintage Collage Creative Advertising Poster.png",
+          "page": 1,
+          "caption": "From Concept to Connection"
+        }
+      ]
+    },
+    "autumn-arts-fest": {
+      "title": "Autumn Arts Fest",
+      "category": "Poster & Advertising Design",
+      "description": "Two event posters pair red maple leaves with architectural silhouettes and contrasting backgrounds.",
+      "sheets": [
+        {
+          "file": "Poster & Advertising Design/Event Poster/Autumn Arts Fest Poster.png",
+          "page": 1,
+          "caption": "Event poster · Day"
+        },
+        {
+          "file": "Poster & Advertising Design/Event Poster/Autumn Arts Fest_ A Japanese-Inspired Cultural Celebration.png",
+          "page": 1,
+          "caption": "Event poster · Evening"
+        }
+      ]
+    },
+    "sorevya-radiance": {
+      "title": "Sorevya Radiance",
+      "category": "Poster & Advertising Design",
+      "description": "Two skincare advertisements pair the product range with pink lilies and warm stone.",
+      "sheets": [
+        {
+          "file": "Poster & Advertising Design/Fashion Poster/Sorevya Glow From Within.png",
+          "page": 1,
+          "caption": "Glow From Within"
+        },
+        {
+          "file": "Poster & Advertising Design/Product Advertisement/Sorevya Radiance Care Collection.png",
+          "page": 1,
+          "caption": "Radiance Care System"
+        }
+      ]
+    },
+    "vellaro-autumn": {
+      "title": "Vellaro Autumn Collection",
+      "category": "Poster & Advertising Design",
+      "description": "An olive jacket and warm directional light frame the seasonal fashion poster.",
+      "sheets": [
+        {
+          "file": "Poster & Advertising Design/Fashion Poster/Vellaro Autumn Collection Poster.png",
+          "page": 1,
+          "caption": "Fashion poster"
+        }
+      ]
+    },
+    "precision-in-motion": {
+      "title": "Precision in Motion",
+      "category": "Poster & Advertising Design",
+      "description": "A black and orange product advertisement for Nexora industrial pump systems.",
+      "sheets": [
+        {
+          "file": "Poster & Advertising Design/Product Advertisement/Precision in Motion_ Industrial Pump Systems.png",
+          "page": 1,
+          "caption": "Industrial pump advertisement"
+        }
+      ]
+    },
+    "campus-sports": {
+      "title": "Campus Sports",
+      "category": "Poster & Advertising Design",
+      "description": "Two green and ivory sports posters use halftone imagery and condensed lettering.",
+      "sheets": [
+        {
+          "file": "Poster & Advertising Design/Sports Poster/Campus Sports Carnival Poster.png",
+          "page": 1,
+          "caption": "Campus Sports Carnival"
+        },
+        {
+          "file": "Poster & Advertising Design/Sports Poster/Campus Sports League Poster.png",
+          "page": 1,
+          "caption": "Campus Sports League"
+        }
+      ]
+    },
+    "type-culture": {
+      "title": "Type Culture",
+      "category": "Typography & Experimental Design",
+      "description": "Tall serif lettering overlaps a burgundy lily and fine geometric lines.",
+      "sheets": [
+        {
+          "file": "Typography & Experimental Design/Typography & Experimental Design.pdf",
+          "page": 1,
+          "caption": "Typography poster"
+        }
+      ],
+      "renderWidth": 1024
+    },
+    "form-in-motion": {
+      "title": "Form in Motion",
+      "category": "Typography & Experimental Design",
+      "description": "Flowing ink textures cut across dark green geometric forms.",
+      "sheets": [
+        {
+          "file": "Typography & Experimental Design/Typography & Experimental Design.pdf",
+          "page": 2,
+          "caption": "Abstract graphic design"
+        }
+      ],
+      "renderWidth": 1024
+    },
+    "brutalism": {
+      "title": "Brutalism",
+      "category": "Typography & Experimental Design",
+      "description": "Heavy black type, a red circle and concrete architecture form a layered composition.",
+      "sheets": [
+        {
+          "file": "Typography & Experimental Design/Typography & Experimental Design.pdf",
+          "page": 3,
+          "caption": "Brutalist poster"
+        }
+      ],
+      "renderWidth": 1024
+    },
+    "mind-in-bloom": {
+      "title": "Mind in Bloom",
+      "category": "Typography & Experimental Design",
+      "description": "A floral portrait collage combines lilies, a crescent moon and a landscape.",
+      "sheets": [
+        {
+          "file": "Typography & Experimental Design/Typography & Experimental Design.pdf",
+          "page": 4,
+          "caption": "Conceptual poster"
+        }
+      ],
+      "renderWidth": 1024
+    },
+    "apparel-collection": {
+      "title": "Graphic Apparel",
+      "category": "Merchandise Design",
+      "description": "Waves, sculptural portraits and geometric motifs appear across the apparel collection.",
+      "sheets": [
+        {
+          "file": "Merchandise Design/Cap Design/Minimalist Cap Design Collection.png",
+          "page": 1,
+          "caption": "Caps"
+        },
+        {
+          "file": "Merchandise Design/Hoodie Design/Minimal Hoodie Design Presentation Board.png",
+          "page": 1,
+          "caption": "Hoodies"
+        },
+        {
+          "file": "Merchandise Design/T-shirt Design/Editorial T-Shirt Design Lookbook.png",
+          "page": 1,
+          "caption": "T-shirts"
+        }
+      ]
+    },
+    "graphic-accessories": {
+      "title": "Graphic Accessories",
+      "category": "Merchandise Design",
+      "description": "A collection of illustrated objects with waves, leaves and classical sculpture.",
+      "sheets": [
+        {
+          "file": "Merchandise Design/Mug Design/Minimalist Mug Design Collection.png",
+          "page": 1,
+          "caption": "Mugs"
+        },
+        {
+          "file": "Merchandise Design/Sticker Design/Vintage Tokyo Sticker Pack Design.png",
+          "page": 1,
+          "caption": "Sticker pack"
+        },
+        {
+          "file": "Merchandise Design/Tote Bag Design/Editorial Tote Bag Design Board.png",
+          "page": 1,
+          "caption": "Tote bags"
+        }
+      ]
+    },
+    "midnight-jazz-vinyl": {
+      "title": "Midnight Jazz · Vinyl",
+      "category": "Creative Design",
+      "description": "A saxophonist, a red sun and textured paper connect a record sleeve with companion covers.",
+      "sheets": [
+        {
+          "file": "Creative Design/Album Cover Design/Midnight Jazz Vintage Album Collection.png",
+          "page": 1,
+          "caption": "Album covers and vinyl mockups"
+        }
+      ]
+    },
+    "sorevya-campaign": {
+      "title": "Sorevya Skincare Campaign",
+      "category": "Creative Design",
+      "description": "Burgundy fabric and pale stone frame product still lifes, stationery and gift packaging.",
+      "sheets": [
+        {
+          "file": "Creative Design/Complete Brand Campaign/SOREVYA Burgundy Stone Skincare Editorial.png",
+          "page": 1,
+          "caption": "Brand campaign"
+        }
+      ]
+    },
+    "solar-system": {
+      "title": "Our Solar System",
+      "category": "Creative Design",
+      "description": "An illustrated comparison of the Sun and planets with orbital paths and planetary facts.",
+      "sheets": [
+        {
+          "file": "Creative Design/Infographic Design/Our Solar System Infographic.png",
+          "page": 1,
+          "caption": "Infographic"
+        }
+      ]
+    },
+    "sorevya-mockups": {
+      "title": "Sorevya Product Mockups",
+      "category": "Creative Design",
+      "description": "Green and cream graphics applied to stationery, packaging, fabric and accessories.",
+      "sheets": [
+        {
+          "file": "Creative Design/Product Mockups/Sorevya Earthy Product Mockup Collection.png",
+          "page": 1,
+          "caption": "Product mockups"
+        }
+      ]
+    },
+    "frames-of-delhi": {
+      "title": "Frames of Delhi",
+      "category": "Print Design",
+      "description": "Photography exhibition flyer.",
+      "sheets": [
+        {
+          "file": "Print Design/Flyer Design/Frames of Delhi_ An Architectural Journey.png",
+          "page": 1,
+          "caption": "Photography exhibition flyer",
+          "alt": "Frames of Delhi exhibition flyer for The Delhi Collective."
+        }
+      ]
+    },
+    "velora-home": {
+      "title": "Velora Home",
+      "category": "Print Design",
+      "description": "Furniture launch flyer.",
+      "sheets": [
+        {
+          "file": "Print Design/Flyer Design/Velora Furniture Launch Collection.png",
+          "page": 1,
+          "caption": "Furniture launch flyer",
+          "alt": "Velora Home flyer featuring the furniture launch collection."
+        }
+      ]
+    },
+    "terrazza": {
+      "title": "Terrazza",
+      "category": "Print Design",
+      "description": "Italian café menu.",
+      "sheets": [
+        {
+          "file": "Print Design/Menu/Terrazza Italian Café Menu Collection.webp",
+          "page": 1,
+          "caption": "Italian café menu",
+          "alt": "Terrazza Italian café menu with food photographs and prices."
+        }
+      ]
+    },
+    "echoes-of-solitude": {
+      "title": "Echoes of Solitude",
+      "category": "Print Design",
+      "description": "Book cover.",
+      "sheets": [
+        {
+          "file": "Print Design/Book Cover/Echoes of Solitude_ A Misty Mountain Journey.png",
+          "page": 1,
+          "caption": "Book cover",
+          "alt": "Echoes of Solitude cover with a misty mountain landscape."
+        }
+      ]
+    },
+    "the-quiet-mountain": {
+      "title": "The Quiet Mountain",
+      "category": "Print Design",
+      "description": "Book cover.",
+      "sheets": [
+        {
+          "file": "Print Design/Book Cover/The Quiet Mountain.png",
+          "page": 1,
+          "caption": "Book cover",
+          "alt": "The Quiet Mountain cover with a pine tree and misty peaks."
+        }
+      ]
+    },
+    "nexora-calendar": {
+      "title": "Nexora 2027 Calendar",
+      "category": "Print Design",
+      "description": "A Year of Craftsmanship.",
+      "sheets": [
+        {
+          "file": "Print Design/Calendar Design/NEXORA 2027 Leather Craft Calendar.png",
+          "page": 1,
+          "caption": "A Year of Craftsmanship",
+          "alt": "Nexora desk calendar for 2027 with leather craft photography."
+        }
+      ]
+    },
+    "sorevya-calendar": {
+      "title": "Sorevya 2027 Calendar",
+      "category": "Print Design",
+      "description": "Skincare calendar.",
+      "sheets": [
+        {
+          "file": "Print Design/Calendar Design/Sorevya Skincare 2027 Calendar.png",
+          "page": 1,
+          "caption": "Skincare calendar",
+          "alt": "Sorevya desk calendar with a large lily on the 2027 cover."
+        }
+      ]
+    },
+    "form-and-field": {
+      "title": "Form & Field",
+      "category": "Print Design",
+      "description": "Architecture exhibition invitation.",
+      "sheets": [
+        {
+          "file": "Print Design/Invitation Card/Form & Field_ Architecture Exhibition.png",
+          "page": 1,
+          "caption": "Architecture exhibition invitation",
+          "alt": "Two sides of the Form & Field exhibition invitation."
+        }
+      ]
+    },
+    "the-art-of-living": {
+      "title": "The Art of Living",
+      "category": "Print Design",
+      "description": "Interior design pamphlet.",
+      "sheets": [
+        {
+          "file": "Print Design/Pamphlet Design/The Art of Living Brochure (1).png",
+          "page": 1,
+          "caption": "Interior design pamphlet",
+          "alt": "The Art of Living pamphlet with interior photographs across the panels."
+        }
+      ]
+    },
+    "sakuraan": {
+      "title": "Sakuraan",
+      "category": "Print Design",
+      "description": "Japanese restaurant and café menu.",
+      "sheets": [
+        {
+          "file": "Print Design/Menu/Sakuraan Japanese Menu Elegance.webp",
+          "page": 1,
+          "caption": "Japanese restaurant and café menu",
+          "alt": "Sakuraan menu featuring Japanese dishes and prices."
+        }
+      ]
+    },
+    "furniture-banners": {
+      "title": "Furniture Banners",
+      "category": "Print Design",
+      "description": "Two wide-format banners for contemporary interiors.",
+      "sheets": [
+        {
+          "file": "Print Design/Banner Design/Modern Interiors_ Warm Minimalist Collection.png",
+          "page": 1,
+          "caption": "Modern Interiors",
+          "alt": "Modern Interiors banner with warm minimalist furniture."
+        },
+        {
+          "file": "Print Design/Banner Design/Timeless Warm-Neutral Furniture Collection.png",
+          "page": 1,
+          "caption": "Furniture Collection",
+          "alt": "Furniture Collection banner in warm neutral tones."
+        }
+      ]
+    }
+  },
+  "hashes": {
+    "Print Design/Banner Design/Modern Interiors_ Warm Minimalist Collection.png": "9bef4086094e8e7605de79826d55945716971b8159a045e30b9e515f773e3b2b",
+    "Print Design/Banner Design/Timeless Warm-Neutral Furniture Collection.png": "83759831dfc19477b803394c86781f7fc93d221137761590049fabefc1f02bdd",
+    "Print Design/Book Cover/Echoes of Solitude_ A Misty Mountain Journey.png": "d4781c58fc2dc22137aa5b116600fc3794f162a8febd509ed211ff8e125b1fa3",
+    "Print Design/Book Cover/The Quiet Mountain.png": "a0ffb1a408e92da07acc5434291c55c6da53f8572c87710bf363ba420c596c1d",
+    "Print Design/Calendar Design/NEXORA 2027 Leather Craft Calendar.png": "9794581625042e46061afa3bb88674e3584c0db354850634bc98234802936e7c",
+    "Print Design/Calendar Design/Sorevya Skincare 2027 Calendar.png": "0d7da3de238780226ddf4dfc924d9b4d18242754f7848b270d07ef680c9dface",
+    "Print Design/Flyer Design/Frames of Delhi_ An Architectural Journey.png": "4ee4c19de3d0868d26e1daab66f44c52eefe61cb5e5c23808d6f743553503363",
+    "Print Design/Flyer Design/Velora Furniture Launch Collection.png": "888647afc5c88705f6ca01d1763c6f6afac33c448f2ea957e664ae464e118215",
+    "Print Design/Invitation Card/Form & Field_ Architecture Exhibition.png": "fc77e785d2d47eb03e510002e2e0d19294f352c671cc35b10cce05c2afd1db41",
+    "Print Design/Menu/Sakuraan Japanese Menu Elegance.webp": "03ca73383a98d7acd0ced0fdefac13f60ad3dfde7c123d16e55d1dcc7cee86e0",
+    "Print Design/Menu/Terrazza Italian Café Menu Collection.webp": "3490d987cec7d912ce5199af62f0802abe4785cd508f92a364e9c3d9dd8b02f6",
+    "Print Design/Pamphlet Design/The Art of Living Brochure (1).png": "d6168284e14200450b7d6bd411ff6fbfd234966a42de22736977b52163453b81",
+    "Packaging Design/Beverage Packaging/Tavola Botanical Beverage Packaging Board.png": "f00751f696dd94054c9ddc88c1ce9386d681b4f2f9583fc4ad699f438c590a17",
+    "Packaging Design/Food Packaging/Tavola Artisan Eats Packaging Board.png": "62a0cc40ad0dbc13f706083eb31c0bd42bea9828c69eb15114ea0270a850a889",
+    "Packaging Design/Cosmetic Packaging/SOREVYA Botanical Skincare Packaging Board.png": "7cf15e7d4aed78c77d662d6c2623c714e4e7ff348387039ed8f0166c39435ef3",
+    "Packaging Design/Luxury Packaging/Sorevya Luxury Packaging Board.png": "7b41af4a50eff15e942eeb505b6c311693763ab5eea52c8a4df5a14168d7fcfa",
+    "Packaging Design/Shopping Bag/Sorevya Luxury Packaging Design Board.png": "cd5a2d60ae2a932dbdeacf9e82554293d78fbbfd7f35a4ba0bc2e6d757d740b7",
+    "Packaging Design/Perfume Packaging/Sorevya Perfume Packaging Design Board.png": "f0389417f9d08332b1a662b7e8551ecdb669db7c305a08e3361c143c68cd897b",
+    "Social Media Design/Instagram Posts/Casa Verde Seasonal Café Menu.png": "94c98e29e6ef879d47ccf0270859d9d7b962cfc3d339b7c16f3ff4c643d35707",
+    "Social Media Design/Instagram Stories/Casa Verde Seasonal Menu.png": "f2ee0e76d3e55500e1e62715da09f3b64ce6178a5a5730bdc7aa74f7887a4a7c",
+    "Social Media Design/Carousel Design/Casa Verde Café_ Seasonal Brews & Bakes.png": "d8dd43890da6c4d775801e5455ff8c22be45227ba644c706fb37a1c6ba82bc8b",
+    "Social Media Design/Social Media Banner/Casa Verde Artisan Bakes & Brews.png": "31dbaf41e4180bddd232c7e82f28aa58e0f0835632cf92afb8534c28007bf3dc",
+    "Social Media Design/Social Media Campaign/Casa Verde Café Campaign Grid.png": "8832ae9ba7fa322dd0d7c28ec58666eed20f199c1b3aaf83c482b2809067d250",
+    "Social Media Design/Instagram Posts/Tavola Hibiscus Sparkling Drink Ad.png": "642a9ffed239c547ed6d89abbd6ca3f4c0ee0bf6f5ede096654cb7ea23e5dfad",
+    "Social Media Design/Carousel Design/Tavola Hibiscus Sparkling Drink Carousel.png": "b26d9b2f87e0bdeb2ca05730d0094f393fcb7459238860495ae9dba18f30d6a3",
+    "Social Media Design/Social Media Banner/Tavola Hibiscus Sparkling Drink.png": "6aa1a51c460d9cf0d2fb1d011cbf88a1fcd46f768e98441e9a5f9e52fcee9f28",
+    "Social Media Design/Social Media Campaign/Tavola Hibiscus Botanical Campaign Board.png": "52da85329d00b3faf9c2b187ccfcc26eb729b85ee6826d72e89965da90cba199",
+    "Social Media Design/Instagram Posts/Nexora Industrial Valve Branding.png": "b6735b3ad329847dbe0eeebb7854140ba3b54060d2d28996703796697b83165b",
+    "Social Media Design/Instagram Posts/Sorevya No. 03 Perfume Advertisement.png": "39abaf102c78bc62ba69d6b65378576fdd15faddad58efda670a731097a56164",
+    "Poster & Advertising Design/Creative Advertising/Retro Creative Advertising Collage.png": "0ccb4a81bc4899fb39e5f9d407922247b02da816c2564ad528e8f50c9f56f444",
+    "Poster & Advertising Design/Creative Advertising/Vintage Collage Creative Advertising Poster.png": "966e7c74d2b98ef4b8d625a438eae5b165dfad40c50f67636483770998121568",
+    "Poster & Advertising Design/Event Poster/Autumn Arts Fest Poster.png": "42759f0018e0972c8bf3f8aa53a43e3df6326f67ec9f21b29d070b3179125162",
+    "Poster & Advertising Design/Event Poster/Autumn Arts Fest_ A Japanese-Inspired Cultural Celebration.png": "70d1b68fd3157d4f2351ba5db7903c0b2067e7078012ff82951a9e8439dddf72",
+    "Poster & Advertising Design/Fashion Poster/Sorevya Glow From Within.png": "0c0551bbfd7d1bd44afc82d062d1cc10f66763018e7cdc7283eb09a0c11ed4fe",
+    "Poster & Advertising Design/Product Advertisement/Sorevya Radiance Care Collection.png": "995e445a0c5ffa70751d7ea67267884b8f8833bbd39492eabb579ce60de4c66d",
+    "Poster & Advertising Design/Fashion Poster/Vellaro Autumn Collection Poster.png": "2a61fac65b7818dc28a79803ab23e1a4072eb9c98bef274777d79e1129e58d78",
+    "Poster & Advertising Design/Product Advertisement/Precision in Motion_ Industrial Pump Systems.png": "53e9f5fed4002a54891491119ca7b44e7f8158815e4ea3323f2c9eec09d601df",
+    "Poster & Advertising Design/Sports Poster/Campus Sports Carnival Poster.png": "aa53b9a25e10efc658ea8182e9ae197294f1649dc66050e58f040f0ad2e7f95f",
+    "Poster & Advertising Design/Sports Poster/Campus Sports League Poster.png": "85071d8bb530528673aabed07ebb74d06db3367667dd37205327727837cd4f13",
+    "Typography & Experimental Design/Typography & Experimental Design.pdf": "b64e711eab07342534209d344f8550f36d21614aed6233068cad657650476e48",
+    "Merchandise Design/Cap Design/Minimalist Cap Design Collection.png": "3bd95276d2f356b570eec1f6e6d8d897fa901eaea0d38dd2536b3fa93dead134",
+    "Merchandise Design/Hoodie Design/Minimal Hoodie Design Presentation Board.png": "abee9f6b7c4d355292c4c70901b8fcaa1b09d5791a4d4c12afd9e101dfa799a1",
+    "Merchandise Design/T-shirt Design/Editorial T-Shirt Design Lookbook.png": "d4857c42a1b3e383eb04a0aeeb14ac71dbb39a9ef3e6986a8872c0c79fc1a178",
+    "Merchandise Design/Mug Design/Minimalist Mug Design Collection.png": "7785ee573208c5ce0103a1ff1b7894bed7cdf38a04c4bbd5fd25bb1d6638745d",
+    "Merchandise Design/Sticker Design/Vintage Tokyo Sticker Pack Design.png": "f1cc6bcde5d5970a4eaf75e981ef113f8c798eb467621133234597a354992559",
+    "Merchandise Design/Tote Bag Design/Editorial Tote Bag Design Board.png": "b3ebc24aaedc73e61541f21ca3faf09f3a1b4131f6f0de0f55100c82069b4906",
+    "Creative Design/Album Cover Design/Midnight Jazz Vintage Album Collection.png": "dd0788c2c131eca4741ccd50925c59801a17dfdacb892bdb011eb621c3234386",
+    "Creative Design/Complete Brand Campaign/SOREVYA Burgundy Stone Skincare Editorial.png": "0687794d60fa1262691ca16df2f8a1af77360413a958612924ced09696b71ed1",
+    "Creative Design/Infographic Design/Our Solar System Infographic.png": "5cc0c93c7cc8811ce40ea9ddad29a842414f7e59ce523ad2b4886e0018e162b5",
+    "Creative Design/Product Mockups/Sorevya Earthy Product Mockup Collection.png": "af05929a9b5aef4e0cb46c43dd3cc625e03db92b783b77bdae2ac2fd24ce561f"
+  },
+  "sequences": {
+    "tavola-packaging": [
+      "f00751f696dd94054c9ddc88c1ce9386d681b4f2f9583fc4ad699f438c590a17:1",
+      "62a0cc40ad0dbc13f706083eb31c0bd42bea9828c69eb15114ea0270a850a889:1"
+    ],
+    "sorevya-botanicals": [
+      "7cf15e7d4aed78c77d662d6c2623c714e4e7ff348387039ed8f0166c39435ef3:1"
+    ],
+    "sorevya-gift-set": [
+      "7b41af4a50eff15e942eeb505b6c311693763ab5eea52c8a4df5a14168d7fcfa:1",
+      "cd5a2d60ae2a932dbdeacf9e82554293d78fbbfd7f35a4ba0bc2e6d757d740b7:1"
+    ],
+    "sorevya-parfum": [
+      "f0389417f9d08332b1a662b7e8551ecdb669db7c305a08e3361c143c68cd897b:1"
+    ],
+    "casa-verde": [
+      "94c98e29e6ef879d47ccf0270859d9d7b962cfc3d339b7c16f3ff4c643d35707:1",
+      "f2ee0e76d3e55500e1e62715da09f3b64ce6178a5a5730bdc7aa74f7887a4a7c:1",
+      "d8dd43890da6c4d775801e5455ff8c22be45227ba644c706fb37a1c6ba82bc8b:1",
+      "31dbaf41e4180bddd232c7e82f28aa58e0f0835632cf92afb8534c28007bf3dc:1",
+      "8832ae9ba7fa322dd0d7c28ec58666eed20f199c1b3aaf83c482b2809067d250:1"
+    ],
+    "tavola-hibiscus": [
+      "642a9ffed239c547ed6d89abbd6ca3f4c0ee0bf6f5ede096654cb7ea23e5dfad:1",
+      "b26d9b2f87e0bdeb2ca05730d0094f393fcb7459238860495ae9dba18f30d6a3:1",
+      "6aa1a51c460d9cf0d2fb1d011cbf88a1fcd46f768e98441e9a5f9e52fcee9f28:1",
+      "52da85329d00b3faf9c2b187ccfcc26eb729b85ee6826d72e89965da90cba199:1"
+    ],
+    "flow-control": [
+      "b6735b3ad329847dbe0eeebb7854140ba3b54060d2d28996703796697b83165b:1"
+    ],
+    "sorevya-no-03": [
+      "39abaf102c78bc62ba69d6b65378576fdd15faddad58efda670a731097a56164:1"
+    ],
+    "creative-advertising": [
+      "0ccb4a81bc4899fb39e5f9d407922247b02da816c2564ad528e8f50c9f56f444:1",
+      "966e7c74d2b98ef4b8d625a438eae5b165dfad40c50f67636483770998121568:1"
+    ],
+    "autumn-arts-fest": [
+      "42759f0018e0972c8bf3f8aa53a43e3df6326f67ec9f21b29d070b3179125162:1",
+      "70d1b68fd3157d4f2351ba5db7903c0b2067e7078012ff82951a9e8439dddf72:1"
+    ],
+    "sorevya-radiance": [
+      "0c0551bbfd7d1bd44afc82d062d1cc10f66763018e7cdc7283eb09a0c11ed4fe:1",
+      "995e445a0c5ffa70751d7ea67267884b8f8833bbd39492eabb579ce60de4c66d:1"
+    ],
+    "vellaro-autumn": [
+      "2a61fac65b7818dc28a79803ab23e1a4072eb9c98bef274777d79e1129e58d78:1"
+    ],
+    "precision-in-motion": [
+      "53e9f5fed4002a54891491119ca7b44e7f8158815e4ea3323f2c9eec09d601df:1"
+    ],
+    "campus-sports": [
+      "aa53b9a25e10efc658ea8182e9ae197294f1649dc66050e58f040f0ad2e7f95f:1",
+      "85071d8bb530528673aabed07ebb74d06db3367667dd37205327727837cd4f13:1"
+    ],
+    "type-culture": [
+      "b64e711eab07342534209d344f8550f36d21614aed6233068cad657650476e48:1"
+    ],
+    "form-in-motion": [
+      "b64e711eab07342534209d344f8550f36d21614aed6233068cad657650476e48:2"
+    ],
+    "brutalism": [
+      "b64e711eab07342534209d344f8550f36d21614aed6233068cad657650476e48:3"
+    ],
+    "mind-in-bloom": [
+      "b64e711eab07342534209d344f8550f36d21614aed6233068cad657650476e48:4"
+    ],
+    "apparel-collection": [
+      "3bd95276d2f356b570eec1f6e6d8d897fa901eaea0d38dd2536b3fa93dead134:1",
+      "abee9f6b7c4d355292c4c70901b8fcaa1b09d5791a4d4c12afd9e101dfa799a1:1",
+      "d4857c42a1b3e383eb04a0aeeb14ac71dbb39a9ef3e6986a8872c0c79fc1a178:1"
+    ],
+    "graphic-accessories": [
+      "7785ee573208c5ce0103a1ff1b7894bed7cdf38a04c4bbd5fd25bb1d6638745d:1",
+      "f1cc6bcde5d5970a4eaf75e981ef113f8c798eb467621133234597a354992559:1",
+      "b3ebc24aaedc73e61541f21ca3faf09f3a1b4131f6f0de0f55100c82069b4906:1"
+    ],
+    "midnight-jazz-vinyl": [
+      "dd0788c2c131eca4741ccd50925c59801a17dfdacb892bdb011eb621c3234386:1"
+    ],
+    "sorevya-campaign": [
+      "0687794d60fa1262691ca16df2f8a1af77360413a958612924ced09696b71ed1:1"
+    ],
+    "solar-system": [
+      "5cc0c93c7cc8811ce40ea9ddad29a842414f7e59ce523ad2b4886e0018e162b5:1"
+    ],
+    "sorevya-mockups": [
+      "af05929a9b5aef4e0cb46c43dd3cc625e03db92b783b77bdae2ac2fd24ce561f:1"
+    ],
+    "frames-of-delhi": [
+      "4ee4c19de3d0868d26e1daab66f44c52eefe61cb5e5c23808d6f743553503363:1"
+    ],
+    "velora-home": [
+      "888647afc5c88705f6ca01d1763c6f6afac33c448f2ea957e664ae464e118215:1"
+    ],
+    "terrazza": [
+      "3490d987cec7d912ce5199af62f0802abe4785cd508f92a364e9c3d9dd8b02f6:1"
+    ],
+    "echoes-of-solitude": [
+      "d4781c58fc2dc22137aa5b116600fc3794f162a8febd509ed211ff8e125b1fa3:1"
+    ],
+    "the-quiet-mountain": [
+      "a0ffb1a408e92da07acc5434291c55c6da53f8572c87710bf363ba420c596c1d:1"
+    ],
+    "nexora-calendar": [
+      "9794581625042e46061afa3bb88674e3584c0db354850634bc98234802936e7c:1"
+    ],
+    "sorevya-calendar": [
+      "0d7da3de238780226ddf4dfc924d9b4d18242754f7848b270d07ef680c9dface:1"
+    ],
+    "form-and-field": [
+      "fc77e785d2d47eb03e510002e2e0d19294f352c671cc35b10cce05c2afd1db41:1"
+    ],
+    "the-art-of-living": [
+      "d6168284e14200450b7d6bd411ff6fbfd234966a42de22736977b52163453b81:1"
+    ],
+    "sakuraan": [
+      "03ca73383a98d7acd0ced0fdefac13f60ad3dfde7c123d16e55d1dcc7cee86e0:1"
+    ],
+    "furniture-banners": [
+      "9bef4086094e8e7605de79826d55945716971b8159a045e30b9e515f773e3b2b:1",
+      "83759831dfc19477b803394c86781f7fc93d221137761590049fabefc1f02bdd:1"
+    ]
+  }
+}

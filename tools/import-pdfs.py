@@ -2,6 +2,7 @@
 from pathlib import Path
 import hashlib, json, re, shutil, subprocess, sys, tempfile, unicodedata
 from PIL import Image
+from collections_import import import_collections, save_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "projects"
@@ -12,6 +13,7 @@ CATEGORIES = {name.lower(): name for name in (
     "Print Design", "Social Media Design", "Poster & Advertising Design",
     "Typography & Experimental Design", "Merchandise Design", "Creative Design",
 )}
+CATEGORIES["coporate design"] = "Corporate Design"
 CATEGORIES["illustration"] = "Illustration Design"
 
 def slugify(title):
@@ -45,7 +47,7 @@ def main(folder):
     items = json.loads(DATA.read_text(encoding="utf8").removeprefix(PREFIX).strip().removesuffix(";"))
     notes = json.loads(Path(__file__).with_name("project-notes.json").read_text(encoding="utf8"))
     seen = set()
-    additions = []
+    additions,managed,manifest = import_collections(folder,OUT,items,slugify,digest)
     for pdf in sorted(folder.rglob("*")):
         if not pdf.is_file() or pdf.suffix.lower()!=".pdf":
             continue
@@ -56,8 +58,13 @@ def main(folder):
             print("Review category:",pdf.name)
             continue
         sha = digest(pdf)
-        if any(v["sha256"]==sha for v in items.values()):
+        if sha in managed or any(v["sha256"]==sha for v in items.values()):
             print("Unchanged or duplicate:",pdf.name)
+            continue
+        # The reviewed corporate anthology is split across multiple projects.
+        # A revision needs page mapping before it can replace those sheets.
+        if category == "Corporate Design" and slugify(pdf.stem) == "corporate-design":
+            print("Review revised corporate collection:", pdf.name)
             continue
         meta = subprocess.check_output(["pdfinfo",str(pdf)]).decode("utf8","replace")
         match = re.search(r"^Title:[ \t]*(.+)$",meta,re.M)
@@ -95,10 +102,11 @@ def main(folder):
             items[slug]=entry
             additions.append(slug)
             print("Updated" if old else "Added",slug,flush=True)
-    if additions:
+    if additions or items != json.loads(DATA.read_text(encoding="utf8").removeprefix(PREFIX).strip().removesuffix(";")):
         temp=DATA.with_suffix(".tmp")
         temp.write_text(PREFIX+json.dumps(items,ensure_ascii=False,indent=2)+";\n",encoding="utf8")
         temp.replace(DATA)
+    save_manifest(manifest)
     # Add new links only. Missing source PDFs never remove an existing page.
     sitemap=ROOT/"sitemap.xml"
     if sitemap.exists():
