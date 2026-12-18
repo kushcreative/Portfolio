@@ -129,3 +129,34 @@ html:not(.video-content-enabled) .learn-cols .learn-list:not([data-video-content
   .service-catalogue .service{min-height:0}
   .trust-items{display:grid;grid-template-columns:1fr;gap:1rem}
 }
+
+/* Keyboard focus, including the viewer, filters and mobile navigation. */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline:2px solid currentColor!important;outline-offset:3px
+}
+body:has(.nav-logo){--muted:#53634f;--muted2:#586851}
+body:has(.nav-logo) :is(.trust-strip-label,.sp-label,.sp-item-label,.ft-link,.filter-btn:not(.active):not(:hover)){color:#51634d}
+body:has(.nav-logo) :is(.m-item,.ft-col-label,.ft-tagline,.ft-avail-note){color:rgba(245,240,232,.76)}
+body:has(.ft-top) .ft-copy{color:rgba(245,240,232,.72)}
+body:has(.rail) :is(.filter-btn.active,.filter-btn:hover,.hero .btn:not(.ghost):not(:hover),#formSubmitBtn:not(:hover)){
+  background:var(--orange);color:var(--black)
+}
+body:has(.rail) .cta .eyebrow{color:var(--black)}
+body:has(.rail) .cta{background:#c66a28}
+.nav-mobile-menu.open,.mobile-menu.open{transition-property:opacity}
+body:has(.ft-top) :is(.footer-statement-label,.ft-avail,.back-top,.footer-tagline span){color:rgba(245,240,232,.7)}
+body:has(.nav-logo) .secret-link{opacity:1}
+body:has(.nav-logo):not(.dark) :is(.exp-sec-label,.exp-company,.exp-period,.exp-desc,.exp-mini-desc,.ap-stat-label,.about-prev-label,.ph-meta-label,.ph-label,.ch-label){color:rgba(245,240,232,.75)}
+body:has(.nav-logo):not(.dark) :is(.page-header .ph-title span,.contact-hero .ch-title span){color:rgba(245,240,232,.55)}
+@media(pointer:coarse){
+  .field :is(input,select,textarea),.form-field :is(input,select,textarea){font-size:16px}
+}
+@media(pointer:coarse){
+  .filter-bar .filter-btn,.case-tools button{min-height:44px}
+  footer nav a,.ft-links a,.back-top{display:inline-flex;align-items:center;min-height:24px}
+  input,textarea,select{font-size:max(16px,1rem)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  .marquee-track,.marquee-inner{animation:none!important}
+}

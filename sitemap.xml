@@ -1,19 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.kushportfolio.com/</loc></url>
   <url><loc>https://www.kushportfolio.com/studio</loc></url>
   <url><loc>https://www.kushportfolio.com/studio/work</loc></url>
   <url><loc>https://www.kushportfolio.com/studio/creative-os</loc></url>
   <url><loc>https://www.kushportfolio.com/studio/about</loc></url>
   <url><loc>https://www.kushportfolio.com/studio/contact</loc></url>
-  <url><loc>https://www.kushportfolio.com/studio/lab</loc></url>
   <url><loc>https://www.kushportfolio.com/studio/nexora</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/work</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/creative-os</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/about</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/contact</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/nexora</loc></url>
   <url><loc>https://www.kushportfolio.com/studio/project.html?id=sorevya</loc></url>
   <url><loc>https://www.kushportfolio.com/studio/project.html?id=armoured-desert-guardian-with-crescent-staff</loc></url>
   <url><loc>https://www.kushportfolio.com/studio/project.html?id=dramatic-chessboard-under-the-giant-moon</loc></url>
@@ -23,15 +15,6 @@
   <url><loc>https://www.kushportfolio.com/studio/project.html?id=orion-space-research-station</loc></url>
   <url><loc>https://www.kushportfolio.com/studio/project.html?id=vinyl-jazz-lounge-with-saxophone</loc></url>
   <url><loc>https://www.kushportfolio.com/studio/project.html?id=warm-morning-light-by-the-window</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=sorevya</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=armoured-desert-guardian-with-crescent-staff</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=dramatic-chessboard-under-the-giant-moon</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=duotone-anime-girl-with-lollipop</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=japanese-retro-record-shop-isometric-scene</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=modern-rooftop-cafe-under-blue-skies</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=orion-space-research-station</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=vinyl-jazz-lounge-with-saxophone</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=warm-morning-light-by-the-window</loc></url>
   <url><loc>https://www.kushportfolio.com/studio/project.html?id=visiting-cards</loc></url>
   <url><loc>https://www.kushportfolio.com/studio/project.html?id=correspondence</loc></url>
   <url><loc>https://www.kushportfolio.com/studio/project.html?id=id-cards</loc></url>
@@ -51,25 +34,6 @@
   <url><loc>https://www.kushportfolio.com/studio/project.html?id=the-art-of-living</loc></url>
   <url><loc>https://www.kushportfolio.com/studio/project.html?id=sakuraan</loc></url>
   <url><loc>https://www.kushportfolio.com/studio/project.html?id=furniture-banners</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=visiting-cards</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=correspondence</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=id-cards</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=tri-fold-brochures</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=nexora-catalogue</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=sorevya-catalogue</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=nexora-profile</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=sorevya-profile</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=frames-of-delhi</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=velora-home</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=terrazza</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=echoes-of-solitude</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=the-quiet-mountain</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=nexora-calendar</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=sorevya-calendar</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=form-and-field</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=the-art-of-living</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=sakuraan</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=furniture-banners</loc></url>
   <url><loc>https://www.kushportfolio.com/studio/project.html?id=tavola-packaging</loc></url>
   <url><loc>https://www.kushportfolio.com/studio/project.html?id=sorevya-botanicals</loc></url>
   <url><loc>https://www.kushportfolio.com/studio/project.html?id=sorevya-gift-set</loc></url>
@@ -94,28 +58,4 @@
   <url><loc>https://www.kushportfolio.com/studio/project.html?id=sorevya-campaign</loc></url>
   <url><loc>https://www.kushportfolio.com/studio/project.html?id=solar-system</loc></url>
   <url><loc>https://www.kushportfolio.com/studio/project.html?id=sorevya-mockups</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=tavola-packaging</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=sorevya-botanicals</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=sorevya-gift-set</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=sorevya-parfum</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=casa-verde</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=tavola-hibiscus</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=flow-control</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=sorevya-no-03</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=creative-advertising</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=autumn-arts-fest</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=sorevya-radiance</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=vellaro-autumn</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=precision-in-motion</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=campus-sports</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=type-culture</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=form-in-motion</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=brutalism</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=mind-in-bloom</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=apparel-collection</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=graphic-accessories</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=midnight-jazz-vinyl</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=sorevya-campaign</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=solar-system</loc></url>
-  <url><loc>https://www.kushportfolio.com/tva/project.html?id=sorevya-mockups</loc></url>
 </urlset>

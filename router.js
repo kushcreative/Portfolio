@@ -47,11 +47,11 @@
   }
 
   const updateSwitchLink = () => {
-    const selector = currentSite === 'studio' ? '.nav-logo, .lab-back' : '.brand';
+    const selector = currentSite === 'studio' ? '.nav-logo' : '.brand';
     const label = targetSite === 'studio' ? 'Open Studio' : 'Open TVA';
 
     document.querySelectorAll(selector).forEach(link => {
-      link.setAttribute('href', targetPath);
+      link.setAttribute('href', targetPath + location.hash);
       link.setAttribute('aria-label', label);
     });
 

@@ -85,6 +85,11 @@ def import_collections(folder, out, items, slugify, digest):
         items[key]=dict(title=spec['title'],category=spec['category'],filter=slugify(spec['category']),
                         description=spec['description'],width=sizes[0][0],height=sizes[0][1],sizes=sizes,
                         widths=widths,pages=pages,sourceKey=key,sha256=sha,artHash=art)
+        if previous and previous.get('primaryType'):
+            items[key].update(primaryType=previous['primaryType'],additionalTypes=previous['additionalTypes'])
+            if len(previous.get('deliverables',[])) == len(sheets):
+                items[key]['deliverables']=previous['deliverables']
+            print('Review design types and sheet order:', key)
         sequences[key] = sequence
         updates[key]=names
         print('Processed',key,flush=True)

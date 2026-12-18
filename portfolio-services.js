@@ -11,6 +11,7 @@
     ['Merchandise Design',['T-shirt Design','Hoodie Design','Tote Bag Design','Sticker Design']],
     ['Creative Design',['Album Cover Design','Infographic Design','Product Mockups','Complete Brand Campaign']]
   ];
+  window.portfolioServices = new Map(categories);
   const grid = document.querySelector('[data-services-grid]');
   if (grid) {
     const tva = grid.dataset.servicesGrid === 'tva';

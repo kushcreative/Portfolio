@@ -426,8 +426,18 @@ function initTVACard() {
     paint();
     if (!reducedMotion || flip || recovery) frame = requestAnimationFrame(draw);
   };
+  // Pause only the ID card while its stage is outside the viewport.
+  let inView = false;
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    if (inView) wake();
+    else {
+      cancelAnimationFrame(frame);
+      frame = lastTime = 0;
+    }
+  }).observe(stage);
   function wake() {
-    if (!frame && !document.hidden) { lastTime = 0; frame = requestAnimationFrame(draw); }
+    if (inView && !frame && !document.hidden) { lastTime = 0; frame = requestAnimationFrame(draw); }
   }
   function toggleFace() {
     recovery = null;

@@ -99,6 +99,11 @@ def main(folder):
             dest.mkdir(exist_ok=True)
             for f in stage.glob("*.webp"):
                 shutil.copyfile(f,dest/f.name)
+            if old.get('primaryType') and old['category']==category:
+                entry.update(primaryType=old['primaryType'],additionalTypes=old['additionalTypes'])
+                if len(old.get('deliverables',[]))==len(pages):
+                    entry['deliverables']=old['deliverables']
+                print('Review design types and sheet order:',slug)
             items[slug]=entry
             additions.append(slug)
             print("Updated" if old else "Added",slug,flush=True)
@@ -112,13 +117,13 @@ def main(folder):
     if sitemap.exists():
         xml=sitemap.read_text(encoding="utf8")
         links=[]
-        for site in ("studio","tva"):
-            for slug in items:
-                if slug=="nexora":
-                    continue
-                url=f"https://www.kushportfolio.com/{site}/project.html?id={slug}"
-                if f"<loc>{url}</loc>" not in xml:
-                    links.append(f"  <url><loc>{url}</loc></url>")
+        # TVA shares the Studio canonical for each case study.
+        for slug in items:
+            if slug=="nexora":
+                continue
+            url=f"https://www.kushportfolio.com/studio/project.html?id={slug}"
+            if f"<loc>{url}</loc>" not in xml:
+                links.append(f"  <url><loc>{url}</loc></url>")
         if links:
             sitemap.write_text(xml.replace("</urlset>",chr(10).join(links)+chr(10)+"</urlset>"),encoding="utf8")
 
