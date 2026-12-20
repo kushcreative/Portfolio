@@ -228,7 +228,14 @@
     document.head.append(link);
     const cover = 'https://www.kushportfolio.com/projects/' + project + '/01-' + Math.min(800,item.width) + '.webp';
     for (const [key,value] of Object.entries({title:document.title,description,url:canonical,image:cover})) {
-      document.querySelector('meta[property="og:' + key + '"]').content = value;
+      const property = 'og:' + key;
+      let meta = document.querySelector('meta[property="' + property + '"]');
+      if (!meta) {
+        meta = document.createElement('meta');
+        meta.setAttribute('property', property);
+        document.head.append(meta);
+      }
+      meta.content = value;
     }
     const schema = document.createElement('script');
     schema.type = 'application/ld+json';
