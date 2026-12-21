@@ -34,8 +34,7 @@
     '/project'
   ]);
 
-  const targetPath = suffix === '/project' ? '/' + targetSite + '/project.html' + location.search
-    : `/${targetSite}${sharedRoutes.has(suffix) ? suffix : ''}`;
+  const targetPath = '/' + targetSite;
   const navigation = performance.getEntriesByType('navigation')[0];
   const isReload = navigation
     ? navigation.type === 'reload'
@@ -47,11 +46,15 @@
   }
 
   const updateSwitchLink = () => {
+    // Case pages normalise legacy URLs while the catalogue script runs.
+    const projectPage = document.querySelector('.case-wrap');
+    const route = projectPage ? location.pathname.slice(currentSite.length + 1)
+      : sharedRoutes.has(suffix) ? suffix : '';
     const selector = currentSite === 'studio' ? '.nav-logo' : '.brand';
     const label = targetSite === 'studio' ? 'Open Studio' : 'Open TVA';
 
     document.querySelectorAll(selector).forEach(link => {
-      link.setAttribute('href', targetPath + location.hash);
+      link.setAttribute('href', targetPath + route + location.hash);
       link.setAttribute('aria-label', label);
     });
 

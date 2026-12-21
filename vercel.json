@@ -186,6 +186,10 @@
       "destination": "/tva/project-nexora.html"
     },
     {
+      "source": "/:site(studio|tva)/:slug([a-z0-9-]+)",
+      "destination": "/projects/routes/:site/:slug.html"
+    },
+    {
       "source": "/favicon.ico",
       "destination": "/studio/favicon.ico"
     }

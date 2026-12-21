@@ -17,3 +17,7 @@ Run the same command above for mixed artwork. The importer scans nested PNG, JPE
 For combined PDFs, map each sheet to its one-based page and set renderWidth on the project to match the artwork. Review revised PDF page numbers first, then remove the old file hash under hashes to reprocess the reviewed collection. The original corporate anthology is separately protected by import-pdfs.py. Review any revision to that file and map its sheets before importing. One-project PDFs retain the original workflow.
 
 Run the importer again after review. It checks file hashes and page order, reports duplicate images, retains projects when inputs are missing, and updates the shared catalogue and sitemap. Check both Work pages locally before publication. The tools directory stays outside the deployment.
+
+## Project URLs
+
+The catalogue ID stays tied to the artwork folder. Set an optional unique `slug` on a project to shorten its URL. The import refreshes both variants and the sitemap. After editing a project template or metadata manually, run `py tools/project_routes.py` from the project root and include the generated `projects/routes/` HTML and sitemap with the change.

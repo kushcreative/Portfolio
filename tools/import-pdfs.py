@@ -2,6 +2,7 @@
 from pathlib import Path
 import hashlib, json, re, shutil, subprocess, sys, tempfile, unicodedata
 from PIL import Image
+from project_routes import build_routes
 from collections_import import import_collections, save_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -99,6 +100,8 @@ def main(folder):
             dest.mkdir(exist_ok=True)
             for f in stage.glob("*.webp"):
                 shutil.copyfile(f,dest/f.name)
+            if old.get('slug'):
+                entry['slug']=old['slug']
             if old.get('primaryType') and old['category']==category:
                 entry.update(primaryType=old['primaryType'],additionalTypes=old['additionalTypes'])
                 if len(old.get('deliverables',[]))==len(pages):
@@ -112,20 +115,7 @@ def main(folder):
         temp.write_text(PREFIX+json.dumps(items,ensure_ascii=False,indent=2)+";\n",encoding="utf8")
         temp.replace(DATA)
     save_manifest(manifest)
-    # Add new links only. Missing source PDFs never remove an existing page.
-    sitemap=ROOT/"sitemap.xml"
-    if sitemap.exists():
-        xml=sitemap.read_text(encoding="utf8")
-        links=[]
-        # TVA shares the Studio canonical for each case study.
-        for slug in items:
-            if slug=="nexora":
-                continue
-            url=f"https://www.kushportfolio.com/studio/project.html?id={slug}"
-            if f"<loc>{url}</loc>" not in xml:
-                links.append(f"  <url><loc>{url}</loc></url>")
-        if links:
-            sitemap.write_text(xml.replace("</urlset>",chr(10).join(links)+chr(10)+"</urlset>"),encoding="utf8")
+    build_routes(items)
 
 if __name__=="__main__":
     main(Path(sys.argv[1] if len(sys.argv)>1 else "C:/Users/kusha/Downloads/Pdf Folder"))
