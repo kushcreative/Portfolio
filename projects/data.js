@@ -136,6 +136,7 @@ window.portfolioProjects = {
     ]
   },
   "armoured-desert-guardian-with-crescent-staff": {
+    "slug": "desert-guardian",
     "title": "Desert Guardian",
     "sourceTitle": "Armoured Desert Guardian with Crescent Staff",
     "category": "Illustration Design",
@@ -172,6 +173,7 @@ window.portfolioProjects = {
     ]
   },
   "dramatic-chessboard-under-the-giant-moon": {
+    "slug": "kings-gambit",
     "title": "King's Gambit",
     "sourceTitle": "Dramatic Chessboard Under the Giant Moon",
     "category": "Illustration Design",
@@ -208,6 +210,7 @@ window.portfolioProjects = {
     ]
   },
   "duotone-anime-girl-with-lollipop": {
+    "slug": "duotone-muse",
     "title": "Duotone Muse",
     "sourceTitle": "Duotone Anime Girl with Lollipop",
     "category": "Illustration Design",
@@ -244,6 +247,7 @@ window.portfolioProjects = {
     ]
   },
   "japanese-retro-record-shop-isometric-scene": {
+    "slug": "tokyo-vinyl",
     "title": "Tokyo Vinyl",
     "sourceTitle": "Japanese Retro Record Shop Isometric Scene",
     "category": "Illustration Design",
@@ -278,6 +282,7 @@ window.portfolioProjects = {
     ]
   },
   "modern-rooftop-cafe-under-blue-skies": {
+    "slug": "modern-rooftop-cafe",
     "title": "Modern Rooftop Café",
     "sourceTitle": "Modern Rooftop Café Under Blue Skies",
     "category": "Illustration Design",
@@ -312,6 +317,7 @@ window.portfolioProjects = {
     ]
   },
   "orion-space-research-station": {
+    "slug": "orbital-station",
     "title": "Orbital Station",
     "sourceTitle": "Orion Space Research Station",
     "category": "Illustration Design",
@@ -346,6 +352,7 @@ window.portfolioProjects = {
     ]
   },
   "vinyl-jazz-lounge-with-saxophone": {
+    "slug": "midnight-jazz",
     "title": "Midnight Jazz",
     "sourceTitle": "Vinyl Jazz Lounge with Saxophone",
     "category": "Illustration Design",
@@ -380,6 +387,7 @@ window.portfolioProjects = {
     ]
   },
   "warm-morning-light-by-the-window": {
+    "slug": "warm-morning-light",
     "title": "Warm Morning Light",
     "sourceTitle": "Warm Morning Light by the Window",
     "category": "Illustration Design",
@@ -468,6 +476,7 @@ window.portfolioProjects = {
     ]
   },
   "correspondence": {
+    "slug": "letterheads-envelopes",
     "title": "Letterheads & Envelopes",
     "category": "Corporate Design",
     "filter": "corporate-design",
@@ -1385,6 +1394,7 @@ window.portfolioProjects = {
     ]
   },
   "sorevya-parfum": {
+    "slug": "sorevya-perfume",
     "title": "Sorevya Perfume",
     "category": "Packaging Design",
     "filter": "packaging-design",
@@ -2122,6 +2132,7 @@ window.portfolioProjects = {
     ]
   },
   "apparel-collection": {
+    "slug": "graphic-apparel",
     "title": "Graphic Apparel",
     "category": "Merchandise Design",
     "filter": "merchandise-design",

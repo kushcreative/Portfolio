@@ -1,13 +1,24 @@
 (() => {
   const catalogue = window.portfolioProjects;
   const escape = value => value.replace(/[&<>"']/g, c => '&#'+c.charCodeAt(0)+';');
-  const pageUrl = id => '/' + site + (id === 'nexora' ? '/nexora' : '/project.html?id='+id);
+  const slugOf = id => catalogue[id].slug || id;
+  const pageUrl = id => '/' + site + '/' + slugOf(id);
   const slot = document.currentScript;
   const { site, view } = slot.dataset;
-  const project = slot.dataset.project || new URLSearchParams(location.search).get('id');
+  const legacy = /\/project(?:\.html)?\/?$/.test(location.pathname);
+  const slug = location.pathname.split('/').filter(Boolean).pop();
+  const project = slot.dataset.project || (view === 'case' && (legacy
+    ? new URLSearchParams(location.search).get('id')
+    : Object.keys(catalogue).find(id => slugOf(id) === slug)));
   if (view === 'case' && !Object.hasOwn(catalogue, project)) {
     location.replace('/'+site+'/work');
     return;
+  }
+  if (view === 'case') {
+    const url = new URL(location.href);
+    if (legacy) url.searchParams.delete('id');
+    url.pathname = pageUrl(project);
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
   }
   const tva = site === 'tva';
   const number = n => String(n).padStart(2, '0');
@@ -220,14 +231,14 @@
   if (!slot.dataset.project) {
     document.title = item.title + ' — ' + item.category + ' | Kushal Gahlot' + (tva ? ' · TVA' : '');
     const description = [item.title, item.description || item.pages[0][1], item.category + ' by Kushal Gahlot'].join(' · ');
-    const canonical = 'https://www.kushportfolio.com/studio/project.html?id=' + project;
+    const canonical = 'https://www.kushportfolio.com/studio/' + slugOf(project);
     document.querySelector('meta[name="description"]').content = description;
-    const link = document.createElement('link');
+    const link = document.querySelector('link[rel="canonical"]') || document.createElement('link');
     link.rel = 'canonical';
     link.href = canonical;
-    document.head.append(link);
+    if (!link.isConnected) document.head.append(link);
     const cover = 'https://www.kushportfolio.com/projects/' + project + '/01-' + Math.min(800,item.width) + '.webp';
-    for (const [key,value] of Object.entries({title:document.title,description,url:canonical,image:cover})) {
+    for (const [key,value] of Object.entries({title:document.title,description,url: 'https://www.kushportfolio.com' + pageUrl(project),image:cover})) {
       const property = 'og:' + key;
       let meta = document.querySelector('meta[property="' + property + '"]');
       if (!meta) {
