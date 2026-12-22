@@ -4,7 +4,7 @@ import {
   press,
   scroll,
   stagger,
-} from 'https://cdn.jsdelivr.net/npm/motion@13.1.1/+esm';
+} from '/motion-13.1.1.min.js';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const spring = { type: 'spring', stiffness: 360, damping: 30, mass: 0.7 };
@@ -390,11 +390,13 @@ function initTVACard() {
   let pointer = null, startX = 0, startY = 0, startRotationX = 0, startRotationY = 0;
   let moved = false, suppressClick = false, resumeAt = 0, lastTime = 0, frame = 0;
   let flip = null, recovery = null, hoverX = 0, hoverTarget = 0;
+  const details = Array.from(scene.querySelectorAll('.id-card-profile dt, .id-card-profile dd'), el => el.textContent.trim()).join(' ');
   const paint = () => {
     card.style.transform = `rotateX(${rotation.x + hoverX}deg) rotateY(${rotation.y}deg)`;
     const back = Math.abs(Math.round(rotation.y / 180)) % 2 === 1;
+    if (scene.getAttribute('aria-pressed') === String(back)) return;
     scene.setAttribute('aria-pressed', String(back));
-    scene.setAttribute('aria-label', `Interactive TVA identification card showing the ${back ? 'back' : 'front'}. Drag to rotate or press Enter to flip.`);
+    scene.setAttribute('aria-label', `${back ? "" : details + ". "}Interactive TVA identification card showing the ${back ? 'back' : 'front'}. Drag to rotate or press Enter to flip.`);
   };
   const draw = now => {
     frame = 0;

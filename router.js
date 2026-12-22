@@ -55,7 +55,7 @@
 
     document.querySelectorAll(selector).forEach(link => {
       link.setAttribute('href', targetPath + route + location.hash);
-      link.setAttribute('aria-label', label);
+      link.setAttribute('aria-label', [link.textContent.trim(), label].filter(Boolean).join(' — '));
     });
 
   };
