@@ -30,7 +30,38 @@ function markManaged(items) {
   return items;
 }
 
+// Build below-the-fold timelines one viewport ahead. Multiple timelines
+// may share a target, so keep all callbacks until the first intersection.
+const pendingScroll = new WeakMap();
+const nearScroll = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    const target = entry.target;
+    nearScroll.unobserve(target);
+    const starts = pendingScroll.get(target);
+    pendingScroll.delete(target);
+    starts?.forEach(start => start());
+  }
+}, {rootMargin: '100% 0px'});
+
 function linkToScroll(targets, keyframes, options = {}) {
+  const target = options.target;
+  if (target && target.closest('section') && !target.closest('.hero, .page-hero, .contact-hero, .project-hero, .proj-hero')) {
+    const items = Array.isArray(targets) ? targets : [targets];
+    for (const item of items) if (item) item.dataset.motionManaged = 'true';
+    let starts = pendingScroll.get(target);
+    if (!starts) {
+      starts = [];
+      pendingScroll.set(target, starts);
+      nearScroll.observe(target);
+    }
+    starts.push(() => bindScroll(targets, keyframes, options));
+    return;
+  }
+  return bindScroll(targets, keyframes, options);
+}
+
+function bindScroll(targets, keyframes, options) {
   const items = markManaged((Array.isArray(targets) ? targets : [targets]).filter(Boolean));
   if (!items.length) return;
 
@@ -243,9 +274,9 @@ function initSectionScroll() {
   );
 
   titles.forEach((title) => {
-    linkToScroll(title, { opacity: [0.2, 1, 0.82], y: [48, 0, -18], scale: [0.965, 1, 0.99] }, {
-      target: title.closest('section') || title,
-      offset: ['start 0.96', 'center 0.58', 'end 0.12'],
+    linkToScroll(title, { opacity: [title.matches('.sec-title') ? 0.85 : 0.2, 1, 0.96], y: [48, 0, -18], scale: [0.965, 1, 0.99] }, {
+      target: title,
+      offset: ['start 1', 'start 0.88', 'end 0.12'],
       ease: 'linear',
     });
   });
@@ -390,13 +421,21 @@ function initTVACard() {
   let pointer = null, startX = 0, startY = 0, startRotationX = 0, startRotationY = 0;
   let moved = false, suppressClick = false, resumeAt = 0, lastTime = 0, frame = 0;
   let flip = null, recovery = null, hoverX = 0, hoverTarget = 0;
-  const details = Array.from(scene.querySelectorAll('.id-card-profile dt, .id-card-profile dd'), el => el.textContent.trim()).join(' ');
+  const profile = scene.querySelector('.id-card-profile dl');
+  profile.id = 'card-profile';
+  const hint = stage.querySelector('.id-card-hint');
+  if (hint) {
+    hint.id = 'card-hint';
+    scene.setAttribute('aria-describedby', hint.id);
+  }
   const paint = () => {
     card.style.transform = `rotateX(${rotation.x + hoverX}deg) rotateY(${rotation.y}deg)`;
     const back = Math.abs(Math.round(rotation.y / 180)) % 2 === 1;
     if (scene.getAttribute('aria-pressed') === String(back)) return;
     scene.setAttribute('aria-pressed', String(back));
-    scene.setAttribute('aria-label', `${back ? "" : details + ". "}Interactive TVA identification card showing the ${back ? 'back' : 'front'}. Drag to rotate or press Enter to flip.`);
+    if (back) scene.removeAttribute('aria-labelledby');
+    else scene.setAttribute('aria-labelledby', profile.id + ' ' + scene.id);
+    scene.setAttribute('aria-label', 'TVA identification card, ' + (back ? 'back' : 'front') + '. Press Enter to flip.');
   };
   const draw = now => {
     frame = 0;
@@ -563,7 +602,7 @@ function initMotion() {
   initTVACard();
 }
 
-if (document.readyState === 'loading') {
+if (document.readyState !== 'complete') {
   document.addEventListener('DOMContentLoaded', initMotion, { once: true });
 } else {
   initMotion();

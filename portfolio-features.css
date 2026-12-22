@@ -156,7 +156,28 @@ body:has(.nav-logo):not(.dark) :is(.page-header .ph-title span,.contact-hero .ch
   footer nav a,.ft-links a,.back-top{display:inline-flex;align-items:center;min-height:24px}
   input,textarea,select{font-size:max(16px,1rem)}
 }
+/* Keep hidden loaders idle after the entrance transition. */
+#loader.hidden .loader-dot,.loader.is-hidden img{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){
+  .loader-dot,.loader img,.nav-logo-dot,.nav-os-dot,.ph-meta-dot,.hero-badge-dot,
+  .ft-avail::before,.scroll-swap-anchor,.scroll-swap-stage::before{animation-play-state:paused!important}
   html{scroll-behavior:auto!important}
   .marquee-track,.marquee-inner{animation:none!important}
+}
+
+/* Keep keyboard focus visible while mobile navigation transitions settle. */
+:is(#navMobileMenu,#mobileMenu).open :is(a,button):focus{
+  outline:2px solid currentColor!important;
+  outline-offset:3px;
+}
+@media(pointer:coarse){
+  .ft-col-link,.ft-link,.footer-cta-link,.view-all,.text-link,.case-back{
+    min-height:24px;display:inline-flex;align-items:center
+  }
+}
+
+/* Extra contrast for the decorative section counters. */
+@media (prefers-contrast:more) {
+  .service-item .service-num,.service-item:hover .service-num{opacity:1}
+  .featured-info .feat-number{color:var(--green3)}
 }
