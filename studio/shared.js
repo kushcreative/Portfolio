@@ -1,5 +1,3 @@
-void import('/router.js');
-const motionReady = import('/motion.js');
 
 /**
  * Kushal Portfolio — Shared JS
@@ -199,7 +197,7 @@ const motionReady = import('/motion.js');
       btn.classList.add('open');
       btn.setAttribute('aria-expanded', 'true');
       document.body.classList.add('nav-open');
-      if (closeBtn) closeBtn.focus();
+      requestAnimationFrame(() => requestAnimationFrame(() => { if (menu.classList.contains('open')) closeBtn?.focus(); }));
     }
 
     function closeMenu() {
@@ -239,7 +237,9 @@ const motionReady = import('/motion.js');
     initLazyLoad();
     initVideoPlayers();
     initCaseModals();
-    motionReady.catch(initReveal);
+    window.addEventListener('load', () => {
+      if (!document.documentElement.dataset.motion) initReveal();
+    }, {once: true});
     initHamburgerNav();
   });
 })();

@@ -4,7 +4,17 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Contact — Kushal</title>
+<title>Contact — Kushal Gahlot</title>
+<meta name="description" content="Contact Kushal Gahlot about a graphic design project, from brand identity and packaging to editorial and digital artwork.">
+<link rel="canonical" href="https://www.kushportfolio.com/studio/contact">
+<meta property="og:title" content="Contact — Kushal Gahlot">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Contact Kushal Gahlot about a graphic design project, from brand identity and packaging to editorial and digital artwork.">
+<meta property="og:url" content="https://www.kushportfolio.com/studio/contact">
+<meta property="og:image" content="https://www.kushportfolio.com/projects/sorevya/01-800.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="/studio/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="/studio/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="/studio/favicon-64.png" rel="icon" sizes="64x64" type="image/png"/>
@@ -281,6 +291,7 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:2.5rem 3
 <a class="nav-mobile-cta" href="/studio/contact">Hire Me ↗</a>
 </div>
 <!-- SIDE NAV -->
+<div role="main">
 <div class="contact-hero">
 <div>
 <p class="ch-label">Let's Talk</p>
@@ -294,20 +305,20 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:2.5rem 3
 <div>
 <p class="sec-label reveal">Send a Message</p>
 <h2 class="sec-title reveal">Tell Me About<br/>Your Project</h2>
-<form action="https://formspree.io/f/mjgddvln" id="contactForm" method="POST" novalidate="">
+<form action="https://formspree.io/f/mjgddvln" id="contactForm" method="POST">
 <div class="form-row reveal">
 <div class="form-field">
 <label for="fname">First Name</label>
-<input id="fname" name="first_name" placeholder="Rahul" required="" type="text"/>
+<input id="fname" autocomplete="given-name" name="first_name" placeholder="Rahul" required="" type="text"/>
 </div>
 <div class="form-field">
 <label for="lname">Last Name</label>
-<input id="lname" name="last_name" placeholder="Sharma" type="text"/>
+<input id="lname" autocomplete="family-name" name="last_name" placeholder="Sharma" type="text"/>
 </div>
 </div>
 <div class="form-field reveal">
 <label for="email">Email Address</label>
-<input id="email" name="email" placeholder="rahul@example.com" required="" type="email"/>
+<input id="email" autocomplete="email" name="email" placeholder="rahul@example.com" required="" type="email"/>
 </div>
 <div class="form-field reveal">
 <label for="ptype">Project Type</label>
@@ -327,8 +338,8 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:2.5rem 3
 <button class="form-submit" id="formSubmitBtn" type="submit">Send Message →</button>
 </div>
 <div class="form-note">I typically respond within 24–48 hours.</div>
-<div class="form-success" id="formSuccess">✓ Message sent! I'll be in touch soon.</div>
-<div class="form-success" id="formError" style="background:rgba(180,40,40,.1);border-color:#c0392b;color:#c0392b;">✕ Something went wrong. Please try again or email me directly.</div>
+<div class="form-success" id="formSuccess" role="status" aria-live="polite">✓ Message sent! I'll be in touch soon.</div>
+<div class="form-success" id="formError" role="alert" style="background:rgba(180,40,40,.1);border-color:#c0392b;color:#c0392b;">✕ Something went wrong. Please try again or email me directly.</div>
 </div>
 </form>
 </div>
@@ -354,12 +365,12 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:2.5rem 3
 <div class="info-card reveal">
 <div class="ic-icon">✉</div>
 <div class="ic-label">Email</div>
-<div class="ic-val"><a href="mailto:hello@kushal.design">hello@kushal.design</a></div>
+<div class="ic-val"><a href="mailto:kushalvisualsdesigner@gmail.com" style="overflow-wrap:anywhere">kushalvisualsdesigner@gmail.com</a></div>
 </div>
 <div class="info-card reveal">
 <div class="ic-icon">⬡</div>
 <div class="ic-label">Instagram</div>
-<div class="ic-val"><a href="#" target="_blank">@kushal.design</a></div>
+<div class="ic-val"><a href="https://www.instagram.com/kush.work/" target="_blank" rel="noopener">@kush.work</a></div>
 </div>
 <div class="info-card reveal">
 <div class="ic-icon">
@@ -372,6 +383,7 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:2.5rem 3
 </div>
 </div>
 </section>
+</div>
 <footer>
 <div><div class="ft-logo">KUSHAL.</div><div class="ft-copy">© 2026 Kushal. All Rights Reserved.</div></div>
 <div class="ft-links"><a class="ft-link" href="/studio/work">Work</a><a class="ft-link" href="/studio/creative-os">Creative OS</a><a class="ft-link" href="/studio/about">About</a><a class="ft-link" href="/studio/contact">Contact</a></div>
@@ -408,7 +420,7 @@ document.querySelectorAll('a,button,input,textarea,select').forEach(el=>{el.addE
       if (secsLeft <= 0) {
         clearInterval(countdownTimer);
         countdownTimer = null;
-        localStorage.removeItem(LS_KEY);
+        window.enquiryStorage.removeItem(LS_KEY);
         setReady();
         return;
       }
@@ -422,7 +434,7 @@ document.querySelectorAll('a,button,input,textarea,select').forEach(el=>{el.addE
 
   /* ── restore cooldown on page load if one is in-progress ── */
   (function restoreOnLoad() {
-    const until     = parseInt(localStorage.getItem(LS_KEY) || '0', 10);
+    const until     = parseInt(window.enquiryStorage.getItem(LS_KEY) || '0', 10);
     const remaining = until - Date.now();
     if (remaining > 0) {
       successEl.textContent = '✓ Message sent! I\'ll get back to you within 24–48 hours.';
@@ -435,7 +447,7 @@ document.querySelectorAll('a,button,input,textarea,select').forEach(el=>{el.addE
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
 
-    /* client-side validation */
+    if (btn.disabled || !form.reportValidity()) return;
     const fname = document.getElementById('fname').value.trim();
     const email = document.getElementById('email').value.trim();
     const msg   = document.getElementById('msg').value.trim();
@@ -445,13 +457,17 @@ document.querySelectorAll('a,button,input,textarea,select').forEach(el=>{el.addE
     }
 
     /* loading state */
+    form.setAttribute('aria-busy', 'true');
     btn.textContent = 'Sending…';
     btn.disabled    = true;
     successEl.classList.remove('show');
     errorEl.classList.remove('show');
 
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
     try {
       const res = await fetch(form.action, {
+        signal: controller.signal,
         method:  'POST',
         body:    new FormData(form),
         headers: { 'Accept': 'application/json' }
@@ -465,20 +481,20 @@ document.querySelectorAll('a,button,input,textarea,select').forEach(el=>{el.addE
 
         /* persist cooldown deadline so a refresh survives */
         const until = Date.now() + COOLDOWN_MS;
-        localStorage.setItem(LS_KEY, String(until));
+        window.enquiryStorage.setItem(LS_KEY, String(until));
         startCooldown(COOLDOWN_MS);
 
       } else {
-        const data = await res.json().catch(() => ({}));
-        console.error('Formspree error:', data);
         errorEl.classList.add('show');
         setReady();
       }
 
     } catch (err) {
-      console.error('Network error:', err);
       errorEl.classList.add('show');
       setReady();
+    } finally {
+      clearTimeout(timeout);
+      form.removeAttribute('aria-busy');
     }
   });
 })();
@@ -522,6 +538,8 @@ document.querySelectorAll('a,button,input,textarea,select').forEach(el=>{el.addE
 // REVEAL handled by shared.js
 </script>
 <script src="/studio/shared.js?v=ed2e57345832"></script>
+<script defer src="/router.js"></script>
+<script type="module" src="/motion.js"></script>
 <script>
 </script>
 </body>

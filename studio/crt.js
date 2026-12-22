@@ -34,12 +34,24 @@ function loadScript(src) {
   });
 }
 
+// An interrupted worker load must not launch the main-thread fallback on
+// a page that is being discarded. Keep initialized scenes intact in BFCache.
+let activeWorker;
+let disposed = false;
+window.addEventListener('pagehide', event => {
+  if (event.persisted) return;
+  disposed = true;
+  near.disconnect();
+  activeWorker?.terminate();
+});
+
 async function start() {
+  if (disposed) return;
   const source = '/studio/crt-render.js';
   if (canvas.transferControlToOffscreen && window.Worker) {
     let worker, transferred = false;
     try {
-      worker = new Worker(source);
+      worker = activeWorker = new Worker('/studio/crt-worker.js', {type:'module'});
       await new Promise((resolve, reject) => {
         worker.onerror = reject;
         worker.onmessage = ({data}) => {
@@ -67,6 +79,8 @@ async function start() {
       return interact(send);
     } catch {
       worker?.terminate();
+      activeWorker = null;
+      if (disposed) return;
       if (transferred) {
         const replacement = canvas.cloneNode(false);
         canvas.replaceWith(replacement);
@@ -74,7 +88,13 @@ async function start() {
       }
     }
   }
+  // Wait for an active document before fetching the fallback scripts.
+  if (document.hidden) await new Promise(resolve => {
+    document.addEventListener('visibilitychange', resolve, {once:true});
+  });
+  if (disposed) return;
   await Promise.all([loadScript('/studio/vendor/three.r128.min.js'), loadScript(source)]);
+  if (disposed) return;
   interact(window.createScene(canvas));
 }
 

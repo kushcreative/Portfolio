@@ -88,7 +88,6 @@ function createScene(canvas) {
 }
 
 if (typeof document === 'undefined') {
-  importScripts('/studio/vendor/three.r128.min.js');
   let render;
   self.onmessage = ({data}) => {
     if (data.canvas) render = createScene(data.canvas);
