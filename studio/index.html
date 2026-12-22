@@ -13,14 +13,17 @@
 <meta property="og:url" content="https://www.kushportfolio.com/studio">
 <meta property="og:image" content="https://www.kushportfolio.com/projects/sorevya/01-800.webp">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="/fonts/spacegrotesk-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cormorantgaramond-300-i.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/bebasneue-400.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kushal Gahlot", "jobTitle": ["Graphic Designer", "Visual Designer"], "url": "https://www.kushportfolio.com/studio"}</script>
 <link href="/studio/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="/studio/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="/studio/favicon-64.png" rel="icon" sizes="64x64" type="image/png"/>
 <link href="/studio/favicon.ico" rel="alternate icon"/>
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Bebas+Neue&amp;display=swap" rel="stylesheet"/>
+<link rel="modulepreload" href="/studio/vendor/math.r128.min.js"/>
+<link href="/studio/fonts.css" rel="stylesheet"/>
 <link href="/studio/shared.css" rel="stylesheet"/>
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
@@ -886,7 +889,7 @@ footer{
 @media(max-width:600px){.motion-sec{padding:4rem 1.25rem}.motion-header{align-items:flex-start;flex-direction:column}.motion-reels{grid-template-columns:1fr}.video-wrap--916{aspect-ratio:16/10}}
 
 </style>
-<link href="/portfolio-features.css?v=services-20261216" rel="stylesheet"/><script src="/portfolio-features.js?v=1"></script><script defer="" src="/portfolio-services.js?v=1"></script><link rel="stylesheet" href="/projects/catalogue.css"></head>
+<link href="/portfolio-features.css?v=services-20261216" rel="stylesheet"/><script defer src="/portfolio-features.js?v=1"></script><script defer="" src="/portfolio-services.js?v=1"></script><link rel="stylesheet" href="/projects/catalogue.css"></head>
 <body>
 <!-- LOADING SCREEN -->
 <div id="loader">
@@ -918,19 +921,20 @@ footer{
 <a class="nav-mobile-cta" href="/studio/contact">Hire Me ↗</a>
 </div>
 <!-- HERO -->
+<div role="main">
 <section class="hero" id="home">
 <div aria-hidden="true" class="hero-bg-texture"></div>
 <div class="hero-left">
-<p class="hero-eyebrow reveal">Creative Portfolio</p>
-<h1 class="hero-name reveal">KU<span>SH</span>AL</h1>
-<div class="hero-positioning reveal">
+<p class="hero-eyebrow reveal vis">Creative Portfolio</p>
+<h1 class="hero-name reveal vis">KU<span>SH</span>AL</h1>
+<div class="hero-positioning reveal vis">
 <span>Graphic Designer</span>
 <span class="hdot">•</span>
 <span>Visual Designer</span>
 <span class="hdot">•</span>
 </div>
-<p class="hero-desc reveal">Creating visual experiences through branding,<br/>graphic design and visual storytelling.</p>
-<div class="hero-btns reveal">
+<p class="hero-desc reveal vis">Creating visual experiences through branding,<br/>graphic design and visual storytelling.</p>
+<div class="hero-btns reveal vis">
 <a class="btn-fill" href="/studio/work">View Work ↗</a>
 <a class="btn-outline" href="/studio/contact">Start a Project →</a>
 </div>
@@ -938,7 +942,9 @@ footer{
 <div class="hero-right">
 <div aria-label="Vintage CRT monitor with a rotating abstract sculpture. Drag or use arrow keys to rotate the sculpture and pedestal." class="crt-wrap" role="group" tabindex="0" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight">
 <div class="crt-composition" aria-hidden="true">
-<img class="crt-cabinet" fetchpriority="high" src="/studio/crt-monitor.webp" alt="" draggable="false"/>
+<img class="crt-cabinet" fetchpriority="high" src="/studio/crt-monitor.webp"
+  srcset="/studio/crt-monitor-400.webp 400w, /studio/crt-monitor-576.webp 576w, /studio/crt-monitor-768.webp 768w, /studio/crt-monitor.webp 954w"
+  sizes="(max-width:408px) calc(100vw - 48px), (max-width:1024px) 360px, (max-width:1372px) calc(45vw - 57.6px), 560px" width="954" height="827" alt="" draggable="false"/>
 <div class="crt-glass-mask">
 <div class="crt-screen" id="crtScreen">
 <div aria-hidden="true" class="crt-layer crt-phosphor"></div>
@@ -954,7 +960,7 @@ footer{
 <rect fill="black" height="520" width="600"></rect>
 <path d="M153 114 Q272 97 405 95 Q423 94 423 110 L417 337 Q417 354 402 354 Q261 356 141 346 Q129 346 129 333 Q125 230 136 140 Q138 117 153 114Z" fill="black" stroke="white" stroke-width="4"></path>
 </mask></defs>
-<image class="crt-foreground-bezel" height="520" href="/studio/crt-monitor.webp" mask="url(#crtBezelMask)" preserveaspectratio="none" style="pointer-events:none" width="600"/>
+<image class="crt-foreground-bezel" height="520" mask="url(#crtBezelMask)" preserveaspectratio="none" style="pointer-events:none" width="600"/>
 </svg>
 </div>
 </div>
@@ -1038,7 +1044,7 @@ footer{
 </div>
 </div>
 <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
-<a class="feat-cta reveal" href="/studio/project.html?id=sorevya">View Case Study →</a>
+<a class="feat-cta reveal" href="/studio/sorevya">View Case Study →</a>
 
 </div>
 </div>
@@ -1054,7 +1060,7 @@ footer{
 <a class="view-all reveal" href="/studio/work">View All Work ↗</a>
 </div>
 <div class="work-grid reveal">
-<script src="/projects/data.js"></script><script src="/projects/catalogue.js" data-site="studio" data-view="home"></script>
+<script defer src="/projects/data.js"></script><script defer src="/projects/catalogue.js" data-site="studio" data-view="home"></script>
 
 <a class="work-card" data-video-content="" href="/studio/project-echoes">
 <canvas aria-label="ECHOES motion graphics preview" class="work-canvas" data-idx="3"></canvas>
@@ -1166,6 +1172,7 @@ footer{
 </div>
 </div>
 </div>
+</div>
 <!-- MEMORIAL FOOTER -->
 <footer id="site-footer">
 <div class="footer-statement">
@@ -1218,12 +1225,12 @@ footer{
 <a class="back-top" href="#home">↑ Back to Top</a>
 </div>
 </footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script type="module" src="/studio/crt.js"></script>
 <script>
 /* ── LOADER ── */
 const hideLoader = () => document.getElementById('loader')?.classList.add('hidden');
-window.addEventListener('load', () => setTimeout(hideLoader, 900), { once: true });
-setTimeout(hideLoader, 1600);
+document.querySelector('.loader-logo').addEventListener('animationend', hideLoader, {once:true});
+setTimeout(hideLoader, 800);
 
 /* ── MARQUEE ── */
 const mItems = ['BRANDING','TYPOGRAPHY','GRAPHIC DESIGN','VISUAL DESIGN'];
@@ -1235,254 +1242,6 @@ repeated.forEach(t => {
 });
 mq.innerHTML = mHtml + mHtml;
 
-/* ── HERO CRT SCREEN SCENE (static monitor image + live 3D sculpture masked to the screen) ── */
-(function(){
-  const composition = document.querySelector('.crt-composition');
-  const wrapper = composition.parentElement;
-  function fitMonitor(width) {
-    composition.style.transform = 'scale(' + width / 600 + ')';
-  }
-  fitMonitor(parseFloat(getComputedStyle(wrapper).width));
-  new ResizeObserver(([entry]) => fitMonitor(entry.contentRect.width)).observe(wrapper);
-  const canvas = document.getElementById('heroCanvas');
-  const screenEl = document.getElementById('crtScreen');
-  // Some WebKit compositors flatten the projective terms. Detect the
-  // shortened right edge and cover the same curved aperture with a skewed plane.
-  if (screenEl.getBoundingClientRect().width < wrapper.getBoundingClientRect().width * .46) {
-    screenEl.style.transform = 'matrix(.99,-.035,-.032,1.11,134,89)';
-  }
-  if (!canvas || !screenEl || typeof THREE === 'undefined') return;
-
-  /* ── renderer / scene / camera — transparent, sized to the screen cutout only ── */
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setClearColor(0x000000, 0);
-  renderer.outputEncoding = THREE.sRGBEncoding;
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(30, 300 / 250, 0.1, 20);
-
-  /* ── soft studio lighting for the sculpture ── */
-  const hemi = new THREE.HemisphereLight(0xdcead0, 0x0b140a, 0.8);
-  scene.add(hemi);
-  const key = new THREE.DirectionalLight(0xeaffe2, 1.05);
-  key.position.set(3, 4, 5);
-  scene.add(key);
-  const fill = new THREE.DirectionalLight(0x4e9e49, 0.32);
-  fill.position.set(-3, -1, 2.5);
-  scene.add(fill);
-  const rim = new THREE.DirectionalLight(0xffffff, 0.4);
-  rim.position.set(-2.5, 2, -3);
-  scene.add(rim);
-
-  const sculptureSpin = new THREE.Group();
-  scene.add(sculptureSpin);
-
-  const plinth = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.64, 0.68, 0.11, 28),
-    new THREE.MeshStandardMaterial({ color: new THREE.Color(0x344f30).convertSRGBToLinear(), roughness: 0.55, metalness: 0.05 })
-  );
-  plinth.position.y = -0.64;
-  sculptureSpin.add(plinth);
-
-  const sculptureGeo = new THREE.TorusKnotGeometry(0.46, 0.145, 180, 22, 2, 5);
-  const SculptMat = THREE.MeshPhysicalMaterial ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial;
-  const sculptureMat = new SculptMat({
-    color: new THREE.Color(0x79aa73).convertSRGBToLinear(),
-    roughness: 0.4,
-    metalness: 0.06,
-    emissive: new THREE.Color(0x234e29).convertSRGBToLinear(),
-    emissiveIntensity: 0.35
-  });
-  if (sculptureMat.clearcoat !== undefined) { sculptureMat.clearcoat = 0.25; sculptureMat.clearcoatRoughness = 0.4; }
-  const sculpture = new THREE.Mesh(sculptureGeo, sculptureMat);
-  sculpture.rotation.x = 0.35;
-  sculptureSpin.add(sculpture);
-
-  // Center the complete object while retaining the original mesh offsets.
-  const bounds = new THREE.Box3().setFromObject(sculptureSpin);
-  // Flatten the embedded bottom of the knot onto the closed pedestal top.
-  // Bake its existing tilt first so the cut remains in the object's upright plane.
-  sculptureGeo.rotateX(sculpture.rotation.x);
-  sculpture.rotation.x = 0;
-  const contactY = plinth.position.y + 0.055;
-  const positions = sculptureGeo.attributes.position;
-  for (let i = 0; i < positions.count; i++)
-    positions.setY(i, Math.max(positions.getY(i), contactY));
-  positions.needsUpdate = true;
-  sculptureGeo.computeVertexNormals();
-  sculptureGeo.computeBoundingSphere();
-  const center = bounds.getCenter(new THREE.Vector3());
-  for (const mesh of sculptureSpin.children) mesh.position.sub(center);
-  const radius = bounds.getSize(new THREE.Vector3()).length() / 2;
-  const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
-  const limitingAngle = Math.min(halfFov, Math.atan(Math.tan(halfFov) * camera.aspect));
-  camera.position.set(0, 0, radius / Math.sin(limitingAngle) * 1.12);
-  sculptureSpin.scale.setScalar(1.1475);
-  camera.near = camera.position.z - radius * 1.1475 - 0.2;
-  camera.far = camera.position.z + radius * 1.1475 + 0.2;
-  camera.updateProjectionMatrix();
-  sculptureSpin.rotation.y = -0.45;
-
-  // Gentle barrel distortion in display space, shared by both object materials.
-  for (const material of [sculptureMat, plinth.material]) {
-    material.onBeforeCompile = shader => {
-      shader.vertexShader = shader.vertexShader.replace('#include <project_vertex>',
-        '#include <project_vertex>\nvec2 glassUV = gl_Position.xy / gl_Position.w;\ngl_Position.xy *= 0.997 + 0.003 * dot(glassUV, glassUV);');
-    };
-  }
-
-  const art = canvas.closest('.crt-wrap');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const autoSpeed = 2 * Math.PI / 25;
-  const damping = 5;
-  const axis = new THREE.Vector3();
-  const turn = new THREE.Quaternion();
-  const velocity = new THREE.Vector3();
-  const previousPoint = new THREE.Vector3();
-  const currentPoint = new THREE.Vector3();
-  const delta = new THREE.Quaternion();
-  const glassProjection = new DOMMatrix(getComputedStyle(screenEl).transform).inverse();
-  function trackball(event, result){
-    // Undo both responsive SVG scaling and the photographed screen perspective.
-    const rect = art.getBoundingClientRect();
-    const point = new DOMPoint((event.clientX - rect.left) * 600 / rect.width,
-                               (event.clientY - rect.top) * 520 / rect.height);
-    const local = glassProjection.transformPoint(point);
-    const x = (local.x / local.w - 150) / 125;
-    const y = (125 - local.y / local.w) / 125;
-    const distance = x * x + y * y;
-    const z = distance <= 0.5 ? Math.sqrt(1 - distance) : 0.5 / Math.sqrt(distance);
-    return result.set(x, y, z).normalize();
-  }
-  const recoveryFrom = new THREE.Quaternion();
-  const recoveryTo = new THREE.Quaternion();
-  let recoveryPending = false, recovering = false, recoveryStart = 0;
-  let uprightYaw = -0.45;
-  let pointer = null, lastMove = 0;
-  let resumeAt = 0, visible = false, frame = 0, last = 0;
-
-  function rotate(pitch, yaw){
-    const angle = Math.hypot(pitch, yaw);
-    if (!angle) return;
-    axis.set(pitch / angle, yaw / angle, 0);
-    sculptureSpin.quaternion.premultiply(turn.setFromAxisAngle(axis, angle)).normalize();
-  }
-  function schedule(){
-    if (!frame && visible && !document.hidden) frame = requestAnimationFrame(draw);
-  }
-  function draw(now){
-    frame = 0;
-    if (!visible || document.hidden) return;
-    const seconds = last ? (now - last) / 1000 : 0;
-    if (pointer === null && !reducedMotion.matches){
-      const decay = Math.exp(-damping * seconds);
-      const travel = (1 - decay) / damping;
-      const speed = velocity.length();
-      if (speed > 0.00001)
-        sculptureSpin.quaternion.premultiply(turn.setFromAxisAngle(axis.copy(velocity).divideScalar(speed), speed * travel)).normalize();
-      velocity.multiplyScalar(decay);
-      if (recoveryPending && now >= resumeAt) {
-        recoveryPending = false;
-        recovering = true;
-        recoveryStart = now;
-        recoveryFrom.copy(sculptureSpin.quaternion);
-        // The Y twist is the closest upright quaternion. At the upside-down
-        // singularity retain the last reliable horizontal heading.
-        const q = recoveryFrom;
-        if (Math.hypot(q.y, q.w) > 0.0001) uprightYaw = 2 * Math.atan2(q.y, q.w);
-        recoveryTo.setFromAxisAngle(axis.set(0, 1, 0), uprightYaw);
-        velocity.set(0, 0, 0);
-      }
-      if (recovering) {
-        const t = Math.min(1, (now - recoveryStart) / 1500);
-        sculptureSpin.quaternion.slerpQuaternions(recoveryFrom, recoveryTo, t * t * (3 - 2 * t));
-        if (t === 1) { recovering = false; resumeAt = now; }
-      } else if (!recoveryPending) {
-        const autoSeconds = Math.min(seconds, Math.max(0, now - resumeAt) / 1000);
-        const ramp = Math.min(1, Math.max(0, now - resumeAt) / 700);
-        rotate(0, autoSpeed * autoSeconds * ramp * ramp * (3 - 2 * ramp));
-      }
-    }
-    last = now;
-    renderer.render(scene, camera);
-    if (pointer === null && !reducedMotion.matches) schedule();
-  }
-  function refresh(){
-    cancelAnimationFrame(frame);
-    frame = last = 0;
-    schedule();
-  }
-  canvas.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0 || pointer !== null) return;
-    recoveryPending = recovering = false;
-    pointer = event.pointerId;
-    canvas.setPointerCapture(pointer);
-    canvas.classList.add('dragging');
-    velocity.set(0, 0, 0);
-    trackball(event, previousPoint);
-    lastMove = event.timeStamp;
-
-  });
-  function drag(event){
-    if (event.pointerId !== pointer) return;
-    trackball(event, currentPoint);
-    delta.setFromUnitVectors(previousPoint, currentPoint);
-    if (delta.w < 0) delta.set(-delta.x, -delta.y, -delta.z, -delta.w);
-    const angle = 2 * Math.acos(THREE.MathUtils.clamp(delta.w, -1, 1));
-    if (angle < 0.000001) return;
-    const elapsed = Math.max(0.008, (event.timeStamp - lastMove) / 1000);
-    axis.set(delta.x, delta.y, delta.z).normalize();
-    velocity.lerp(axis.multiplyScalar(angle / elapsed), 1 - Math.exp(-elapsed / 0.06));
-    velocity.clampLength(0, 6);
-    sculptureSpin.quaternion.premultiply(delta).normalize();
-    previousPoint.copy(currentPoint);
-    lastMove = event.timeStamp;
-    schedule();
-  }
-  function release(event){
-    if (event.pointerId !== pointer) return;
-    if (event.type === 'pointerup'){
-      drag(event);
-      velocity.multiplyScalar(Math.exp(-Math.max(0, event.timeStamp - lastMove) / 70));
-    } else velocity.set(0, 0, 0);
-    pointer = null;
-    if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
-    canvas.classList.remove('dragging');
-    last = performance.now();
-    resumeAt = last + 2000;
-    recoveryPending = true;
-    schedule();
-  }
-  canvas.closest('.crt-wrap').addEventListener('keydown', event => {
-    const step = {ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[-1,0],ArrowDown:[1,0]}[event.key];
-    if (!step || pointer !== null) return;
-    event.preventDefault();
-    recovering = false;
-    velocity.set(0,0,0);
-    rotate(step[0]*0.16,step[1]*0.16);
-    last = performance.now();
-    resumeAt = last + 2000;
-    recoveryPending = true;
-    schedule();
-  });
-  canvas.addEventListener('pointermove', drag);
-  for (const name of ['pointerup', 'pointercancel', 'lostpointercapture'])
-    canvas.addEventListener(name, release);
-  new ResizeObserver(() => {
-    const scale = art.getBoundingClientRect().width / 600;
-    const density = Math.min(devicePixelRatio || 1, 1.75);
-    renderer.setSize(Math.max(1, Math.ceil(300 * scale * density)),
-                     Math.max(1, Math.ceil(250 * scale * density)), false);
-    refresh();
-  }).observe(art);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    refresh();
-  }).observe(art);
-  document.addEventListener('visibilitychange', refresh);
-  reducedMotion.addEventListener('change', refresh);
-})();
-
 /* ── WORK CARD CANVASES ── */
 const cardColors = [
   ['#1a2e1a','#2a5628','#3a7336'],
@@ -1491,6 +1250,7 @@ const cardColors = [
   ['#261a2e','#482857','#6a3a7a']
 ];
 document.querySelectorAll('.work-canvas').forEach((c) => {
+  if (c.closest('[data-video-content]') && !document.documentElement.classList.contains('video-content-enabled')) return;
   const i = parseInt(c.dataset.idx || '0');
   const draw = () => {
     c.width=c.offsetWidth||360; c.height=c.offsetHeight||450;
@@ -1580,9 +1340,19 @@ document.querySelectorAll('.work-canvas').forEach((c) => {
     }
   }
 
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  updateFromScroll();
+  // Only measure the sticky sequence while the user can see it.
+  // Observer callbacks arrive after layout, including restored scroll positions.
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      onScroll();
+    } else {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      setActive(entry.boundingClientRect.top < 0 ? total - 1 : 0);
+    }
+  }, {rootMargin:'120px'}).observe(wrap);
 })();
 
 /* ── SMOOTH SCROLL ── */
@@ -1593,7 +1363,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
   });
 });
 </script>
-<script src="/studio/shared.js?v=ed2e57345832"></script>
+<script defer src="/studio/shared.js?v=ed2e57345832"></script>
 <script>
 </script>
 </body>
