@@ -23,6 +23,16 @@
   const tva = site === 'tva';
   const number = n => String(n).padStart(2, '0');
 
+  // Leave distant homepage previews out of the critical network queue.
+  const previews = view === 'home' && 'IntersectionObserver' in window &&
+    new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        previews.unobserve(target);
+        target.srcset = target.dataset.srcset;
+        target.src = target.dataset.src;
+      }
+    }, {rootMargin: '500px'});
   function artwork(id, index, thumb = false) {
     const item = catalogue[id];
     const [width, height] = item.sizes?.[index] || [item.width, item.height];
@@ -33,7 +43,7 @@
     const sizes = thumb ? '(max-width:820px) 90vw, (max-width:1200px) 55vw, 640px' : '(max-width:1200px) 94vw, 1160px';
     return `<img width="${width}" height="${height}" alt="${escape(item.pages[index][1])}"
       ${thumb || index ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"
-      sizes="${thumb ? 'auto, ' : ''}${sizes}" srcset="${widths.map(w => base+w+'.webp '+w+'w').join(', ')}" src="${base}${fallback}.webp">`;
+      sizes="${thumb ? 'auto, ' : ''}${sizes}" ${previews && thumb ? "data-" : ""}srcset="${widths.map(w => base+w+'.webp '+w+'w').join(', ')}" ${previews && thumb ? "data-" : ""}src="${base}${fallback}.webp">`;
   }
 
   const typesOf = item => [item.primaryType, ...(item.additionalTypes || [])].filter(Boolean);
@@ -147,6 +157,7 @@
           `<div class="gallery-cards" data-format="${format}">${cards.join('')}</div>`);
       }
       slot.before(group);
+      if (previews) group.querySelectorAll('img[data-srcset]').forEach(img => previews.observe(img));
       filters?.insertAdjacentHTML('beforeend',
         `<button type="button" class="filter-btn" data-filter="${key}">${category} (${entries.length})</button>`);
     });
