@@ -1,8 +1,11 @@
-void import('/router.js');
-const motionReady=import('/motion.js?v=tva-recovery-20261216');
 
 (()=>{'use strict';
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+// Distinguish repeated navigation landmarks for screen reader users.
+for (const [selector, label] of [['.topnav', 'Primary'], ['.rail-nav', 'Sidebar'], ['#mobileMenu nav', 'Mobile'], ['footer nav', 'Footer']]) {
+  const nav = $(selector);
+  if (nav && !nav.hasAttribute('aria-label') && !nav.hasAttribute('aria-labelledby')) nav.setAttribute('aria-label', label);
+}
 const loader=$('.loader');const hideLoader=()=>loader?.classList.add('is-hidden');if (document.querySelector('.site-main .hero')) {
   requestAnimationFrame(()=>requestAnimationFrame(hideLoader));
   setTimeout(hideLoader,800);
@@ -11,7 +14,9 @@ const loader=$('.loader');const hideLoader=()=>loader?.classList.add('is-hidden'
   setTimeout(hideLoader,1800);
 }
 const menu=$('#mobileMenu'),open=$('#menuOpen'),close=$('#menuClose');function setMenu(on){if(!menu)return;menu.classList.toggle('open',on);menu.setAttribute('aria-hidden',String(!on));open?.setAttribute('aria-expanded',String(on));document.body.classList.toggle('menu-open',on);if(on)requestAnimationFrame(()=>requestAnimationFrame(()=>{if(menu.classList.contains('open'))close?.focus()}));else open?.focus()}open?.addEventListener('click',()=>setMenu(true));close?.addEventListener('click',()=>setMenu(false));$$('#mobileMenu a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu?.classList.contains('open'))setMenu(false)});
-const reveals=$$('.reveal');motionReady.catch(()=>reveals.forEach(el=>el.classList.add('visible')));
+window.addEventListener('load', () => {
+  if (!document.documentElement.dataset.motion) $('.reveal').forEach(el => el.classList.add('visible'));
+}, {once:true});
 $$('.filter-btn').forEach(btn=>btn.addEventListener('click',()=>{$$('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const f=btn.dataset.filter;$$('[data-cat]').forEach(card=>card.classList.toggle('is-hidden',f!=='all'&&!card.dataset.cat.split(' ').includes(f)))}));
 const time=$('#heroTime');if(time){const tick=()=>time.textContent=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date())+' IST';tick();setInterval(tick,1000)}
 if(location.pathname==='/tva/lab')requestAnimationFrame(()=>$('#experiment-lab')?.scrollIntoView({block:'start'}));
